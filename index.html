@@ -7,6 +7,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   min-height:100vh;
@@ -14,20 +15,24 @@ body{
   color:#fff;
   font-family:Arial,sans-serif;
 }
+
 .header{
   padding:24px 18px;
   background:linear-gradient(135deg,#171326,#090b13);
   border-bottom:1px solid #292d3b;
 }
+
 .logo{
   font-size:26px;
   font-weight:800;
 }
+
 .sub{
   color:#9298aa;
   margin-top:6px;
   font-size:13px;
 }
+
 .card{
   margin:22px 16px;
   padding:20px;
@@ -36,12 +41,14 @@ body{
   border-radius:18px;
   box-shadow:0 10px 30px #0006;
 }
+
 label{
   display:block;
   margin-bottom:9px;
   color:#b9bfd0;
   font-size:14px;
 }
+
 input{
   width:100%;
   padding:15px;
@@ -52,9 +59,11 @@ input{
   outline:none;
   font-size:14px;
 }
+
 input:focus{
   border-color:#7c5cff;
 }
+
 button{
   width:100%;
   margin-top:14px;
@@ -66,7 +75,11 @@ button{
   font-size:16px;
   font-weight:700;
 }
-button:active{transform:scale(.98)}
+
+button:active{
+  transform:scale(.98);
+}
+
 .status{
   margin-top:18px;
   padding:13px;
@@ -75,6 +88,7 @@ button:active{transform:scale(.98)}
   color:#8f96a9;
   font-size:13px;
 }
+
 .dot{
   display:inline-block;
   width:8px;
@@ -83,12 +97,14 @@ button:active{transform:scale(.98)}
   background:#777;
   margin-right:7px;
 }
+
 .info{
   color:#858b9d;
   font-size:12px;
   line-height:1.6;
   margin-top:18px;
 }
+
 .footer{
   text-align:center;
   color:#555b6c;
@@ -124,8 +140,9 @@ button:active{transform:scale(.98)}
   </div>
 
   <div class="info">
-    Paste a ShareChat room URL above and tap OPEN ROOM.
-    The room will open using the normal ShareChat webpage.
+    Paste a ShareChat room URL and tap OPEN ROOM.
+    DD1 will keep this page open while the ShareChat room
+    opens in a separate browser tab.
   </div>
 
 </div>
@@ -136,28 +153,54 @@ button:active{transform:scale(.98)}
 
 <script>
 function openRoom(){
-  const input=document.getElementById("roomLink");
-  const status=document.getElementById("status");
-  const url=input.value.trim();
+
+  const input = document.getElementById("roomLink");
+  const status = document.getElementById("status");
+  const url = input.value.trim();
 
   if(!url){
-    status.innerHTML='<span class="dot"></span>Please paste a room link';
+    status.innerHTML =
+      '<span class="dot"></span>Please paste a room link';
     return;
   }
 
   try{
-    const u=new URL(url);
 
-    if(!u.hostname.includes("sharechat.com")){
-      status.innerHTML='<span class="dot"></span>Please enter a ShareChat link';
+    const u = new URL(url);
+
+    if(
+      u.hostname !== "sharechat.com" &&
+      !u.hostname.endsWith(".sharechat.com")
+    ){
+
+      status.innerHTML =
+        '<span class="dot"></span>Please enter a ShareChat link';
+
       return;
     }
 
-    status.innerHTML='<span class="dot"></span>Opening ShareChat room...';
-    window.location.href=u.href;
+    status.innerHTML =
+      '<span class="dot"></span>Opening ShareChat room...';
+
+    const newTab = window.open(u.href, "_blank");
+
+    if(newTab){
+
+      status.innerHTML =
+        '<span class="dot"></span>ShareChat room opened';
+
+    }else{
+
+      status.innerHTML =
+        '<span class="dot"></span>Popup blocked — tap OPEN ROOM again';
+
+    }
 
   }catch(e){
-    status.innerHTML='<span class="dot"></span>Invalid room link';
+
+    status.innerHTML =
+      '<span class="dot"></span>Invalid room link';
+
   }
 }
 </script>
