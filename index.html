@@ -1,6 +1,112 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DD1 Ghost Hunter</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:#0b0b12;
+  color:white;
+  font-family:Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+.box{
+  width:100%;
+  max-width:500px;
+  background:#151522;
+  border:1px solid #333344;
+  border-radius:18px;
+  padding:24px;
+  text-align:center;
+}
+h1{margin-top:0}
+input{
+  width:100%;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid #555;
+  background:#0b0b12;
+  color:white;
+  font-size:15px;
+  margin:15px 0;
+}
+button{
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:10px;
+  background:#19a34a;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
+#status{
+  margin-top:15px;
+  color:#aaa;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h1>DD1 Ghost Hunter</h1>
+  <p>ShareChat Room</p>
+
+  <input
+    id="roomUrl"
+    type="url"
+    placeholder="Paste ShareChat room link"
+    autocomplete="off"
+  >
+
+  <button onclick="openRoom()">OPEN ROOM</button>
+
+  <div id="status">Paste a ShareChat chatroom link above.</div>
+</div>
+
+<script>
+function openRoom(){
+  const input=document.getElementById("roomUrl");
+  const status=document.getElementById("status");
+  const value=input.value.trim();
+
+  if(!value){
+    status.textContent="Please paste a ShareChat room link.";
+    return;
+  }
+
+  try{
+    const url=new URL(value);
+
+    if(!url.hostname.includes("sharechat.com")){
+      status.textContent="Please enter a ShareChat link.";
+      return;
+    }
+
+    status.textContent="Opening ShareChat room...";
+
+    window.location.href=url.href;
+  }catch(e){
+    status.textContent="Invalid link.";
+  }
+}
+
+document.getElementById("roomUrl").addEventListener("keydown",function(e){
+  if(e.key==="Enter") openRoom();
+});
+</script>
+</body>
+</html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DD1 Ghost Hunter</title>
