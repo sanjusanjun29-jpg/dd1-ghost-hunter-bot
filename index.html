@@ -1,2 +1,15 @@
-// Do NOT redirect to original ShareChat.
-document.getElementById("room").style.display="block";
+function joinRoom(){
+  const link = document.getElementById("roomLink").value.trim();
+
+  if(!link){
+    alert("Please paste Chatroom link");
+    return;
+  }
+
+  if(!link.includes("sharechat.com/chatroom")){
+    alert("Please enter a valid ShareChat Chatroom link");
+    return;
+  }
+
+  window.location.href = link;
+}
