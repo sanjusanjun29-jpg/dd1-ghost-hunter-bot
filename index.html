@@ -7,6 +7,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
   margin:0;
   min-height:100vh;
@@ -14,13 +15,24 @@ body{
   color:#fff;
   font-family:Arial,sans-serif;
 }
+
 .header{
   padding:24px 18px;
   background:linear-gradient(135deg,#171326,#090b13);
   border-bottom:1px solid #292d3b;
 }
-.logo{font-size:26px;font-weight:800}
-.sub{color:#9298aa;margin-top:6px;font-size:13px}
+
+.logo{
+  font-size:26px;
+  font-weight:800;
+}
+
+.sub{
+  color:#9298aa;
+  margin-top:6px;
+  font-size:13px;
+}
+
 .card{
   margin:22px 16px;
   padding:20px;
@@ -29,12 +41,14 @@ body{
   border-radius:18px;
   box-shadow:0 10px 30px #0006;
 }
+
 label{
   display:block;
   margin-bottom:9px;
   color:#b9bfd0;
   font-size:14px;
 }
+
 input{
   width:100%;
   padding:15px;
@@ -45,6 +59,7 @@ input{
   outline:none;
   font-size:14px;
 }
+
 button{
   width:100%;
   margin-top:14px;
@@ -56,9 +71,11 @@ button{
   font-size:16px;
   font-weight:700;
 }
+
 .mic{
   background:linear-gradient(135deg,#168bff,#4b5cff);
 }
+
 .room{
   display:none;
   margin-top:18px;
@@ -67,17 +84,20 @@ button{
   background:#080b13;
   border:1px solid #292e3d;
 }
+
 .roomTitle{
   font-size:18px;
   font-weight:700;
   margin-bottom:8px;
 }
+
 .roomUrl{
   color:#9298aa;
   font-size:12px;
   word-break:break-all;
   line-height:1.5;
 }
+
 .status{
   margin-top:18px;
   padding:13px;
@@ -86,6 +106,7 @@ button{
   color:#8f96a9;
   font-size:13px;
 }
+
 .dot{
   display:inline-block;
   width:8px;
@@ -94,12 +115,14 @@ button{
   background:#777;
   margin-right:7px;
 }
+
 .info{
   color:#858b9d;
   font-size:12px;
   line-height:1.6;
   margin-top:18px;
 }
+
 .footer{
   text-align:center;
   color:#555b6c;
@@ -144,10 +167,6 @@ button{
       🎙️ ENABLE MICROPHONE
     </button>
 
-    <button onclick="joinOriginalRoom()">
-      JOIN SHARECHAT ROOM
-    </button>
-
   </div>
 
   <div class="info">
@@ -163,7 +182,6 @@ button{
 
 <script>
 
-let savedRoomUrl = "";
 let micStream = null;
 
 function openRoom(){
@@ -176,8 +194,10 @@ function openRoom(){
   const url = input.value.trim();
 
   if(!url){
+
     status.innerHTML =
       '<span class="dot"></span>Please paste a room link';
+
     roomBox.style.display = "none";
     return;
   }
@@ -190,15 +210,16 @@ function openRoom(){
       u.hostname !== "sharechat.com" &&
       !u.hostname.endsWith(".sharechat.com")
     ){
+
       status.innerHTML =
         '<span class="dot"></span>Please enter a ShareChat link';
+
       roomBox.style.display = "none";
       return;
     }
 
-    savedRoomUrl = u.href;
+    roomUrl.textContent = u.href;
 
-    roomUrl.textContent = savedRoomUrl;
     roomBox.style.display = "block";
 
     status.innerHTML =
@@ -221,7 +242,7 @@ async function enableMicrophone(){
      !navigator.mediaDevices.getUserMedia){
 
     status.innerHTML =
-      '<span class="dot"></span>Microphone is not available in this browser/page';
+      '<span class="dot"></span>Microphone unavailable';
 
     return;
   }
@@ -238,18 +259,9 @@ async function enableMicrophone(){
   }catch(error){
 
     status.innerHTML =
-      '<span class="dot"></span>Microphone permission was denied or unavailable';
+      '<span class="dot"></span>Microphone permission denied';
 
   }
-}
-
-function joinOriginalRoom(){
-
-  if(!savedRoomUrl){
-    return;
-  }
-
-  window.location.href = savedRoomUrl;
 }
 
 </script>
