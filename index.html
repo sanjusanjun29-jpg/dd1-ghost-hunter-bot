@@ -60,10 +60,6 @@ input{
   font-size:14px;
 }
 
-input:focus{
-  border-color:#7c5cff;
-}
-
 button{
   width:100%;
   margin-top:14px;
@@ -76,8 +72,26 @@ button{
   font-weight:700;
 }
 
-button:active{
-  transform:scale(.98);
+.room{
+  display:none;
+  margin-top:18px;
+  padding:18px;
+  border-radius:14px;
+  background:#080b13;
+  border:1px solid #292e3d;
+}
+
+.roomTitle{
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.roomUrl{
+  color:#9298aa;
+  font-size:12px;
+  word-break:break-all;
+  line-height:1.5;
 }
 
 .status{
@@ -139,10 +153,19 @@ button:active{
     Waiting for room link
   </div>
 
+  <div class="room" id="roomBox">
+    <div class="roomTitle">👻 DD1 Room Ready</div>
+
+    <div class="roomUrl" id="roomUrl"></div>
+
+    <button onclick="joinOriginalRoom()">
+      JOIN SHARECHAT ROOM
+    </button>
+  </div>
+
   <div class="info">
     Paste a ShareChat room URL and tap OPEN ROOM.
-    DD1 will keep this page open while the ShareChat room
-    opens in a separate browser tab.
+    DD1 will first show the room information here.
   </div>
 
 </div>
@@ -152,15 +175,25 @@ button:active{
 </div>
 
 <script>
+
+let savedRoomUrl = "";
+
 function openRoom(){
 
   const input = document.getElementById("roomLink");
   const status = document.getElementById("status");
+  const roomBox = document.getElementById("roomBox");
+  const roomUrl = document.getElementById("roomUrl");
+
   const url = input.value.trim();
 
   if(!url){
+
     status.innerHTML =
       '<span class="dot"></span>Please paste a room link';
+
+    roomBox.style.display = "none";
+
     return;
   }
 
@@ -176,33 +209,39 @@ function openRoom(){
       status.innerHTML =
         '<span class="dot"></span>Please enter a ShareChat link';
 
+      roomBox.style.display = "none";
+
       return;
     }
 
+    savedRoomUrl = u.href;
+
+    roomUrl.textContent = savedRoomUrl;
+
+    roomBox.style.display = "block";
+
     status.innerHTML =
-      '<span class="dot"></span>Opening ShareChat room...';
-
-    const newTab = window.open(u.href, "_blank");
-
-    if(newTab){
-
-      status.innerHTML =
-        '<span class="dot"></span>ShareChat room opened';
-
-    }else{
-
-      status.innerHTML =
-        '<span class="dot"></span>Popup blocked — tap OPEN ROOM again';
-
-    }
+      '<span class="dot"></span>Room link loaded in DD1';
 
   }catch(e){
+
+    roomBox.style.display = "none";
 
     status.innerHTML =
       '<span class="dot"></span>Invalid room link';
 
   }
 }
+
+function joinOriginalRoom(){
+
+  if(!savedRoomUrl){
+    return;
+  }
+
+  window.location.href = savedRoomUrl;
+}
+
 </script>
 
 </body>
