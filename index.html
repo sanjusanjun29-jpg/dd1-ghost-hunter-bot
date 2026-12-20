@@ -4,51 +4,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DD1 Ghost Hunter</title>
-
 <style>
 *{box-sizing:border-box}
-
 body{
   margin:0;
   min-height:100vh;
   background:#080a12;
   color:#fff;
-  font-family:Arial,sans-serif;
+  font-family:Arial,sans-serif
 }
-
 .header{
   padding:24px 18px;
   background:linear-gradient(135deg,#171326,#090b13);
-  border-bottom:1px solid #292d3b;
+  border-bottom:1px solid #292d3b
 }
-
-.logo{
-  font-size:26px;
-  font-weight:800;
-}
-
-.sub{
-  color:#9298aa;
-  margin-top:6px;
-  font-size:13px;
-}
-
+.logo{font-size:26px;font-weight:800}
+.sub{color:#9298aa;margin-top:6px;font-size:13px}
 .card{
   margin:22px 16px;
   padding:20px;
   background:#111521;
   border:1px solid #292e3d;
-  border-radius:18px;
-  box-shadow:0 10px 30px #0006;
+  border-radius:18px
 }
-
 label{
   display:block;
   margin-bottom:9px;
   color:#b9bfd0;
-  font-size:14px;
+  font-size:14px
 }
-
 input{
   width:100%;
   padding:15px;
@@ -57,9 +41,8 @@ input{
   background:#080b13;
   color:#fff;
   outline:none;
-  font-size:14px;
+  font-size:14px
 }
-
 button{
   width:100%;
   margin-top:14px;
@@ -69,65 +52,52 @@ button{
   background:linear-gradient(135deg,#7658ff,#9b45ff);
   color:white;
   font-size:16px;
-  font-weight:700;
+  font-weight:700
 }
-
-.mic{
-  background:linear-gradient(135deg,#168bff,#4b5cff);
-}
-
+.mic{background:linear-gradient(135deg,#168bff,#4b5cff)}
+.open{background:linear-gradient(135deg,#18a957,#087f42)}
 .room{
   display:none;
   margin-top:18px;
   padding:18px;
   border-radius:14px;
   background:#080b13;
-  border:1px solid #292e3d;
+  border:1px solid #292e3d
 }
-
-.roomTitle{
-  font-size:18px;
-  font-weight:700;
-  margin-bottom:8px;
-}
-
+.roomTitle{font-size:18px;font-weight:700;margin-bottom:8px}
 .roomUrl{
   color:#9298aa;
   font-size:12px;
   word-break:break-all;
-  line-height:1.5;
+  line-height:1.5
 }
-
 .status{
   margin-top:18px;
   padding:13px;
   border-radius:11px;
   background:#0a0e17;
   color:#8f96a9;
-  font-size:13px;
+  font-size:13px
 }
-
 .dot{
   display:inline-block;
   width:8px;
   height:8px;
   border-radius:50%;
   background:#777;
-  margin-right:7px;
+  margin-right:7px
 }
-
 .info{
   color:#858b9d;
   font-size:12px;
   line-height:1.6;
-  margin-top:18px;
+  margin-top:18px
 }
-
 .footer{
   text-align:center;
   color:#555b6c;
   font-size:11px;
-  padding:20px;
+  padding:20px
 }
 </style>
 </head>
@@ -141,107 +111,108 @@ button{
 
 <div class="card">
 
-  <label>ShareChat Room Link</label>
+<label>ShareChat Room Link</label>
 
-  <input
-    id="roomLink"
-    type="url"
-    placeholder="Paste ShareChat room link here"
-    autocomplete="off"
-  >
+<input
+  id="roomLink"
+  type="url"
+  placeholder="Paste ShareChat room link here"
+  autocomplete="off"
+>
 
-  <button onclick="openRoom()">OPEN ROOM</button>
+<button onclick="openRoom()">OPEN ROOM</button>
 
-  <div class="status" id="status">
-    <span class="dot"></span>
-    Waiting for room link
-  </div>
+<div class="status" id="status">
+  <span class="dot"></span>
+  Waiting for room link
+</div>
 
-  <div class="room" id="roomBox">
+<div class="room" id="roomBox">
 
-    <div class="roomTitle">👻 DD1 Room Ready</div>
+  <div class="roomTitle">👻 DD1 Room Ready</div>
 
-    <div class="roomUrl" id="roomUrl"></div>
+  <div class="roomUrl" id="roomUrl"></div>
 
-    <button class="mic" onclick="enableMicrophone()">
-      🎙️ ENABLE MICROPHONE
-    </button>
+  <button class="mic" onclick="enableMicrophone()">
+    🎙️ ENABLE MICROPHONE
+  </button>
 
-  </div>
+  <button class="open" onclick="openShareChatRoom()">
+    🚀 OPEN SHARECHAT ROOM
+  </button>
 
-  <div class="info">
-    Paste a ShareChat room URL and tap OPEN ROOM.
-    Then allow microphone permission when Chrome asks.
-  </div>
+</div>
+
+<div class="info">
+Paste a ShareChat room URL and tap OPEN ROOM.
+Enable microphone if needed, then use OPEN SHARECHAT ROOM.
+</div>
 
 </div>
 
 <div class="footer">
-  DD1 Ghost Hunter • Interface
+DD1 Ghost Hunter • Interface
 </div>
 
 <script>
 
-let micStream = null;
+let savedRoomUrl="";
 
 function openRoom(){
 
-  const input = document.getElementById("roomLink");
-  const status = document.getElementById("status");
-  const roomBox = document.getElementById("roomBox");
-  const roomUrl = document.getElementById("roomUrl");
+  const input=document.getElementById("roomLink");
+  const status=document.getElementById("status");
+  const roomBox=document.getElementById("roomBox");
+  const roomUrl=document.getElementById("roomUrl");
 
-  const url = input.value.trim();
+  const url=input.value.trim();
 
   if(!url){
-
-    status.innerHTML =
+    status.innerHTML=
       '<span class="dot"></span>Please paste a room link';
-
-    roomBox.style.display = "none";
+    roomBox.style.display="none";
     return;
   }
 
   try{
 
-    const u = new URL(url);
+    const u=new URL(url);
 
     if(
-      u.hostname !== "sharechat.com" &&
+      u.hostname!=="sharechat.com" &&
       !u.hostname.endsWith(".sharechat.com")
     ){
-
-      status.innerHTML =
+      status.innerHTML=
         '<span class="dot"></span>Please enter a ShareChat link';
-
-      roomBox.style.display = "none";
+      roomBox.style.display="none";
       return;
     }
 
-    roomUrl.textContent = u.href;
+    savedRoomUrl=u.href;
 
-    roomBox.style.display = "block";
+    roomUrl.textContent=savedRoomUrl;
+    roomBox.style.display="block";
 
-    status.innerHTML =
-      '<span class="dot"></span>Room link loaded in DD1';
+    status.innerHTML=
+      '<span class="dot"></span>DD1 Room Ready';
 
   }catch(e){
 
-    roomBox.style.display = "none";
+    roomBox.style.display="none";
 
-    status.innerHTML =
+    status.innerHTML=
       '<span class="dot"></span>Invalid room link';
   }
 }
 
 async function enableMicrophone(){
 
-  const status = document.getElementById("status");
+  const status=document.getElementById("status");
 
   if(!navigator.mediaDevices ||
      !navigator.mediaDevices.getUserMedia){
 
-    status.innerHTML =
+    status.innerHTML=
       '<span class="dot"></span>Microphone unavailable';
 
     return;
@@ -249,19 +220,28 @@ async function enableMicrophone(){
 
   try{
 
-    micStream = await navigator.mediaDevices.getUserMedia({
+    await navigator.mediaDevices.getUserMedia({
       audio:true
     });
 
-    status.innerHTML =
+    status.innerHTML=
       '<span class="dot"></span>🎙️ Microphone permission granted';
 
   }catch(error){
 
-    status.innerHTML =
+    status.innerHTML=
       '<span class="dot"></span>Microphone permission denied';
 
   }
+}
+
+function openShareChatRoom(){
+
+  if(!savedRoomUrl){
+    return;
+  }
+
+  window.open(savedRoomUrl,"_blank");
 }
 
 </script>
