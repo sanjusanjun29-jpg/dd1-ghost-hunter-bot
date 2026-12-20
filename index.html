@@ -7,7 +7,6 @@
 
 <style>
 *{box-sizing:border-box}
-
 body{
   margin:0;
   min-height:100vh;
@@ -15,24 +14,13 @@ body{
   color:#fff;
   font-family:Arial,sans-serif;
 }
-
 .header{
   padding:24px 18px;
   background:linear-gradient(135deg,#171326,#090b13);
   border-bottom:1px solid #292d3b;
 }
-
-.logo{
-  font-size:26px;
-  font-weight:800;
-}
-
-.sub{
-  color:#9298aa;
-  margin-top:6px;
-  font-size:13px;
-}
-
+.logo{font-size:26px;font-weight:800}
+.sub{color:#9298aa;margin-top:6px;font-size:13px}
 .card{
   margin:22px 16px;
   padding:20px;
@@ -41,14 +29,12 @@ body{
   border-radius:18px;
   box-shadow:0 10px 30px #0006;
 }
-
 label{
   display:block;
   margin-bottom:9px;
   color:#b9bfd0;
   font-size:14px;
 }
-
 input{
   width:100%;
   padding:15px;
@@ -59,7 +45,6 @@ input{
   outline:none;
   font-size:14px;
 }
-
 button{
   width:100%;
   margin-top:14px;
@@ -71,7 +56,9 @@ button{
   font-size:16px;
   font-weight:700;
 }
-
+.mic{
+  background:linear-gradient(135deg,#168bff,#4b5cff);
+}
 .room{
   display:none;
   margin-top:18px;
@@ -80,20 +67,17 @@ button{
   background:#080b13;
   border:1px solid #292e3d;
 }
-
 .roomTitle{
   font-size:18px;
   font-weight:700;
   margin-bottom:8px;
 }
-
 .roomUrl{
   color:#9298aa;
   font-size:12px;
   word-break:break-all;
   line-height:1.5;
 }
-
 .status{
   margin-top:18px;
   padding:13px;
@@ -102,7 +86,6 @@ button{
   color:#8f96a9;
   font-size:13px;
 }
-
 .dot{
   display:inline-block;
   width:8px;
@@ -111,14 +94,12 @@ button{
   background:#777;
   margin-right:7px;
 }
-
 .info{
   color:#858b9d;
   font-size:12px;
   line-height:1.6;
   margin-top:18px;
 }
-
 .footer{
   text-align:center;
   color:#555b6c;
@@ -154,18 +135,24 @@ button{
   </div>
 
   <div class="room" id="roomBox">
+
     <div class="roomTitle">👻 DD1 Room Ready</div>
 
     <div class="roomUrl" id="roomUrl"></div>
 
+    <button class="mic" onclick="enableMicrophone()">
+      🎙️ ENABLE MICROPHONE
+    </button>
+
     <button onclick="joinOriginalRoom()">
       JOIN SHARECHAT ROOM
     </button>
+
   </div>
 
   <div class="info">
     Paste a ShareChat room URL and tap OPEN ROOM.
-    DD1 will first show the room information here.
+    Then allow microphone permission when Chrome asks.
   </div>
 
 </div>
@@ -177,6 +164,7 @@ button{
 <script>
 
 let savedRoomUrl = "";
+let micStream = null;
 
 function openRoom(){
 
@@ -188,12 +176,9 @@ function openRoom(){
   const url = input.value.trim();
 
   if(!url){
-
     status.innerHTML =
       '<span class="dot"></span>Please paste a room link';
-
     roomBox.style.display = "none";
-
     return;
   }
 
@@ -205,19 +190,15 @@ function openRoom(){
       u.hostname !== "sharechat.com" &&
       !u.hostname.endsWith(".sharechat.com")
     ){
-
       status.innerHTML =
         '<span class="dot"></span>Please enter a ShareChat link';
-
       roomBox.style.display = "none";
-
       return;
     }
 
     savedRoomUrl = u.href;
 
     roomUrl.textContent = savedRoomUrl;
-
     roomBox.style.display = "block";
 
     status.innerHTML =
@@ -229,6 +210,35 @@ function openRoom(){
 
     status.innerHTML =
       '<span class="dot"></span>Invalid room link';
+  }
+}
+
+async function enableMicrophone(){
+
+  const status = document.getElementById("status");
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
+
+    status.innerHTML =
+      '<span class="dot"></span>Microphone is not available in this browser/page';
+
+    return;
+  }
+
+  try{
+
+    micStream = await navigator.mediaDevices.getUserMedia({
+      audio:true
+    });
+
+    status.innerHTML =
+      '<span class="dot"></span>🎙️ Microphone permission granted';
+
+  }catch(error){
+
+    status.innerHTML =
+      '<span class="dot"></span>Microphone permission was denied or unavailable';
 
   }
 }
