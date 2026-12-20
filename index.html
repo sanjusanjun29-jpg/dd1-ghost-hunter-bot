@@ -4,6 +4,163 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DD1 Ghost Hunter</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b0b12;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 500px;
+      background: #151522;
+      border: 1px solid #33334a;
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 10px 35px rgba(0,0,0,.45);
+    }
+
+    .logo {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 5px 0;
+      font-size: 28px;
+    }
+
+    .sub {
+      color: #aaaabd;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #44445c;
+      background: #0d0d15;
+      color: white;
+      font-size: 15px;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    input:focus {
+      border-color: #7c5cff;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 12px;
+      background: #6d4aff;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(.98);
+    }
+
+    #status {
+      margin-top: 16px;
+      color: #aaaabd;
+      font-size: 14px;
+      min-height: 20px;
+    }
+
+    .note {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #77778c;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="logo">👻</div>
+
+    <h1>DD1 Ghost Hunter</h1>
+    <div class="sub">ShareChat Room Launcher</div>
+
+    <input
+      id="roomUrl"
+      type="url"
+      placeholder="Paste ShareChat room link here"
+      autocomplete="off"
+    >
+
+    <button onclick="openRoom()">OPEN ROOM</button>
+
+    <div id="status"></div>
+
+    <div class="note">
+      Paste a ShareChat chatroom URL and open the room in a new browser tab.
+    </div>
+  </div>
+
+  <script>
+    function openRoom() {
+      const input = document.getElementById("roomUrl");
+      const status = document.getElementById("status");
+      const url = input.value.trim();
+
+      if (!url) {
+        status.textContent = "Please paste a ShareChat room link.";
+        return;
+      }
+
+      try {
+        const parsed = new URL(url);
+
+        if (!parsed.hostname.includes("sharechat.com")) {
+          status.textContent = "Please enter a valid ShareChat link.";
+          return;
+        }
+
+        status.textContent = "Opening ShareChat room...";
+
+        window.open(parsed.href, "_blank");
+      } catch (error) {
+        status.textContent = "Invalid link. Please check the URL.";
+      }
+    }
+
+    document.getElementById("roomUrl").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        openRoom();
+      }
+    });
+  </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DD1 Ghost Hunter</title>
   <style>
     body {
       margin: 0;
