@@ -4,261 +4,163 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DD1 Ghost Hunter</title>
+
 <style>
 *{box-sizing:border-box}
 body{
   margin:0;
   min-height:100vh;
-  background:#0b0b12;
-  color:white;
+  background:#080a12;
+  color:#fff;
   font-family:Arial,sans-serif;
-  display:flex;
-  justify-content:center;
-  align-items:center;
+}
+.header{
+  padding:24px 18px;
+  background:linear-gradient(135deg,#171326,#090b13);
+  border-bottom:1px solid #292d3b;
+}
+.logo{
+  font-size:26px;
+  font-weight:800;
+}
+.sub{
+  color:#9298aa;
+  margin-top:6px;
+  font-size:13px;
+}
+.card{
+  margin:22px 16px;
   padding:20px;
-}
-.box{
-  width:100%;
-  max-width:500px;
-  background:#151522;
-  border:1px solid #333344;
+  background:#111521;
+  border:1px solid #292e3d;
   border-radius:18px;
-  padding:24px;
-  text-align:center;
+  box-shadow:0 10px 30px #0006;
 }
-h1{margin-top:0}
+label{
+  display:block;
+  margin-bottom:9px;
+  color:#b9bfd0;
+  font-size:14px;
+}
 input{
   width:100%;
   padding:15px;
-  border-radius:10px;
-  border:1px solid #555;
-  background:#0b0b12;
-  color:white;
-  font-size:15px;
-  margin:15px 0;
+  border-radius:12px;
+  border:1px solid #343a4c;
+  background:#080b13;
+  color:#fff;
+  outline:none;
+  font-size:14px;
+}
+input:focus{
+  border-color:#7c5cff;
 }
 button{
   width:100%;
+  margin-top:14px;
   padding:15px;
   border:0;
-  border-radius:10px;
-  background:#19a34a;
+  border-radius:12px;
+  background:linear-gradient(135deg,#7658ff,#9b45ff);
   color:white;
   font-size:16px;
-  font-weight:bold;
+  font-weight:700;
 }
-#status{
-  margin-top:15px;
-  color:#aaa;
-  font-size:14px;
+button:active{transform:scale(.98)}
+.status{
+  margin-top:18px;
+  padding:13px;
+  border-radius:11px;
+  background:#0a0e17;
+  color:#8f96a9;
+  font-size:13px;
+}
+.dot{
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#777;
+  margin-right:7px;
+}
+.info{
+  color:#858b9d;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:18px;
+}
+.footer{
+  text-align:center;
+  color:#555b6c;
+  font-size:11px;
+  padding:20px;
 }
 </style>
 </head>
 
 <body>
-<div class="box">
-  <h1>DD1 Ghost Hunter</h1>
-  <p>ShareChat Room</p>
+
+<div class="header">
+  <div class="logo">👻 DD1 Ghost Hunter</div>
+  <div class="sub">ShareChat Room Support Interface</div>
+</div>
+
+<div class="card">
+
+  <label>ShareChat Room Link</label>
 
   <input
-    id="roomUrl"
+    id="roomLink"
     type="url"
-    placeholder="Paste ShareChat room link"
+    placeholder="Paste ShareChat room link here"
     autocomplete="off"
   >
 
   <button onclick="openRoom()">OPEN ROOM</button>
 
-  <div id="status">Paste a ShareChat chatroom link above.</div>
+  <div class="status" id="status">
+    <span class="dot"></span>
+    Waiting for room link
+  </div>
+
+  <div class="info">
+    Paste a ShareChat room URL above and tap OPEN ROOM.
+    The room will open using the normal ShareChat webpage.
+  </div>
+
+</div>
+
+<div class="footer">
+  DD1 Ghost Hunter • Interface
 </div>
 
 <script>
 function openRoom(){
-  const input=document.getElementById("roomUrl");
+  const input=document.getElementById("roomLink");
   const status=document.getElementById("status");
-  const value=input.value.trim();
+  const url=input.value.trim();
 
-  if(!value){
-    status.textContent="Please paste a ShareChat room link.";
+  if(!url){
+    status.innerHTML='<span class="dot"></span>Please paste a room link';
     return;
   }
 
   try{
-    const url=new URL(value);
+    const u=new URL(url);
 
-    if(!url.hostname.includes("sharechat.com")){
-      status.textContent="Please enter a ShareChat link.";
+    if(!u.hostname.includes("sharechat.com")){
+      status.innerHTML='<span class="dot"></span>Please enter a ShareChat link';
       return;
     }
 
-    status.textContent="Opening ShareChat room...";
+    status.innerHTML='<span class="dot"></span>Opening ShareChat room...';
+    window.location.href=u.href;
 
-    window.location.href=url.href;
   }catch(e){
-    status.textContent="Invalid link.";
+    status.innerHTML='<span class="dot"></span>Invalid room link';
   }
 }
-
-document.getElementById("roomUrl").addEventListener("keydown",function(e){
-  if(e.key==="Enter") openRoom();
-});
 </script>
-</body>
-</html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DD1 Ghost Hunter</title>
-
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #0b0b12;
-      color: white;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 500px;
-      background: #151522;
-      border: 1px solid #33334a;
-      border-radius: 20px;
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: 0 10px 35px rgba(0,0,0,.45);
-    }
-
-    .logo {
-      font-size: 48px;
-      margin-bottom: 8px;
-    }
-
-    h1 {
-      margin: 5px 0;
-      font-size: 28px;
-    }
-
-    .sub {
-      color: #aaaabd;
-      margin-bottom: 25px;
-    }
-
-    input {
-      width: 100%;
-      padding: 15px;
-      border-radius: 12px;
-      border: 1px solid #44445c;
-      background: #0d0d15;
-      color: white;
-      font-size: 15px;
-      outline: none;
-      margin-bottom: 14px;
-    }
-
-    input:focus {
-      border-color: #7c5cff;
-    }
-
-    button {
-      width: 100%;
-      padding: 15px;
-      border: 0;
-      border-radius: 12px;
-      background: #6d4aff;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:active {
-      transform: scale(.98);
-    }
-
-    #status {
-      margin-top: 16px;
-      color: #aaaabd;
-      font-size: 14px;
-      min-height: 20px;
-    }
-
-    .note {
-      margin-top: 20px;
-      font-size: 12px;
-      color: #77778c;
-      line-height: 1.5;
-    }
-  </style>
-</head>
-
-<body>
-
-  <div class="card">
-    <div class="logo">👻</div>
-
-    <h1>DD1 Ghost Hunter</h1>
-    <div class="sub">ShareChat Room Launcher</div>
-
-    <input
-      id="roomUrl"
-      type="url"
-      placeholder="Paste ShareChat room link here"
-      autocomplete="off"
-    >
-
-    <button onclick="openRoom()">OPEN ROOM</button>
-
-    <div id="status"></div>
-
-    <div class="note">
-      Paste a ShareChat chatroom URL and open the room in a new browser tab.
-    </div>
-  </div>
-
-  <script>
-    function openRoom() {
-      const input = document.getElementById("roomUrl");
-      const status = document.getElementById("status");
-      const url = input.value.trim();
-
-      if (!url) {
-        status.textContent = "Please paste a ShareChat room link.";
-        return;
-      }
-
-      try {
-        const parsed = new URL(url);
-
-        if (!parsed.hostname.includes("sharechat.com")) {
-          status.textContent = "Please enter a valid ShareChat link.";
-          return;
-        }
-
-        status.textContent = "Opening ShareChat room...";
-
-        window.open(parsed.href, "_blank");
-      } catch (error) {
-        status.textContent = "Invalid link. Please check the URL.";
-      }
-    }
-
-    document.getElementById("roomUrl").addEventListener("keydown", function(event) {
-      if (event.key === "Enter") {
-        openRoom();
-      }
-    });
-  </script>
 
 </body>
 </html>
