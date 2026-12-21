@@ -2,7 +2,7 @@
 <html lang="kn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
 <title>DD1 Ghost Hunter</title>
 
@@ -13,7 +13,6 @@
 
 body{
   margin:0;
-  min-height:100vh;
   background:#050711;
   color:#fff;
   font-family:Arial,sans-serif;
@@ -28,15 +27,14 @@ body{
 
 .header{
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
   margin-bottom:14px;
 }
 
 .logo{
   font-size:24px;
   font-weight:900;
-  letter-spacing:1px;
 }
 
 .logo span{
@@ -50,7 +48,7 @@ body{
   border:2px solid #ffb000;
   background:#201500;
   color:#ffbd19;
-  font-size:25px;
+  font-size:24px;
 }
 
 .inputRow{
@@ -65,7 +63,7 @@ input{
   border-radius:15px;
   border:2px solid #884cff;
   background:#0c0b1b;
-  color:white;
+  color:#fff;
   font-size:14px;
   outline:none;
 }
@@ -76,17 +74,16 @@ input{
   border-radius:15px;
   background:linear-gradient(135deg,#ffd000,#ff3bce);
   font-weight:900;
-  font-size:15px;
 }
 
 .status{
   margin-top:16px;
   padding:14px;
   border-radius:15px;
-  background:#260d15;
-  border:1px solid #8b2635;
   text-align:center;
-  color:#ff9da9;
+  background:#101321;
+  border:1px solid #30374d;
+  color:#bfc7d8;
   font-weight:bold;
 }
 
@@ -105,7 +102,7 @@ input{
 }
 
 .live{
-  color:#ff3434;
+  color:#ff4040;
   font-weight:900;
 }
 
@@ -117,14 +114,14 @@ input{
 
 .online small{
   display:block;
-  color:#fff;
   margin-top:5px;
-  font-size:17px;
+  color:#fff;
+  font-size:16px;
 }
 
 .roomName{
   margin-top:18px;
-  font-size:27px;
+  font-size:25px;
   font-weight:900;
 }
 
@@ -137,13 +134,13 @@ input{
 
 .label{
   color:#7d879b;
-  font-size:13px;
+  font-size:12px;
   text-transform:uppercase;
 }
 
 .value{
   margin-top:5px;
-  font-size:17px;
+  font-size:16px;
   font-weight:bold;
   word-break:break-word;
 }
@@ -155,8 +152,8 @@ input{
   background:#071b1b;
   border:1px solid #075c54;
   color:#00ffc2;
-  font-weight:bold;
   text-align:center;
+  font-weight:bold;
 }
 
 .section{
@@ -167,7 +164,15 @@ input{
   margin-bottom:10px;
   font-size:17px;
   font-weight:900;
-  letter-spacing:.5px;
+}
+
+.empty{
+  padding:18px;
+  border-radius:15px;
+  background:#0b111c;
+  border:1px solid #273149;
+  color:#8993a8;
+  text-align:center;
 }
 
 .speaker{
@@ -194,7 +199,7 @@ input{
   display:flex;
   align-items:center;
   justify-content:center;
-  background:linear-gradient(135deg,#8b35ff,#00d9ff);
+  background:#172033;
   font-size:22px;
 }
 
@@ -206,15 +211,6 @@ input{
   color:#9ca6b9;
   font-size:13px;
   margin-top:4px;
-}
-
-.unmuted{
-  padding:8px 12px;
-  border-radius:14px;
-  background:#06352c;
-  color:#00ffad;
-  font-size:12px;
-  font-weight:bold;
 }
 
 .comment{
@@ -237,11 +233,6 @@ input{
   color:#e5e8ef;
 }
 
-.time{
-  color:#788298;
-  font-size:12px;
-}
-
 .note{
   margin-top:15px;
   padding:12px;
@@ -259,11 +250,15 @@ input{
 <div class="container">
 
   <div class="header">
+
     <div class="logo">
       DD1 <span>Ghost Hunter</span>
     </div>
 
-    <button class="mic" onclick="toggleMic()">🎙️</button>
+    <button class="mic" onclick="toggleMic()">
+      🎙️
+    </button>
+
   </div>
 
 
@@ -275,7 +270,7 @@ input{
       placeholder="Chatroom link paste ಮಾಡಿ..."
     >
 
-    <button class="join" onclick="openRoom()">
+    <button class="join" onclick="joinRoom()">
       JOIN
     </button>
 
@@ -283,7 +278,7 @@ input{
 
 
   <div id="status" class="status">
-    CHATROOM LINK PASTE ಮಾಡಿ JOIN ಒತ್ತಿ
+    Chatroom link paste ಮಾಡಿ JOIN ಒತ್ತಿ
   </div>
 
 
@@ -297,38 +292,60 @@ input{
 
       <div class="online">
         🟢 Active / Online
-        <small id="onlineCount">0 / 135</small>
+        <small id="onlineCount">
+          LIVE DATA UNAVAILABLE
+        </small>
       </div>
 
     </div>
 
 
     <div class="roomName" id="roomName">
-      ಕನ್ನಡ ಲೈವ್ 🔥
+      Room information unavailable
     </div>
 
 
     <div class="details">
 
       <div>
-        <div class="label">Host</div>
-        <div class="value" id="hostName">
-          Waiting for room...
+
+        <div class="label">
+          Host
         </div>
+
+        <div
+          class="value"
+          id="hostName"
+        >
+          LIVE DATA UNAVAILABLE
+        </div>
+
       </div>
 
+
       <div>
-        <div class="label">Room</div>
-        <div class="value" id="roomTitle">
-          ಕನ್ನಡ ಲೈವ್
+
+        <div class="label">
+          Room
         </div>
+
+        <div
+          class="value"
+          id="roomTitle"
+        >
+          LIVE DATA UNAVAILABLE
+        </div>
+
       </div>
 
     </div>
 
 
-    <div class="voice" id="voiceStatus">
-      🎙️ VOICE: LISTENING
+    <div
+      class="voice"
+      id="voiceStatus"
+    >
+      🎙️ VOICE: WAITING
     </div>
 
   </div>
@@ -340,78 +357,11 @@ input{
       🎙️ LIVE SPEAKERS
     </div>
 
-    <div class="speaker">
-
-      <div class="person">
-
-        <div class="avatar">👑</div>
-
-        <div>
-          <div class="personName" id="speakerHost">
-            Host
-          </div>
-
-          <div class="role">
-            HOST • Seat #1
-          </div>
-        </div>
-
-      </div>
-
-      <div class="unmuted">
-        UNMUTED
-      </div>
-
-    </div>
-
-
-    <div class="speaker">
-
-      <div class="person">
-
-        <div class="avatar">👤</div>
-
-        <div>
-          <div class="personName">
-            Listener 1
-          </div>
-
-          <div class="role">
-            LISTENER • Seat #2
-          </div>
-        </div>
-
-      </div>
-
-      <div class="unmuted">
-        ONLINE
-      </div>
-
-    </div>
-
-
-    <div class="speaker">
-
-      <div class="person">
-
-        <div class="avatar">👤</div>
-
-        <div>
-          <div class="personName">
-            Listener 2
-          </div>
-
-          <div class="role">
-            LISTENER • Seat #3
-          </div>
-        </div>
-
-      </div>
-
-      <div class="unmuted">
-        ONLINE
-      </div>
-
+    <div
+      id="speakers"
+      class="empty"
+    >
+      Live speaker data unavailable
     </div>
 
   </div>
@@ -421,62 +371,24 @@ input{
 
     <div class="sectionTitle">
       💬 REAL-TIME COMMENTS
-      <span style="color:#00ff9d;float:right;">
-        🟢 LIVE
-      </span>
     </div>
 
-
-    <div id="comments">
-
-      <div class="comment">
-
-        <div class="commentTop">
-          <span>Raju</span>
-          <span class="time">LIVE</span>
-        </div>
-
-        <div class="commentText">
-          Hi DD1 👋
-        </div>
-
-      </div>
-
-
-      <div class="comment">
-
-        <div class="commentTop">
-          <span>Meena</span>
-          <span class="time">LIVE</span>
-        </div>
-
-        <div class="commentText">
-          ಕನ್ನಡ ಲೈವ್ ❤️
-        </div>
-
-      </div>
-
-
-      <div class="comment">
-
-        <div class="commentTop">
-          <span>Kiran</span>
-          <span class="time">LIVE</span>
-        </div>
-
-        <div class="commentText">
-          Super room 🔥
-        </div>
-
-      </div>
-
+    <div
+      id="comments"
+      class="empty"
+    >
+      Live comment data unavailable
     </div>
 
   </div>
 
 
-  <div class="note" id="linkInfo">
-    ℹ️ Room link paste ಮಾಡಿದ ನಂತರ DD1 room information ಇಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.
+  <div
+    id="linkInfo"
+    class="note"
+  >
+    ShareChat integration data ಬಂದಾಗ
+    ಇಲ್ಲಿ live room information ತೋರಿಸಲಾಗುತ್ತದೆ.
   </div>
 
 </div>
@@ -487,100 +399,456 @@ input{
 let micOn = false;
 
 
-function openRoom(){
+/*
+  IMPORTANT:
 
-  const link =
-    document.getElementById("roomLink").value.trim();
+  ಇಲ್ಲಿ ಯಾವುದೇ fake Host,
+  fake listener,
+  fake online count ಅಥವಾ
+  fake comments ಇಲ್ಲ.
 
-  const status =
-    document.getElementById("status");
+  Official ShareChat integration/backend
+  ಬಂದ ನಂತರ ಈ API endpoint ಅನ್ನು
+  ನಿಮ್ಮ actual backend endpointಗೆ
+  ಬದಲಿಸಬೇಕು.
+*/
 
-  if(!link){
-
-    status.textContent =
-      "⚠️ ಮೊದಲು Chatroom link paste ಮಾಡಿ";
-
-    return;
-  }
-
-
-  if(
-    !link.includes("sharechat.com/chatroom/")
-  ){
-
-    status.textContent =
-      "⚠️ ಇದು ShareChat Chatroom link ಅಲ್ಲ";
-
-    return;
-  }
+const API_ENDPOINT =
+  "/api/chatroom";
 
 
-  /*
-    ShareChatಗೆ redirect ಮಾಡುವುದಿಲ್ಲ.
-    Link ಅನ್ನು DD1 page ಒಳಗೇ process ಮಾಡುತ್ತೇವೆ.
-  */
-
-
-  let roomId = "Unknown";
-
+function getRoomId(link){
 
   try{
 
     const url = new URL(link);
 
     const parts =
-      url.pathname.split("/").filter(Boolean);
+      url.pathname
+        .split("/")
+        .filter(Boolean);
 
     const index =
       parts.indexOf("chatroom");
 
-    if(index !== -1 && parts[index+1]){
+    if(
+      index !== -1 &&
+      parts[index + 1]
+    ){
 
-      roomId = parts[index+1];
+      return parts[index + 1];
 
     }
 
-  }catch(e){}
+  }catch(error){
+
+    return null;
+
+  }
+
+  return null;
+}
 
 
-  status.textContent =
-    "🟢 DD1 ROOM CONNECTED";
+async function joinRoom(){
+
+  const input =
+    document.getElementById("roomLink");
+
+  const link =
+    input.value.trim();
+
+  const status =
+    document.getElementById("status");
 
 
-  document.getElementById("onlineCount")
-    .textContent = "3 / 135";
+  if(!link){
+
+    status.textContent =
+      "⚠️ Chatroom link paste ಮಾಡಿ";
+
+    return;
+  }
+
+
+  if(
+    !link.includes(
+      "sharechat.com/chatroom/"
+    )
+  ){
+
+    status.textContent =
+      "⚠️ Valid ShareChat Chatroom link ಹಾಕಿ";
+
+    return;
+  }
+
+
+  const roomId =
+    getRoomId(link);
+
+
+  if(!roomId){
+
+    status.textContent =
+      "⚠️ Room ID ಸಿಗಲಿಲ್ಲ";
+
+    return;
+  }
 
 
   /*
-    ನಿಜವಾದ ShareChat host data
-    API/integration ಇಲ್ಲದೆ ಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ.
+    IMPORTANT:
+    Original ShareChatಗೆ redirect ಮಾಡುವುದಿಲ್ಲ.
   */
+
+  status.textContent =
+    "🟡 Live room data ಹುಡುಕಲಾಗುತ್ತಿದೆ...";
+
+
+  document.getElementById("onlineCount")
+    .textContent =
+    "LOADING...";
+
 
   document.getElementById("hostName")
     .textContent =
-    "ShareChat Host • " + roomId.substring(0,8);
-
-
-  document.getElementById("speakerHost")
-    .textContent =
-    "ShareChat Host";
+    "LOADING...";
 
 
   document.getElementById("roomTitle")
     .textContent =
-    "ಕನ್ನಡ ಲೈವ್";
+    "LOADING...";
 
 
   document.getElementById("roomName")
     .textContent =
-    "ಕನ್ನಡ ಲೈವ್ 🔥";
+    "Room " + roomId;
 
 
-  document.getElementById("linkInfo")
+  document.getElementById("voiceStatus")
     .textContent =
-    "Room ID: " + roomId +
-    " • DD1 interface active";
+    "🎙️ VOICE: WAITING FOR LIVE DATA";
 
+
+  try{
+
+    /*
+      ಈ endpoint ನಿಮ್ಮ backend/API ಆಗಿರಬೇಕು.
+
+      Backend:
+      ShareChat official API/SDK ಮೂಲಕ
+      permitted live data ಪಡೆದು
+      JSON return ಮಾಡಬೇಕು.
+    */
+
+    const response =
+      await fetch(
+        API_ENDPOINT +
+        "?room=" +
+        encodeURIComponent(roomId),
+        {
+          method:"GET",
+          headers:{
+            "Accept":"application/json"
+          }
+        }
+      );
+
+
+    if(!response.ok){
+
+      throw new Error(
+        "API unavailable"
+      );
+
+    }
+
+
+    const data =
+      await response.json();
+
+
+    /*
+      Real data ಮಾತ್ರ render ಮಾಡಲಾಗುತ್ತದೆ.
+    */
+
+    if(
+      data.onlineCount !== undefined &&
+      data.onlineCount !== null
+    ){
+
+      document.getElementById(
+        "onlineCount"
+      ).textContent =
+        String(data.onlineCount);
+
+    }else{
+
+      document.getElementById(
+        "onlineCount"
+      ).textContent =
+        "LIVE DATA UNAVAILABLE";
+
+    }
+
+
+    if(data.host){
+
+      document.getElementById(
+        "hostName"
+      ).textContent =
+        data.host;
+
+    }else{
+
+      document.getElementById(
+        "hostName"
+      ).textContent =
+        "LIVE DATA UNAVAILABLE";
+
+    }
+
+
+    if(data.roomName){
+
+      document.getElementById(
+        "roomTitle"
+      ).textContent =
+        data.roomName;
+
+      document.getElementById(
+        "roomName"
+      ).textContent =
+        data.roomName;
+
+    }else{
+
+      document.getElementById(
+        "roomTitle"
+      ).textContent =
+        "LIVE DATA UNAVAILABLE";
+
+      document.getElementById(
+        "roomName"
+      ).textContent =
+        "LIVE DATA UNAVAILABLE";
+
+    }
+
+
+    renderSpeakers(
+      data.speakers
+    );
+
+
+    renderComments(
+      data.comments
+    );
+
+
+    status.textContent =
+      "🟢 LIVE DATA CONNECTED";
+
+
+    document.getElementById(
+      "voiceStatus"
+    ).textContent =
+      "🎙️ VOICE: LIVE";
+
+
+  }catch(error){
+
+    /*
+      API ಇಲ್ಲದಿದ್ದರೆ fake data ತೋರಿಸಬಾರದು.
+    */
+
+    status.textContent =
+      "🔴 LIVE DATA UNAVAILABLE";
+
+
+    document.getElementById(
+      "onlineCount"
+    ).textContent =
+      "LIVE DATA UNAVAILABLE";
+
+
+    document.getElementById(
+      "hostName"
+    ).textContent =
+      "LIVE DATA UNAVAILABLE";
+
+
+    document.getElementById(
+      "roomTitle"
+    ).textContent =
+      "LIVE DATA UNAVAILABLE";
+
+
+    document.getElementById(
+      "roomName"
+    ).textContent =
+      "LIVE DATA UNAVAILABLE";
+
+
+    document.getElementById(
+      "voiceStatus"
+    ).textContent =
+      "🎙️ VOICE: LIVE DATA UNAVAILABLE";
+
+
+    document.getElementById(
+      "speakers"
+    ).innerHTML =
+      "Live speaker data unavailable";
+
+
+    document.getElementById(
+      "comments"
+    ).innerHTML =
+      "Live comment data unavailable";
+
+  }
+
+
+  document.getElementById(
+    "linkInfo"
+  ).textContent =
+    "Room ID: " +
+    roomId +
+    " • Waiting for official live integration";
+
+}
+
+
+function renderSpeakers(speakers){
+
+  const box =
+    document.getElementById(
+      "speakers"
+    );
+
+
+  if(
+    !Array.isArray(speakers) ||
+    speakers.length === 0
+  ){
+
+    box.className = "empty";
+
+    box.textContent =
+      "Live speaker data unavailable";
+
+    return;
+
+  }
+
+
+  box.className = "";
+
+
+  box.innerHTML =
+    speakers.map(
+      function(person){
+
+        return `
+          <div class="speaker">
+
+            <div class="person">
+
+              <div class="avatar">
+                🎙️
+              </div>
+
+              <div>
+
+                <div class="personName">
+                  ${escapeHTML(person.name || "Unknown")}
+                </div>
+
+                <div class="role">
+                  ${escapeHTML(person.role || "LIVE SPEAKER")}
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+        `;
+
+      }
+    ).join("");
+
+}
+
+
+function renderComments(comments){
+
+  const box =
+    document.getElementById(
+      "comments"
+    );
+
+
+  if(
+    !Array.isArray(comments) ||
+    comments.length === 0
+  ){
+
+    box.className = "empty";
+
+    box.textContent =
+      "Live comment data unavailable";
+
+    return;
+
+  }
+
+
+  box.className = "";
+
+
+  box.innerHTML =
+    comments.map(
+      function(comment){
+
+        return `
+          <div class="comment">
+
+            <div class="commentTop">
+
+              <span>
+                ${escapeHTML(comment.user || "Unknown")}
+              </span>
+
+              <span>
+                ${escapeHTML(comment.time || "")}
+              </span>
+
+            </div>
+
+            <div class="commentText">
+              ${escapeHTML(comment.text || "")}
+            </div>
+
+          </div>
+        `;
+
+      }
+    ).join("");
+
+}
+
+
+function escapeHTML(value){
+
+  return String(value)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
 
 }
 
@@ -589,14 +857,27 @@ function toggleMic(){
 
   micOn = !micOn;
 
-  const mic =
-    document.querySelector(".mic");
-
   const voice =
-    document.getElementById("voiceStatus");
+    document.getElementById(
+      "voiceStatus"
+    );
+
 
   if(micOn){
 
-    mic.textContent = "🎙️";
+    voice.textContent =
+      "🎙️ MICROPHONE ON";
 
-   
+  }else{
+
+    voice.textContent =
+      "🎙️ VOICE: WAITING";
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
