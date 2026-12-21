@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-
 <title>DD1 Ghost Hunter</title>
 
 <style>
@@ -13,7 +12,7 @@ body{
   margin:0;
   min-height:100vh;
   background:#070b14;
-  color:white;
+  color:#fff;
   font-family:Arial,sans-serif;
 }
 
@@ -79,7 +78,6 @@ button{
   border-radius:12px;
   font-size:16px;
   font-weight:bold;
-  cursor:pointer;
 }
 
 .check{
@@ -149,6 +147,43 @@ button{
   line-height:1.5;
 }
 
+.micBox{
+  display:none;
+  margin-top:15px;
+  padding:15px;
+  border-radius:12px;
+  background:#0b1420;
+  border:1px solid #00eaff;
+}
+
+.micTitle{
+  text-align:center;
+  color:#00eaff;
+  font-weight:bold;
+}
+
+.level{
+  height:12px;
+  margin-top:12px;
+  background:#26344b;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.levelBar{
+  height:100%;
+  width:0%;
+  background:#00ff88;
+  transition:width .08s;
+}
+
+.micText{
+  margin-top:9px;
+  text-align:center;
+  font-size:13px;
+  color:#aeb9ca;
+}
+
 .warning{
   margin-top:14px;
   padding:12px;
@@ -173,83 +208,94 @@ button{
 
 <div class="container">
 
-  <div class="header">
-    <div class="logo">DD1</div>
-    <div class="title">Ghost Hunter</div>
-    <div class="subtitle">Voice OUT Only</div>
-  </div>
+<div class="header">
+  <div class="logo">DD1</div>
+  <div class="title">Ghost Hunter</div>
+  <div class="subtitle">Voice OUT Only</div>
+</div>
 
-  <div class="card">
+<div class="card">
 
-    <label for="roomLink">
-      ShareChat Chatroom Link
-    </label>
+<label>ShareChat Chatroom Link</label>
 
-    <input
-      id="roomLink"
-      type="url"
-      placeholder="Paste ShareChat Chatroom link">
+<input
+  id="roomLink"
+  type="url"
+  placeholder="Paste ShareChat Chatroom link">
 
-    <button class="check" onclick="checkRoom()">
-      CHECK ROOM
-    </button>
+<button class="check" onclick="checkRoom()">
+CHECK ROOM
+</button>
 
-    <div class="status">
-      <span class="dot" id="dot"></span>
-      <span id="statusText">Waiting</span>
-    </div>
+<div class="status">
+<span class="dot" id="dot"></span>
+<span id="statusText">Waiting</span>
+</div>
 
-    <div class="room" id="room">
+<div class="room" id="room">
 
-      <div class="roomTitle">
-        🎙 DD1 VOICE OUT
-      </div>
+<div class="roomTitle">
+🎙 DD1 VOICE OUT
+</div>
 
-      <div class="roomLink" id="roomText"></div>
+<div class="roomLink" id="roomText"></div>
 
-      <div class="voiceOnly">
-        🎙 VOICE OUT ONLY<br>
-        Incoming Voice: OFF<br>
-        Messages: OFF
-      </div>
+<div class="voiceOnly">
+🎙 VOICE OUT ONLY<br>
+Incoming Voice: OFF<br>
+Messages: OFF
+</div>
 
-      <button
-        class="connect"
-        onclick="connectVoice()">
-        🎙 DIRECT VOICE CONNECT
-      </button>
+<div class="micBox" id="micBox">
 
-      <button
-        class="disconnect"
-        onclick="disconnectVoice()">
-        DISCONNECT
-      </button>
+<div class="micTitle">
+🎙 MICROPHONE ACTIVE
+</div>
 
-    </div>
+<div class="level">
+<div class="levelBar" id="levelBar"></div>
+</div>
 
-  </div>
+<div class="micText" id="micText">
+Waiting for microphone...
+</div>
 
-  <div class="footer">
-    DD1 Ghost Hunter • Voice OUT Interface
-  </div>
+</div>
+
+<button class="connect" onclick="connectVoice()">
+🎙 DIRECT VOICE CONNECT
+</button>
+
+<button class="disconnect" onclick="disconnectVoice()">
+DISCONNECT
+</button>
+
+<div class="warning">
+Mic level is only a local microphone test.
+Actual ShareChat voice transmission requires official ShareChat integration.
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+DD1 Ghost Hunter • Voice OUT Interface
+</div>
 
 </div>
 
 <script>
 
 let microphoneStream = null;
-let roomLink = "";
-
-
-/* CHECK ROOM */
+let audioContext = null;
+let analyser = null;
+let animationId = null;
 
 function checkRoom(){
 
-  const input =
-    document.getElementById("roomLink");
-
   const link =
-    input.value.trim();
+    document.getElementById("roomLink").value.trim();
 
   const statusText =
     document.getElementById("statusText");
@@ -264,77 +310,43 @@ function checkRoom(){
     document.getElementById("roomText");
 
   if(!link){
-
-    statusText.textContent =
-      "Paste Room Link";
-
-    dot.style.background =
-      "#ff4444";
-
-    room.style.display =
-      "none";
-
+    statusText.textContent="Paste Room Link";
+    dot.style.background="#ff4444";
+    room.style.display="none";
     return;
   }
 
   let url;
 
   try{
-
-    url = new URL(link);
-
+    url=new URL(link);
   }catch(e){
-
-    statusText.textContent =
-      "Invalid Link";
-
-    dot.style.background =
-      "#ff4444";
-
-    room.style.display =
-      "none";
-
+    statusText.textContent="Invalid Link";
+    dot.style.background="#ff4444";
+    room.style.display="none";
     return;
   }
 
   const validHost =
-    url.hostname === "sharechat.com" ||
-    url.hostname === "www.sharechat.com";
+    url.hostname==="sharechat.com" ||
+    url.hostname==="www.sharechat.com";
 
   const validPath =
     url.pathname.startsWith("/chatroom/");
 
   if(!validHost || !validPath){
-
-    statusText.textContent =
-      "Invalid ShareChat Room";
-
-    dot.style.background =
-      "#ff4444";
-
-    room.style.display =
-      "none";
-
+    statusText.textContent="Invalid ShareChat Room";
+    dot.style.background="#ff4444";
+    room.style.display="none";
     return;
   }
 
-  roomLink = link;
+  roomText.textContent=link;
+  room.style.display="block";
 
-  roomText.textContent =
-    link;
-
-  room.style.display =
-    "block";
-
-  statusText.textContent =
-    "Room Link Ready";
-
-  dot.style.background =
-    "#00eaff";
+  statusText.textContent="Room Link Ready";
+  dot.style.background="#00eaff";
 }
-
-
-/* VOICE OUT */
 
 async function connectVoice(){
 
@@ -344,21 +356,16 @@ async function connectVoice(){
   const dot =
     document.getElementById("dot");
 
-  if(
-    !navigator.mediaDevices ||
-    !navigator.mediaDevices.getUserMedia
-  ){
+  const micBox =
+    document.getElementById("micBox");
 
-    statusText.textContent =
-      "Microphone Not Available";
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
 
-    dot.style.background =
-      "#ff4444";
+    statusText.textContent="Microphone Not Available";
+    dot.style.background="#ff4444";
 
-    alert(
-      "Open DD1 using HTTPS and allow microphone access."
-    );
-
+    alert("Open DD1 using HTTPS and allow microphone access.");
     return;
   }
 
@@ -369,51 +376,121 @@ async function connectVoice(){
         audio:true
       });
 
-    statusText.textContent =
+    audioContext =
+      new (window.AudioContext ||
+      window.webkitAudioContext)();
+
+    const source =
+      audioContext.createMediaStreamSource(
+        microphoneStream
+      );
+
+    analyser =
+      audioContext.createAnalyser();
+
+    analyser.fftSize=256;
+
+    source.connect(analyser);
+
+    micBox.style.display="block";
+
+    statusText.textContent=
       "🎙 Microphone ON — Voice OUT Ready";
 
-    dot.style.background =
-      "#00ff88";
+    dot.style.background="#00ff88";
 
-    alert(
-      "Microphone connected. Voice OUT interface is ready."
-    );
+    startMicLevel();
 
   }catch(error){
 
-    statusText.textContent =
+    statusText.textContent=
       "Microphone Permission Denied";
 
-    dot.style.background =
-      "#ff4444";
+    dot.style.background="#ff4444";
 
-    alert(
-      "Please allow microphone permission in Chrome."
-    );
+    alert("Please allow microphone permission in Chrome.");
   }
 }
 
+function startMicLevel(){
 
-/* DISCONNECT */
+  const data =
+    new Uint8Array(analyser.fftSize);
+
+  const bar =
+    document.getElementById("levelBar");
+
+  const text =
+    document.getElementById("micText");
+
+  function update(){
+
+    if(!analyser) return;
+
+    analyser.getByteTimeDomainData(data);
+
+    let sum=0;
+
+    for(let i=0;i<data.length;i++){
+
+      const value=(data[i]-128)/128;
+      sum+=value*value;
+    }
+
+    const rms=Math.sqrt(sum/data.length);
+
+    const percent=Math.min(
+      100,
+      Math.round(rms*500)
+    );
+
+    bar.style.width=percent+"%";
+
+    text.textContent=
+      percent>5
+      ? "🎙 Voice detected"
+      : "🎙 Listening...";
+
+    animationId=
+      requestAnimationFrame(update);
+  }
+
+  update();
+}
 
 function disconnectVoice(){
+
+  if(animationId){
+    cancelAnimationFrame(animationId);
+    animationId=null;
+  }
 
   if(microphoneStream){
 
     microphoneStream
       .getTracks()
-      .forEach(track => track.stop());
+      .forEach(track=>track.stop());
 
-    microphoneStream = null;
+    microphoneStream=null;
   }
 
-  document.getElementById(
-    "statusText"
-  ).textContent = "Disconnected";
+  if(audioContext){
 
-  document.getElementById(
-    "dot"
-  ).style.background = "#777";
+    audioContext.close();
+    audioContext=null;
+  }
+
+  analyser=null;
+
+  document.getElementById("levelBar").style.width="0%";
+
+  document.getElementById("micText").textContent=
+    "Microphone disconnected";
+
+  document.getElementById("statusText").textContent=
+    "Disconnected";
+
+  document.getElementById("dot").style.background="#777";
 }
 
 </script>
