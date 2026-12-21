@@ -1,49 +1,269 @@
-<button id="micButton" onclick="toggleMic()">
-  🎙️ ENABLE MICROPHONE
-</button>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
-<div id="micStatus" class="info">
-  🎙️ Microphone Waiting
+<title>DD1 Ghost Hunter</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#070b14;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+
+.container{
+  width:100%;
+  max-width:600px;
+  margin:auto;
+  padding:25px 16px;
+}
+
+.header{
+  text-align:center;
+  padding:20px 10px;
+}
+
+.logo{
+  font-size:42px;
+  font-weight:bold;
+  color:#00eaff;
+  text-shadow:0 0 15px #00eaff;
+}
+
+.title{
+  margin-top:8px;
+  font-size:25px;
+  font-weight:bold;
+}
+
+.subtitle{
+  color:#9da8bb;
+  margin-top:5px;
+}
+
+.card{
+  background:#101827;
+  border:1px solid #26344b;
+  border-radius:18px;
+  padding:20px;
+  margin-top:20px;
+  box-shadow:0 0 20px rgba(0,234,255,.08);
+}
+
+label{
+  display:block;
+  margin-bottom:8px;
+  color:#aeb9ca;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid #33445f;
+  background:#080d17;
+  color:#fff;
+  font-size:15px;
+  outline:none;
+}
+
+input:focus{
+  border-color:#00eaff;
+}
+
+button{
+  width:100%;
+  margin-top:14px;
+  padding:14px;
+  border:0;
+  border-radius:12px;
+  background:#00cfe8;
+  color:#001016;
+  font-size:16px;
+  font-weight:bold;
+}
+
+button:active{
+  transform:scale(.98);
+}
+
+.status{
+  margin-top:18px;
+  padding:14px;
+  border-radius:12px;
+  background:#080d17;
+  border:1px solid #26344b;
+  text-align:center;
+}
+
+.dot{
+  display:inline-block;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#777;
+  margin-right:7px;
+}
+
+.info{
+  margin-top:15px;
+  color:#8f9caf;
+  font-size:13px;
+  line-height:1.5;
+  text-align:center;
+}
+
+.footer{
+  text-align:center;
+  color:#68758a;
+  font-size:12px;
+  margin-top:25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="logo">DD1</div>
+    <div class="title">Ghost Hunter</div>
+    <div class="subtitle">DD1 Voice Room</div>
+  </div>
+
+  <div class="card">
+
+    <label for="roomLink">
+      ShareChat Chatroom Link
+    </label>
+
+    <input
+      id="roomLink"
+      type="url"
+      placeholder="Paste Chatroom link here"
+      autocomplete="off"
+    >
+
+    <button onclick="prepareRoom()">
+      CONNECT ROOM
+    </button>
+
+    <button onclick="enableMicrophone()">
+      🎙 ENABLE MICROPHONE
+    </button>
+
+    <div class="status" id="status">
+      <span class="dot" id="dot"></span>
+      <span id="statusText">Microphone Waiting</span>
+    </div>
+
+    <div class="info" id="roomInfo">
+      Paste a ShareChat chatroom link above.
+    </div>
+
+  </div>
+
+  <div class="footer">
+    DD1 Ghost Hunter • Voice Connection Interface
+  </div>
+
 </div>
 
 <script>
-let micStream = null;
-let micOn = false;
 
-async function toggleMic() {
+let microphoneStream = null;
 
-  if (!micOn) {
-    try {
-      micStream = await navigator.mediaDevices.getUserMedia({
-        audio: true
+function prepareRoom(){
+
+  const link =
+    document.getElementById("roomLink").value.trim();
+
+  const info =
+    document.getElementById("roomInfo");
+
+  if(!link){
+    info.textContent =
+      "Please paste a ShareChat Chatroom link.";
+    return;
+  }
+
+  if(!link.includes("sharechat.com/chatroom/")){
+    info.textContent =
+      "Please enter a valid ShareChat Chatroom link.";
+    return;
+  }
+
+  info.textContent =
+    "Room link accepted. DD1 interface is ready.";
+
+  document.getElementById("statusText").textContent =
+    "Room Ready";
+}
+
+
+async function enableMicrophone(){
+
+  const statusText =
+    document.getElementById("statusText");
+
+  const dot =
+    document.getElementById("dot");
+
+  const info =
+    document.getElementById("roomInfo");
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
+
+    statusText.textContent =
+      "Microphone Not Available";
+
+    info.textContent =
+      "This page must be opened using HTTPS.";
+
+    return;
+  }
+
+  try{
+
+    microphoneStream =
+      await navigator.mediaDevices.getUserMedia({
+        audio:true
       });
 
-      micOn = true;
+    statusText.textContent =
+      "Microphone Connected";
 
-      document.getElementById("micButton").textContent =
-        "🔴 TURN OFF MICROPHONE";
+    dot.style.background =
+      "#00ff88";
 
-      document.getElementById("micStatus").textContent =
-        "🎙️ Microphone ON";
+    info.textContent =
+      "Microphone permission granted. DD1 voice interface is ready.";
 
-    } catch (error) {
+  }catch(error){
 
-      document.getElementById("micStatus").textContent =
-        "❌ Microphone permission denied";
-    }
+    statusText.textContent =
+      "Microphone Permission Denied";
 
-  } else {
+    dot.style.background =
+      "#ff4444";
 
-    micStream.getTracks().forEach(track => track.stop());
-
-    micStream = null;
-    micOn = false;
-
-    document.getElementById("micButton").textContent =
-      "🎙️ ENABLE MICROPHONE";
-
-    document.getElementById("micStatus").textContent =
-      "🎙️ Microphone OFF";
+    info.textContent =
+      "Allow microphone permission in Chrome and try again.";
   }
 }
+
 </script>
+
+</body>
+</html>
