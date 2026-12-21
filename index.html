@@ -2,15 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>DD1 Ghost Hunter</title>
 
 <style>
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
   margin:0;
@@ -118,6 +115,15 @@ button:active{
   color:#ff6b6b;
 }
 
+.joined{
+  margin-top:20px;
+  padding:18px;
+  border-radius:22px;
+  background:#062719;
+  color:#42ff91;
+  font-size:19px;
+}
+
 .small{
   margin-top:20px;
   text-align:center;
@@ -150,8 +156,8 @@ button:active{
       placeholder="https://sharechat.com/chatroom/..."
     >
 
-    <button onclick="checkRoom()">
-      Check Chatroom
+    <button onclick="joinRoom()">
+      Join Chatroom
     </button>
 
     <div class="status">
@@ -165,7 +171,7 @@ button:active{
       </div>
 
       <div id="micBox" class="mic">
-        🎤 Tap "Check Chatroom" to test microphone
+        🎤 Tap "Join Chatroom" to test microphone
       </div>
 
     </div>
@@ -180,32 +186,27 @@ button:active{
         Waiting for a Chatroom link...
       </div>
 
+      <div id="joinedBox" class="joined" style="display:none;">
+        🎤 DD1 Microphone Ready
+      </div>
+
     </div>
 
-    <button
-      id="openBtn"
-      onclick="openShareChat()"
-      style="display:none;">
-      Open ShareChat Chatroom
-    </button>
-
     <div class="small">
-      DD1 Ghost Hunter checks the room link and microphone.
+      DD1 Ghost Hunter interface is ready.
       <br><br>
-      The actual ShareChat live voice connection is handled
-      by ShareChat itself.
+      The ShareChat page is not opened automatically.
     </div>
 
   </div>
 
 </div>
 
-
 <script>
 
-let validRoomLink = "";
+let roomLink = "";
 
-async function checkRoom(){
+async function joinRoom(){
 
   const input =
     document.getElementById("roomLink");
@@ -219,13 +220,13 @@ async function checkRoom(){
   const micBox =
     document.getElementById("micBox");
 
-  const openBtn =
-    document.getElementById("openBtn");
+  const joinedBox =
+    document.getElementById("joinedBox");
 
   const link =
     input.value.trim();
 
-  openBtn.style.display = "none";
+  joinedBox.style.display = "none";
 
   if(!link){
 
@@ -235,7 +236,7 @@ async function checkRoom(){
     return;
   }
 
-  if(!link.startsWith("https://sharechat.com/chatroom/")){
+  if(!link.includes("sharechat.com/chatroom/")){
 
     roomStatus.innerHTML =
       '<span class="error">Invalid ShareChat Chatroom link.</span>';
@@ -243,12 +244,18 @@ async function checkRoom(){
     return;
   }
 
-  validRoomLink = link;
+  roomLink = link;
 
   roomStatus.innerHTML =
-    "✅ Chatroom link accepted.";
+    "✅ Room link accepted.";
 
   try{
+
+    if(!navigator.mediaDevices ||
+       !navigator.mediaDevices.getUserMedia){
+
+      throw new Error("Microphone unavailable");
+    }
 
     const stream =
       await navigator.mediaDevices.getUserMedia({
@@ -268,7 +275,12 @@ async function checkRoom(){
       track.stop();
     });
 
-    openBtn.style.display = "block";
+    joinedBox.style.display = "block";
+
+    roomStatus.innerHTML =
+      "🟢 DD1 Room Ready<br><br>" +
+      "Room link accepted.<br>" +
+      "Microphone is ready.";
 
   }catch(error){
 
@@ -281,16 +293,6 @@ async function checkRoom(){
     micBox.style.background =
       "#351010";
   }
-}
-
-
-function openShareChat(){
-
-  if(!validRoomLink){
-    return;
-  }
-
-  window.location.href = validRoomLink;
 }
 
 </script>
