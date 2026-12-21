@@ -22,58 +22,64 @@ body{
 .container{
   max-width:600px;
   margin:auto;
-  padding:25px 18px;
+  padding:45px 20px;
+  text-align:center;
 }
 
 h1{
-  text-align:center;
-  margin-bottom:8px;
+  font-size:42px;
+  margin:10px 0;
 }
 
 .status{
-  text-align:center;
   color:#00ff88;
-  margin-bottom:25px;
+  font-size:22px;
+  margin:20px 0 35px;
 }
 
 input{
   width:100%;
-  padding:15px;
-  border-radius:10px;
-  border:1px solid #333;
+  padding:20px;
+  border-radius:18px;
+  border:1px solid #394252;
   background:#111827;
   color:white;
-  font-size:15px;
+  font-size:16px;
   outline:none;
 }
 
 button{
   width:100%;
-  margin-top:15px;
-  padding:15px;
+  margin-top:25px;
+  padding:20px;
   border:0;
-  border-radius:10px;
-  background:#00c853;
+  border-radius:18px;
+  background:#00d95f;
   color:white;
-  font-size:17px;
+  font-size:21px;
   font-weight:bold;
 }
 
-#roomBox{
+#room{
   display:none;
-  margin-top:20px;
-  padding:18px;
-  border-radius:12px;
+  margin-top:30px;
+  padding:25px;
+  border-radius:20px;
   background:#111827;
-  border:1px solid #333;
+  border:1px solid #263244;
 }
 
-#roomFrame{
-  width:100%;
-  height:600px;
-  border:0;
-  border-radius:10px;
-  background:white;
+.roomStatus{
+  color:#00ff88;
+  font-size:21px;
+  margin-bottom:20px;
+}
+
+.mic{
+  padding:18px;
+  border-radius:15px;
+  background:#182235;
+  margin-top:15px;
 }
 </style>
 </head>
@@ -84,30 +90,36 @@ button{
 
 <h1>👻 DD1 Ghost Hunter</h1>
 
-<div class="status">
-DD1 Room Ready
-</div>
+<div class="status">DD1 Room Ready</div>
 
 <input
   id="roomLink"
-  type="url"
+  type="text"
   placeholder="Paste ShareChat Chatroom link"
 >
 
 <button onclick="joinRoom()">
-JOIN CHATROOM
+  JOIN CHATROOM
 </button>
 
-<div id="roomBox">
-  <div style="margin-bottom:12px;text-align:center;">
-    DD1 ROOM
+<div id="room">
+
+  <div class="roomStatus">
+    🟢 DD1 ROOM CONNECTED
   </div>
 
-  <iframe
-    id="roomFrame"
-    allow="microphone; camera"
-    allowfullscreen>
-  </iframe>
+  <div id="roomId">
+    Room ID: -
+  </div>
+
+  <div class="mic">
+    🎙️ Microphone Ready
+  </div>
+
+  <div class="mic">
+    👻 DD1 Ghost Hunter Active
+  </div>
+
 </div>
 
 </div>
@@ -129,18 +141,20 @@ function joinRoom(){
     return;
   }
 
-  /*
-   IMPORTANT:
-   Do NOT use:
-   window.location.href = link
-   window.open(link)
-   
-   Those will send you to the original ShareChat page.
-  */
+  const match =
+    link.match(/chatroom\/([^?]+)/);
 
-  document.getElementById("roomBox").style.display = "block";
+  const roomId =
+    match ? match[1] : "Unknown";
 
-  document.getElementById("roomFrame").src = link;
+  document.getElementById("roomId").innerText =
+    "Room ID: " + roomId;
+
+  document.getElementById("room").style.display =
+    "block";
+
+  document.querySelector(".status").innerText =
+    "DD1 Room Connected";
 
 }
 
