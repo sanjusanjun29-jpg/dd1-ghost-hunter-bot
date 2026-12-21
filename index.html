@@ -52,6 +52,15 @@ button{
   color:white;
   font-size:17px;
   font-weight:bold;
+  margin-top:10px;
+}
+
+button.off{
+  background:#dc3545;
+}
+
+#room{
+  display:none;
 }
 
 #status{
@@ -69,6 +78,8 @@ button{
 
 <h1>🎙️ DD1 Ghost Hunter</h1>
 
+<div id="joinBox">
+
 <input
   id="roomLink"
   type="url"
@@ -76,8 +87,22 @@ button{
 >
 
 <button onclick="openRoom()">
-  🎙️ OPEN SHARECHAT ROOM
+  👻 OPEN DD1 ROOM
 </button>
+
+</div>
+
+<div id="room">
+
+<button id="micButton" onclick="toggleMic()">
+  🎙️ ALLOW MICROPHONE
+</button>
+
+<button onclick="leaveRoom()">
+  🚪 EXIT DD1 ROOM
+</button>
+
+</div>
 
 <div id="status">
   Paste a valid ShareChat chatroom link.
@@ -87,15 +112,21 @@ button{
 
 <script>
 
+let microphoneStream = null;
+let micOn = false;
+
 function openRoom(){
 
   const input = document.getElementById("roomLink");
   const status = document.getElementById("status");
+  const joinBox = document.getElementById("joinBox");
+  const room = document.getElementById("room");
 
   const link = input.value.trim();
 
   if(!link){
-    status.innerHTML = "❌ Please paste the ShareChat room link.";
+    status.innerHTML =
+      "❌ Please paste the ShareChat room link.";
     return;
   }
 
@@ -104,33 +135,121 @@ function openRoom(){
     const url = new URL(link);
 
     if(!url.hostname.includes("sharechat.com")){
-      status.innerHTML = "❌ Please enter a ShareChat chatroom link.";
+      status.innerHTML =
+        "❌ Please enter a ShareChat chatroom link.";
       return;
     }
 
     if(!url.pathname.includes("/chatroom/")){
-      status.innerHTML = "❌ This is not a ShareChat chatroom link.";
+      status.innerHTML =
+        "❌ This is not a ShareChat chatroom link.";
       return;
     }
 
-    status.innerHTML =
-      "🔄 Opening ShareChat chatroom...";
-
     /*
-      Important:
-      This button does NOT try to fake or recreate
-      ShareChat's private room system.
-      It opens the actual ShareChat room URL.
+      IMPORTANT:
+      Do NOT redirect to ShareChat.
+      The pasted link is only used as
+      the DD1 room identifier.
     */
 
-    window.location.href = url.href;
+    joinBox.style.display = "none";
+    room.style.display = "block";
+
+    status.innerHTML =
+      "👻 DD1 Ghost Hunter room ready.<br>" +
+      "🎙️ Tap ALLOW MICROPHONE.";
 
   }catch(e){
 
     status.innerHTML =
-      "❌ Invalid link. Please paste the full ShareChat room link.";
+      "❌ Invalid chatroom link.";
 
   }
+}
+
+
+async function toggleMic(){
+
+  const button = document.getElementById("micButton");
+  const status = document.getElementById("status");
+
+  if(!microphoneStream){
+
+    try{
+
+      microphoneStream =
+        await navigator.mediaDevices.getUserMedia({
+          audio:true
+        });
+
+      micOn = true;
+
+      button.innerHTML = "🔴 MIC ON — TAP TO TURN OFF";
+      button.classList.add("off");
+
+      status.innerHTML =
+        "🎙️ Microphone allowed.<br>" +
+        "🔴 Your microphone is ON.";
+
+    }catch(error){
+
+      status.innerHTML =
+        "❌ Microphone permission was denied or unavailable.";
+
+    }
+
+    return;
+  }
+
+  micOn = !micOn;
+
+  microphoneStream.getAudioTracks().forEach(track=>{
+    track.enabled = micOn;
+  });
+
+  if(micOn){
+
+    button.innerHTML =
+      "🔴 MIC ON — TAP TO TURN OFF";
+
+    button.classList.add("off");
+
+    status.innerHTML =
+      "🎙️ Your microphone is ON.";
+
+  }else{
+
+    button.innerHTML =
+      "🎙️ MIC OFF — TAP TO TURN ON";
+
+    button.classList.remove("off");
+
+    status.innerHTML =
+      "🔇 Your microphone is OFF.";
+
+  }
+}
+
+
+function leaveRoom(){
+
+  if(microphoneStream){
+
+    microphoneStream.getTracks().forEach(track=>{
+      track.stop();
+    });
+
+    microphoneStream = null;
+  }
+
+  micOn = false;
+
+  document.getElementById("room").style.display = "none";
+  document.getElementById("joinBox").style.display = "block";
+
+  document.getElementById("status").innerHTML =
+    "Paste a valid ShareChat chatroom link.";
 }
 
 </script>
