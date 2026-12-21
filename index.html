@@ -432,6 +432,132 @@ async function toggleMic(){
   }
 }
 
+</script><script>
+
+let micStream = null;
+let micOn = false;
+
+function extractRoomId(link) {
+  try {
+    const url = new URL(link);
+    const match = url.pathname.match(
+      /\/chatroom\/([a-zA-Z0-9-]+)/
+    );
+    return match ? match[1] : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function joinRoom() {
+
+  const link =
+    document.getElementById("roomLink").value.trim();
+
+  const status =
+    document.getElementById("status");
+
+  const card =
+    document.getElementById("roomCard");
+
+  const roomId =
+    document.getElementById("roomId");
+
+  const footerRoom =
+    document.getElementById("footerRoom");
+
+  if (!link) {
+    status.innerHTML = "🟡 Please paste a ShareChat room link";
+    card.classList.add("hidden");
+    return;
+  }
+
+  const id = extractRoomId(link);
+
+  if (!id) {
+    status.innerHTML = "🔴 Invalid ShareChat room link";
+    card.classList.add("hidden");
+    return;
+  }
+
+  roomId.textContent = id;
+
+  status.innerHTML = "🟢 Room link detected";
+
+  card.classList.remove("hidden");
+
+  footerRoom.classList.remove("hidden");
+
+  footerRoom.innerHTML =
+    "Room ID: " + id +
+    "<br><br>DD1 Ghost Hunter room detected";
+
+  window.scrollTo({
+    top: card.offsetTop - 20,
+    behavior: "smooth"
+  });
+}
+
+
+async function microphoneTest() {
+
+  const button =
+    document.querySelector(".micbtn");
+
+  const micStatus =
+    document.getElementById("micStatus");
+
+  if (micOn) {
+
+    if (micStream) {
+      micStream.getTracks().forEach(
+        track => track.stop()
+      );
+    }
+
+    micStream = null;
+    micOn = false;
+
+    button.innerHTML =
+      "🎙️ MICROPHONE OFF";
+
+    micStatus.classList.remove("hidden");
+
+    micStatus.innerHTML =
+      "🔴 Microphone is OFF";
+
+    return;
+  }
+
+  try {
+
+    micStream =
+      await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
+
+    micOn = true;
+
+    button.innerHTML =
+      "🎙️ MICROPHONE ON";
+
+    micStatus.classList.remove("hidden");
+
+    micStatus.innerHTML =
+      "🟢 Microphone permission granted";
+
+  } catch (error) {
+
+    micOn = false;
+
+    micStatus.classList.remove("hidden");
+
+    micStatus.innerHTML =
+      "🔴 Microphone permission denied";
+
+  }
+}
+
 </script>
 
 </body>
