@@ -12,6 +12,19 @@ function joinRoom() {
     return;
   }
 
-  window.location.href = link;
+  // Do NOT redirect to original ShareChat
+  const preview = document.querySelector(".preview");
+
+  if (preview) {
+    preview.innerHTML = `
+      <div style="padding:30px;text-align:center;color:white;">
+        <h2>🎙️ DD1 Room Ready</h2>
+        <p>Chatroom link connected</p>
+        <p style="color:#7ee7ff;">Microphone can be enabled below.</p>
+      </div>
+    `;
+  }
+
+  alert("DD1 Chatroom connected");
 }
 </script>
