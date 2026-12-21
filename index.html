@@ -1,148 +1,49 @@
-<!DOCTYPE html><html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DD1 Ghost Hunter</title><style>
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  min-height:100vh;
-  background:#070b14;
-  color:white;
-  font-family:Arial,sans-serif;
-}
-
-.container{
-  max-width:600px;
-  margin:auto;
-  padding:30px 20px;
-  text-align:center;
-}
-
-h1{
-  font-size:52px;
-  margin:10px 0 30px;
-}
-
-.connected{
-  color:#00ff88;
-  font-size:30px;
-  margin-bottom:30px;
-}
-
-input{
-  width:100%;
-  padding:22px;
-  border-radius:30px;
-  border:1px solid #555;
-  background:#eef3ff;
-  color:#111;
-  font-size:18px;
-  outline:none;
-}
-
-button{
-  width:100%;
-  margin-top:25px;
-  padding:22px;
-  border:0;
-  border-radius:30px;
-  background:#00dc62;
-  color:white;
-  font-size:28px;
-  font-weight:bold;
-}
-
-.card{
-  margin-top:45px;
-  padding:30px 20px;
-  border:1px solid #26334a;
-  border-radius:35px;
-  background:#101827;
-}
-
-.status{
-  color:#00ff88;
-  font-size:28px;
-  margin-bottom:30px;
-}
-
-.info{
-  background:#172236;
-  padding:20px;
-  margin-top:20px;
-  border-radius:25px;
-  font-size:20px;
-  word-break:break-word;
-}
-</style></head><body><div class="container">  <h1>👻 DD1 Ghost<br>Hunter</h1>  <div class="connected">
-    DD1 Room Connected
-  </div><input
-id="roomLink"
-type="text"
-placeholder="Paste ShareChat Chatroom link here"
-
-«»
-
-  <button onclick="joinRoom()">
-    JOIN CHATROOM
-  </button>  <div class="card"><div id="roomStatus" class="status">
-  🟢 DD1 ROOM CONNECTED
-</div>
-
-<div id="roomId" class="info">
-  Room ID: Waiting...
-</div>
+<button id="micButton" onclick="toggleMic()">
+  🎙️ ENABLE MICROPHONE
+</button>
 
 <div id="micStatus" class="info">
-  🎙️ Microphone Ready
+  🎙️ Microphone Waiting
 </div>
 
-<div id="ghostStatus" class="info">
-  👻 DD1 Ghost Hunter Active
-</div>
+<script>
+let micStream = null;
+let micOn = false;
 
-  </div></div><script>
-function joinRoom(){
+async function toggleMic() {
 
-  const link =
-    document.getElementById("roomLink").value.trim();
+  if (!micOn) {
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: true
+      });
 
-  if(!link){
-    alert("Please paste ShareChat Chatroom link");
-    return;
+      micOn = true;
+
+      document.getElementById("micButton").textContent =
+        "🔴 TURN OFF MICROPHONE";
+
+      document.getElementById("micStatus").textContent =
+        "🎙️ Microphone ON";
+
+    } catch (error) {
+
+      document.getElementById("micStatus").textContent =
+        "❌ Microphone permission denied";
+    }
+
+  } else {
+
+    micStream.getTracks().forEach(track => track.stop());
+
+    micStream = null;
+    micOn = false;
+
+    document.getElementById("micButton").textContent =
+      "🎙️ ENABLE MICROPHONE";
+
+    document.getElementById("micStatus").textContent =
+      "🎙️ Microphone OFF";
   }
-
-  if(!link.includes("sharechat.com/chatroom/")){
-    alert("Please enter a valid ShareChat Chatroom link");
-    return;
-  }
-
-  const match =
-    link.match(/chatroom\/([^?]+)/);
-
-  if(!match){
-    alert("Room ID not found");
-    return;
-  }
-
-  const roomId = match[1];
-
-  document.getElementById("roomStatus").textContent =
-    "🟢 DD1 ROOM CONNECTED";
-
-  document.getElementById("roomId").textContent =
-    "Room ID: " + roomId;
-
-  document.getElementById("micStatus").textContent =
-    "🎙️ Microphone Ready";
-
-  document.getElementById("ghostStatus").textContent =
-    "👻 DD1 Ghost Hunter Active";
-
-  // IMPORTANT:
-  // Do NOT redirect to the original ShareChat page.
 }
-</script></body>
-</html>
+</script>
