@@ -1,31 +1,21 @@
-<input
-  id="roomUrl"
-  type="url"
-  placeholder="Paste ShareChat room link"
-  style="width:100%;padding:16px;border-radius:12px;border:1px solid #00eaff;background:#101827;color:white;font-size:16px;"
->
-
-<button
-  onclick="openShareChatRoom()"
-  style="width:100%;padding:18px;margin-top:12px;border:0;border-radius:16px;background:#00ff88;color:#06100b;font-size:18px;font-weight:bold;"
->
-🎙️ OPEN SHARECHAT ROOM
+<button onclick="openRoom()">
+  🎙️ OPEN SHARECHAT ROOM
 </button>
 
 <script>
-function openShareChatRoom() {
-  const url = document.getElementById("roomUrl").value.trim();
+function openRoom() {
+  const roomLink = document.getElementById("roomLink")?.value?.trim();
 
-  if (!url) {
-    alert("Please paste ShareChat room link");
+  if (!roomLink) {
+    alert("ಮೊದಲು ShareChat room link ಹಾಕಿ");
     return;
   }
 
-  if (!url.includes("sharechat.com")) {
-    alert("Please enter a valid ShareChat room link");
+  if (!roomLink.startsWith("https://sharechat.com/chatroom/")) {
+    alert("ಸರಿಯಾದ ShareChat chatroom link ಹಾಕಿ");
     return;
   }
 
-  window.location.href = url;
+  window.location.href = roomLink;
 }
 </script>
