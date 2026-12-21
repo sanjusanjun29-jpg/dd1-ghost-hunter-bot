@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>DD1 Ghost Hunter</title>
 
 <style>
@@ -21,88 +22,85 @@ body{
 .container{
   max-width:600px;
   margin:auto;
-  padding:35px 20px;
-}
-
-.card{
-  background:#111827;
-  border:1px solid #263b5c;
-  border-radius:28px;
-  padding:30px 20px;
-  box-shadow:0 0 25px rgba(0,0,0,.4);
+  padding:35px 25px;
 }
 
 h1{
-  font-size:44px;
-  margin:0 0 30px;
+  font-size:52px;
+  margin:10px 0;
 }
 
 .status{
-  background:#182944;
-  color:#80eaff;
-  padding:25px;
-  border-radius:25px;
+  background:#172a49;
+  border-radius:35px;
+  padding:35px 20px;
   text-align:center;
+  color:#70e7ff;
   font-size:25px;
-  margin-bottom:35px;
+  margin:35px 0;
 }
 
 label{
   display:block;
   font-size:22px;
-  margin-bottom:12px;
+  margin:25px 0 12px;
 }
 
 input{
   width:100%;
-  padding:20px;
-  border-radius:25px;
-  border:3px solid #31527e;
-  background:#020617;
+  padding:22px;
+  border-radius:35px;
+  border:4px solid #2468a8;
+  background:#02050b;
   color:white;
-  font-size:17px;
-  outline:none;
+  font-size:18px;
 }
 
 button{
   width:100%;
-  padding:20px;
-  margin-top:18px;
+  padding:24px;
+  margin-top:25px;
   border:0;
-  border-radius:25px;
-  background:#3182ed;
+  border-radius:35px;
+  background:#3184ed;
   color:white;
   font-size:25px;
   font-weight:bold;
 }
 
-.preview{
+.room{
   margin-top:35px;
-  background:#000;
-  border:3px solid #29486e;
-  border-radius:28px;
-  min-height:300px;
   padding:35px 20px;
+  border:4px solid #2468a8;
+  border-radius:35px;
+  background:#000;
   text-align:center;
 }
 
-.preview h2{
-  font-size:32px;
+.room h2{
+  font-size:38px;
 }
 
-.preview p{
-  color:#80eaff;
-  font-size:18px;
+.connected{
+  color:#75e85c;
+  font-size:21px;
+  margin:25px 0;
   word-break:break-word;
 }
 
-.mic{
-  margin-top:20px;
-  background:#182944;
-  color:#7fffd4;
-  padding:18px;
-  border-radius:18px;
-  font-size:20px;
+.voice{
+  background:#172a49;
+  color:#72efc9;
+  padding:22px;
+  border-radius:25px;
+  font-size:23px;
+}
+
+.note{
+  color:#aaa;
+  font-size:16px;
+  text-align:center;
+  margin-top:25px;
 }
 </style>
 </head>
@@ -111,47 +109,51 @@ button{
 
 <div class="container">
 
-  <div class="card">
+  <h1>👻 DD1</h1>
+  <h1>Ghost Hunter</h1>
 
-    <h1>👻 DD1<br>Ghost Hunter</h1>
+  <div class="status">
+    🟢 Microphone<br>
+    Permission Granted
+  </div>
 
-    <div class="status">
-      🟢 Microphone Permission Granted
+  <label>Chatroom Link</label>
+
+  <input
+    id="roomLink"
+    type="url"
+    placeholder="Paste ShareChat Chatroom link"
+  >
+
+  <button onclick="joinRoom()">
+    Join Chatroom
+  </button>
+
+  <button onclick="enableMic()">
+    🎙️ Enable Microphone
+  </button>
+
+  <div id="roomBox" class="room" style="display:none;">
+
+    <div style="font-size:70px;">🎙️</div>
+
+    <h2>DD1 Room Ready</h2>
+
+    <div class="connected">
+      🟢 Chatroom link connected
     </div>
 
-    <label>Chatroom Link</label>
+    <div id="roomUrl" class="connected"></div>
 
-    <input
-      id="roomLink"
-      type="url"
-      placeholder="Paste ShareChat Chatroom link"
-    >
-
-    <button onclick="joinRoom()">
-      Join Chatroom
-    </button>
-
-    <button onclick="enableMic()">
-      🎙️ Enable Microphone
-    </button>
-
-    <div id="roomPreview" class="preview">
-
-      <div style="font-size:55px;">🎙️</div>
-
-      <h2>DD1 Room Ready</h2>
-
-      <p>
-        Paste a ShareChat Chatroom link
-        and press Join Chatroom.
-      </p>
-
-      <div class="mic">
-        🔵 DD1 Voice Room
-      </div>
-
+    <div class="voice">
+      🎤 DD1 Voice Room Active
     </div>
 
+  </div>
+
+  <div class="note">
+    DD1 stays on this page. The ShareChat link is not opened
+    as a separate browser page.
   </div>
 
 </div>
@@ -163,38 +165,28 @@ function joinRoom(){
   const link =
     document.getElementById("roomLink").value.trim();
 
-  const preview =
-    document.getElementById("roomPreview");
-
   if(!link){
+
     alert("Please paste ShareChat Chatroom link");
+
     return;
   }
 
   if(!link.includes("sharechat.com/chatroom/")){
+
     alert("Please enter a valid ShareChat Chatroom link");
+
     return;
   }
 
-  /*
-    IMPORTANT:
-    Do NOT redirect to ShareChat.
-    The link stays inside DD1.
-  */
+  document.getElementById("roomBox").style.display="block";
 
-  preview.innerHTML = `
-    <div style="font-size:55px;">🎙️</div>
+  document.getElementById("roomUrl").textContent=link;
 
-    <h2>DD1 Room Ready</h2>
-
-    <p>🟢 Chatroom link connected</p>
-
-    <p>${link}</p>
-
-    <div class="mic">
-      🎤 DD1 Voice Room Active
-    </div>
-  `;
+  window.scrollTo({
+    top:document.body.scrollHeight,
+    behavior:"smooth"
+  });
 }
 
 
@@ -207,7 +199,7 @@ async function enableMic(){
         audio:true
       });
 
-    stream.getTracks().forEach(track => {
+    stream.getTracks().forEach(track=>{
       track.stop();
     });
 
@@ -215,9 +207,7 @@ async function enableMic(){
 
   }catch(error){
 
-    alert(
-      "Microphone permission unavailable"
-    );
+    alert("Microphone permission denied or unavailable");
 
   }
 
