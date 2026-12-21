@@ -3,15 +3,15 @@ function joinRoom() {
   const link = document.getElementById("roomLink").value.trim();
 
   if (!link) {
-    alert("Please paste ShareChat Chatroom link");
+    alert("Please paste the full ShareChat Chatroom link");
     return;
   }
 
-  if (!link.startsWith("https://sharechat.com/chatroom/")) {
+  if (!link.includes("sharechat.com/chatroom/")) {
     alert("Please enter a valid ShareChat Chatroom link");
     return;
   }
 
-  window.location.href = link;
+  window.open(link, "_blank");
 }
 </script>
