@@ -98,6 +98,10 @@ button.off{
   🎙️ ALLOW MICROPHONE
 </button>
 
+<button id="shareButton" onclick="openShareChat()">
+  🚀 OPEN SHARECHAT ROOM
+</button>
+
 <button onclick="leaveRoom()">
   🚪 EXIT DD1 ROOM
 </button>
@@ -114,6 +118,7 @@ button.off{
 
 let microphoneStream = null;
 let roomURL = "";
+
 
 function openRoom(){
 
@@ -132,8 +137,10 @@ function openRoom(){
 
     const url = new URL(link);
 
-    if(url.hostname !== "sharechat.com" &&
-       !url.hostname.endsWith(".sharechat.com")){
+    if(
+      url.hostname !== "sharechat.com" &&
+      !url.hostname.endsWith(".sharechat.com")
+    ){
 
       status.innerHTML =
         "❌ Please enter a ShareChat link.";
@@ -156,7 +163,7 @@ function openRoom(){
 
     status.innerHTML =
       "👻 DD1 room ready.<br>" +
-      "🎙️ Tap ALLOW MICROPHONE.";
+      "🎙️ Tap ALLOW MICROPHONE or OPEN SHARECHAT ROOM.";
 
   }catch(error){
 
@@ -181,9 +188,11 @@ async function toggleMic(){
           audio:true
         });
 
-      microphoneStream.getAudioTracks().forEach(track=>{
-        track.enabled = true;
-      });
+      microphoneStream
+        .getAudioTracks()
+        .forEach(track=>{
+          track.enabled = true;
+        });
 
       button.innerHTML =
         "🔴 MIC ON — TAP TO TURN OFF";
@@ -193,19 +202,7 @@ async function toggleMic(){
       status.innerHTML =
         "🎙️ Microphone allowed.<br>" +
         "🔴 Your microphone is ON.<br><br>" +
-        "👇 Tap OPEN ROOM below.";
-
-      const openButton =
-        document.createElement("button");
-
-      openButton.innerHTML =
-        "🚀 OPEN SHARECHAT ROOM";
-
-      openButton.onclick = function(){
-        window.location.href = roomURL;
-      };
-
-      document.getElementById("room").appendChild(openButton);
+        "👇 Tap OPEN SHARECHAT ROOM.";
 
     }catch(error){
 
@@ -217,10 +214,12 @@ async function toggleMic(){
     return;
   }
 
+
   const track =
     microphoneStream.getAudioTracks()[0];
 
   track.enabled = !track.enabled;
+
 
   if(track.enabled){
 
@@ -243,6 +242,22 @@ async function toggleMic(){
       "🔇 Your microphone is OFF.";
 
   }
+
+}
+
+
+function openShareChat(){
+
+  if(!roomURL){
+
+    document.getElementById("status").innerHTML =
+      "❌ No ShareChat room link selected.";
+
+    return;
+  }
+
+  window.location.href = roomURL;
+
 }
 
 
@@ -250,9 +265,11 @@ function leaveRoom(){
 
   if(microphoneStream){
 
-    microphoneStream.getTracks().forEach(track=>{
-      track.stop();
-    });
+    microphoneStream
+      .getTracks()
+      .forEach(track=>{
+        track.stop();
+      });
 
     microphoneStream = null;
   }
@@ -262,8 +279,14 @@ function leaveRoom(){
   document.getElementById("room").style.display = "none";
   document.getElementById("joinBox").style.display = "block";
 
+  document.getElementById("micButton").innerHTML =
+    "🎙️ ALLOW MICROPHONE";
+
+  document.getElementById("micButton").classList.remove("off");
+
   document.getElementById("status").innerHTML =
     "Paste a valid ShareChat chatroom link.";
+
 }
 
 </script>
