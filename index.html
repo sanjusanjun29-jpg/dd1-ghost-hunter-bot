@@ -1,271 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>DD1 Ghost Hunter</title>
-
-<style>
-*{
-  box-sizing:border-box;
-}
-
-body{
-  margin:0;
-  min-height:100vh;
-  background:#070b14;
-  color:white;
-  font-family:Arial,sans-serif;
-}
-
-.container{
-  max-width:600px;
-  margin:auto;
-  padding:30px 18px 50px;
-}
-
-.logo{
-  font-size:70px;
-  text-align:center;
-}
-
-h1{
-  text-align:center;
-  font-size:48px;
-  margin:5px 0 35px;
-}
-
-.status{
-  background:#192f52;
-  border-radius:45px;
-  padding:28px 20px;
-  text-align:center;
-  color:#65f05a;
-  font-size:28px;
-  margin-bottom:35px;
-}
-
-label{
-  display:block;
-  font-size:24px;
-  margin-bottom:12px;
-}
-
-input{
-  width:100%;
-  padding:22px;
-  border-radius:45px;
-  border:5px solid #168ee8;
-  background:#02050a;
-  color:white;
-  font-size:18px;
-  outline:none;
-}
-
-button{
-  width:100%;
-  border:0;
-  border-radius:45px;
-  padding:22px;
-  margin-top:20px;
-  font-size:24px;
-  font-weight:bold;
-  color:white;
-  background:#3489ee;
-}
-
-.mic{
-  background:#c52e40;
-}
-
-.card{
-  margin-top:30px;
-  padding:35px 20px;
-  border:5px solid #168ee8;
-  border-radius:45px;
-  background:#000;
-  text-align:center;
-}
-
-.micIcon{
-  font-size:75px;
-}
-
-.ready{
-  font-size:42px;
-  margin:15px 0;
-}
-
-.saved{
-  color:#65f05a;
-  font-size:21px;
-  line-height:1.5;
-  word-break:break-word;
-}
-
-.info{
-  color:#9edfff;
-  font-size:18px;
-  margin-top:25px;
-  line-height:1.5;
-  text-align:center;
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-  <div class="logo">👻</div>
-
-  <h1>DD1<br>Ghost Hunter</h1>
-
-  <div class="status" id="micStatus">
-    🟢 Microphone Checking...
-  </div>
-
-  <label>Chatroom Link</label>
-
-  <input
-    id="roomLink"
-    type="url"
-    placeholder="https://sharechat.com/chatroom/..."
-  >
-
-  <button onclick="joinRoom()">
-    Join Chatroom
-  </button>
-
-  <button class="mic" onclick="disableMicrophone()">
-    🔴 Disable Microphone
-  </button>
-
-  <div class="card">
-
-    <div class="micIcon">🎙️</div>
-
-    <div class="ready">
-      DD1 Room<br>
-      Ready
-    </div>
-
-    <div class="saved" id="savedText">
-      🟢 Paste a ShareChat Chatroom link above.
-    </div>
-
-  </div>
-
-  <div class="info">
-    DD1 stays open while the ShareChat room opens separately.
-  </div>
-
-</div>
-
 <script>
+function joinRoom() {
+  const link = document.getElementById("roomLink").value.trim();
 
-let micStream = null;
-
-/* Microphone permission */
-async function enableMicrophone(){
-
-  try{
-
-    micStream = await navigator.mediaDevices.getUserMedia({
-      audio:true
-    });
-
-    document.getElementById("micStatus").innerHTML =
-      "🟢 Microphone Active";
-
-  }catch(error){
-
-    document.getElementById("micStatus").innerHTML =
-      "🔴 Microphone Permission Needed";
-
-  }
-
-}
-
-/* Disable microphone */
-function disableMicrophone(){
-
-  if(micStream){
-
-    micStream.getTracks().forEach(track=>{
-      track.stop();
-    });
-
-    micStream = null;
-
-  }
-
-  document.getElementById("micStatus").innerHTML =
-    "🔴 Microphone Disabled";
-}
-
-
-/* Join ShareChat room */
-function joinRoom(){
-
-  const input = document.getElementById("roomLink");
-  const link = input.value.trim();
-
-  if(!link){
-
+  if (!link) {
     alert("Please paste ShareChat Chatroom link");
-
     return;
   }
 
-  if(!link.includes("sharechat.com/chatroom/")){
-
+  if (!link.includes("sharechat.com/chatroom/")) {
     alert("Please enter a valid ShareChat Chatroom link");
-
     return;
   }
 
-  /* Save room link */
-  localStorage.setItem("DD1_ROOM_LINK", link);
+  // DO NOT open ShareChat
+  // Keep everything inside DD1
 
-  document.getElementById("savedText").innerHTML =
-    "🟢 Chatroom link saved in DD1<br><br>" +
+  localStorage.setItem("dd1RoomLink", link);
+
+  document.getElementById("roomStatus").innerHTML =
+    "🟢 DD1 ROOM CONNECTED";
+
+  document.getElementById("roomInfo").innerHTML =
+    "Chatroom link saved in DD1<br><br>" +
     link;
 
-  /*
-    Important:
-    DD1 page does NOT redirect.
-    ShareChat opens separately.
-  */
-
-  window.open(link, "_blank");
-
+  document.getElementById("roomPanel").style.display = "block";
 }
-
-
-/* Load saved room */
-window.addEventListener("load", function(){
-
-  const saved =
-    localStorage.getItem("DD1_ROOM_LINK");
-
-  if(saved){
-
-    document.getElementById("roomLink").value =
-      saved;
-
-    document.getElementById("savedText").innerHTML =
-      "🟢 Chatroom link saved in DD1<br><br>" +
-      saved;
-
-  }
-
-  enableMicrophone();
-
-});
-
 </script>
-
-</body>
-</html>
