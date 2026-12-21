@@ -1,30 +1,214 @@
-<script>
-function joinRoom() {
-  const link = document.getElementById("roomLink").value.trim();
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  if (!link) {
+<title>DD1 Ghost Hunter</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#070b14;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+.container{
+  max-width:600px;
+  margin:30px auto;
+  padding:20px;
+}
+
+.card{
+  background:#111827;
+  border:1px solid #263653;
+  border-radius:28px;
+  padding:24px;
+}
+
+h1{
+  font-size:30px;
+  margin:0 0 25px;
+}
+
+.status{
+  background:#172238;
+  color:#80eaff;
+  padding:16px;
+  border-radius:15px;
+  text-align:center;
+  margin-bottom:25px;
+}
+
+label{
+  display:block;
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+input{
+  width:100%;
+  padding:18px;
+  border-radius:15px;
+  border:2px solid #34445f;
+  background:#080d18;
+  color:white;
+  font-size:16px;
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:18px;
+  margin-top:18px;
+  border:0;
+  border-radius:15px;
+  background:#287ff0;
+  color:white;
+  font-size:20px;
+  font-weight:bold;
+}
+
+.preview{
+  margin-top:30px;
+  height:400px;
+  background:#000;
+  border:2px solid #34445f;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+.small{
+  color:#9ca3af;
+  margin-top:25px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <h1>👻 DD1 Ghost Hunter</h1>
+
+    <div class="status" id="status">
+      🔗 Chatroom Link Loaded
+    </div>
+
+    <label>Chatroom Link</label>
+
+    <input
+      id="roomLink"
+      type="url"
+      placeholder="Paste ShareChat Chatroom link"
+    >
+
+    <button onclick="joinRoom()">
+      Join Chatroom
+    </button>
+
+    <button onclick="enableMic()">
+      🎙️ Enable Microphone
+    </button>
+
+    <h2 style="text-align:center;margin-top:35px;">
+      Chatroom Preview
+    </h2>
+
+    <div class="preview" id="preview">
+      <div>
+        <h2>DD1 Room</h2>
+        <p>Paste a ShareChat Chatroom link and press Join Chatroom.</p>
+      </div>
+    </div>
+
+    <div class="small">
+      DD1 Ghost Hunter • Voice Room
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function joinRoom(){
+
+  const link =
+    document.getElementById("roomLink").value.trim();
+
+  if(!link){
     alert("Please paste ShareChat Chatroom link");
     return;
   }
 
-  if (!link.includes("sharechat.com/chatroom/")) {
+  if(!link.includes("sharechat.com/chatroom/")){
     alert("Please enter a valid ShareChat Chatroom link");
     return;
   }
 
-  // Do NOT redirect to original ShareChat
-  const preview = document.querySelector(".preview");
+  /*
+     IMPORTANT:
+     No window.location.href
+     No window.open
+     So it will NOT redirect to ShareChat.
+  */
 
-  if (preview) {
-    preview.innerHTML = `
-      <div style="padding:30px;text-align:center;color:white;">
-        <h2>🎙️ DD1 Room Ready</h2>
-        <p>Chatroom link connected</p>
-        <p style="color:#7ee7ff;">Microphone can be enabled below.</p>
-      </div>
-    `;
+  document.getElementById("status").innerHTML =
+    "🟢 DD1 Chatroom Connected";
+
+  document.getElementById("preview").innerHTML = `
+    <div>
+      <h2>🎙️ DD1 Room Ready</h2>
+      <p>Chatroom link accepted.</p>
+      <p style="color:#80eaff;">
+        You can enable the microphone.
+      </p>
+    </div>
+  `;
+}
+
+async function enableMic(){
+
+  try{
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        audio:true
+      });
+
+    stream.getTracks().forEach(track => track.stop());
+
+    document.getElementById("status").innerHTML =
+      "🟢 Microphone Permission Granted";
+
+    alert("Microphone permission granted");
+
+  }catch(error){
+
+    document.getElementById("status").innerHTML =
+      "🔴 Microphone Permission Denied";
+
+    alert("Microphone permission is not available");
+
   }
 
-  alert("DD1 Chatroom connected");
 }
+
 </script>
+
+</body>
+</html>
