@@ -88,6 +88,11 @@ font-size:16px;
 font-weight:bold
 }
 
+.openButton{
+background:#00ff88;
+color:#00150b
+}
+
 .status{
 margin-top:18px;
 padding:14px;
@@ -222,8 +227,12 @@ Room link accepted
 </div>
 
 <div class="notConnected">
-ShareChat room connection: Not connected
+ShareChat connection is handled by ShareChat.
 </div>
+
+<button class="openButton" onclick="openShareChatRoom()">
+OPEN SHARECHAT ROOM
+</button>
 
 <button class="backButton" onclick="disconnectRoom()">
 DISCONNECT ROOM
@@ -242,10 +251,12 @@ DD1 Ghost Hunter • Voice Connection Interface
 <script>
 
 let microphoneStream=null;
+let currentRoomLink="";
 
 function prepareRoom(){
 
 const link=document.getElementById("roomLink").value.trim();
+
 const info=document.getElementById("roomInfo");
 const panel=document.getElementById("roomPanel");
 const roomId=document.getElementById("roomId");
@@ -253,10 +264,15 @@ const statusText=document.getElementById("statusText");
 const dot=document.getElementById("dot");
 
 if(!link){
-info.textContent="Please paste a ShareChat Chatroom link.";
+
+info.textContent=
+"Please paste a ShareChat Chatroom link.";
+
 panel.style.display="none";
+
 statusText.textContent="Waiting";
 dot.style.background="#777";
+
 return;
 }
 
@@ -265,49 +281,100 @@ let url;
 try{
 url=new URL(link);
 }catch(e){
-info.textContent="Invalid URL. Please paste a ShareChat Chatroom link.";
+
+info.textContent=
+"Invalid URL. Please paste a ShareChat Chatroom link.";
+
 statusText.textContent="Invalid Link";
 dot.style.background="#ff4444";
+
 return;
 }
 
-const validHost=
+const validHost =
 url.hostname==="sharechat.com" ||
 url.hostname==="www.sharechat.com";
 
-const validPath=
+const validPath =
 url.pathname.startsWith("/chatroom/");
 
 if(!validHost || !validPath){
-info.textContent="Please enter a valid ShareChat Chatroom link.";
+
+info.textContent=
+"Please enter a valid ShareChat Chatroom link.";
+
 statusText.textContent="Invalid Link";
 dot.style.background="#ff4444";
+
+panel.style.display="none";
+
 return;
 }
 
-localStorage.setItem("DD1_ROOM_LINK",link);
+currentRoomLink=link;
 
-info.textContent="ShareChat room link accepted by DD1.";
-statusText.textContent="Room Ready";
-dot.style.background="#00eaff";
+localStorage.setItem(
+"DD1_ROOM_LINK",
+link
+);
 
-roomId.textContent="Room link: "+link;
+info.textContent=
+"ShareChat room link accepted by DD1.";
 
-panel.style.display="block";
+statusText.textContent=
+"Room Ready";
+
+dot.style.background=
+"#00eaff";
+
+roomId.textContent=
+"Room link: "+link;
+
+panel.style.display=
+"block";
 }
+
+
+function openShareChatRoom(){
+
+const link=
+currentRoomLink ||
+document.getElementById("roomLink").value.trim();
+
+if(!link){
+
+alert("Please connect a ShareChat room first.");
+
+return;
+}
+
+window.location.href=link;
+}
+
 
 async function enableMicrophone(){
 
-const statusText=document.getElementById("statusText");
-const dot=document.getElementById("dot");
-const info=document.getElementById("roomInfo");
+const statusText=
+document.getElementById("statusText");
+
+const dot=
+document.getElementById("dot");
+
+const info=
+document.getElementById("roomInfo");
 
 if(!navigator.mediaDevices ||
 !navigator.mediaDevices.getUserMedia){
 
-statusText.textContent="Microphone Not Available";
-dot.style.background="#ff4444";
-info.textContent="Open this page using HTTPS and try again.";
+statusText.textContent=
+"Microphone Not Available";
+
+dot.style.background=
+"#ff4444";
+
+info.textContent=
+"Open this page using HTTPS and try again.";
+
 return;
 }
 
@@ -318,21 +385,28 @@ await navigator.mediaDevices.getUserMedia({
 audio:true
 });
 
-statusText.textContent="Microphone Connected";
-dot.style.background="#00ff88";
+statusText.textContent=
+"Microphone Connected";
+
+dot.style.background=
+"#00ff88";
 
 info.textContent=
 "Microphone permission granted. DD1 voice interface is ready.";
 
 }catch(error){
 
-statusText.textContent="Microphone Permission Denied";
-dot.style.background="#ff4444";
+statusText.textContent=
+"Microphone Permission Denied";
+
+dot.style.background=
+"#ff4444";
 
 info.textContent=
 "Allow microphone permission in Chrome and try again.";
 }
 }
+
 
 function disconnectRoom(){
 
@@ -345,32 +419,48 @@ microphoneStream
 microphoneStream=null;
 }
 
-localStorage.removeItem("DD1_ROOM_LINK");
+localStorage.removeItem(
+"DD1_ROOM_LINK"
+);
 
-document.getElementById("roomPanel").style.display="none";
+currentRoomLink="";
 
-document.getElementById("statusText").textContent="Waiting";
+document.getElementById(
+"roomPanel"
+).style.display="none";
 
-document.getElementById("dot").style.background="#777";
+document.getElementById(
+"statusText"
+).textContent="Waiting";
 
-document.getElementById("roomInfo").textContent=
+document.getElementById(
+"dot"
+).style.background="#777";
+
+document.getElementById(
+"roomInfo"
+).textContent=
 "Room disconnected. Paste another Chatroom link.";
 }
 
-window.addEventListener("load",function(){
+
+window.addEventListener(
+"load",
+function(){
 
 const savedLink=
 localStorage.getItem("DD1_ROOM_LINK");
 
 if(savedLink){
 
-document.getElementById("roomLink").value=savedLink;
+document.getElementById(
+"roomLink"
+).value=savedLink;
 
 prepareRoom();
 }
 
 });
-
 </script>
 
 </body>
