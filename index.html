@@ -1,29 +1,438 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>DD1 Ghost Hunter</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#050711;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+
+.container{
+  width:100%;
+  max-width:620px;
+  margin:auto;
+  padding:14px;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+
+.logo{
+  font-size:24px;
+  font-weight:900;
+}
+
+.logo span{
+  color:#b66cff;
+}
+
+.mic{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:2px solid #ffb000;
+  background:#201500;
+  color:#ffbd19;
+  font-size:24px;
+}
+
+.inputRow{
+  display:flex;
+  gap:8px;
+}
+
+input{
+  flex:1;
+  min-width:0;
+  padding:16px;
+  border-radius:15px;
+  border:2px solid #884cff;
+  background:#0c0b1b;
+  color:#fff;
+  font-size:14px;
+  outline:none;
+}
+
+.join{
+  padding:0 18px;
+  border:0;
+  border-radius:15px;
+  background:linear-gradient(135deg,#ffd000,#ff3bce);
+  font-weight:900;
+}
+
+.status{
+  margin-top:16px;
+  padding:14px;
+  border-radius:15px;
+  text-align:center;
+  background:#101321;
+  border:1px solid #30374d;
+  color:#bfc7d8;
+  font-weight:bold;
+}
+
+.room{
+  margin-top:16px;
+  padding:18px;
+  border-radius:20px;
+  border:1px solid #30374d;
+  background:#080f18;
+}
+
+.roomTop{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.live{
+  color:#ff4040;
+  font-weight:900;
+}
+
+.online{
+  color:#00ff9d;
+  font-weight:bold;
+  text-align:right;
+}
+
+.online small{
+  display:block;
+  margin-top:5px;
+  color:#fff;
+  font-size:16px;
+}
+
+.roomName{
+  margin-top:18px;
+  font-size:25px;
+  font-weight:900;
+}
+
+.details{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:18px;
+}
+
+.label{
+  color:#7d879b;
+  font-size:12px;
+}
+
+.value{
+  margin-top:5px;
+  font-size:16px;
+  font-weight:bold;
+  word-break:break-word;
+}
+
+.voice{
+  margin-top:15px;
+  padding:15px;
+  border-radius:15px;
+  background:#071b1b;
+  border:1px solid #075c54;
+  color:#00ffc2;
+  text-align:center;
+  font-weight:bold;
+}
+
+.section{
+  margin-top:20px;
+}
+
+.sectionTitle{
+  margin-bottom:10px;
+  font-size:17px;
+  font-weight:900;
+}
+
+.empty{
+  padding:18px;
+  border-radius:15px;
+  background:#0b111c;
+  border:1px solid #273149;
+  color:#8993a8;
+  text-align:center;
+}
+
+.note{
+  margin-top:15px;
+  padding:12px;
+  border-radius:12px;
+  background:#101321;
+  color:#9da6ba;
+  font-size:12px;
+  line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="logo">
+      DD1 <span>Ghost Hunter</span>
+    </div>
+
+    <button class="mic" onclick="toggleMic()">🎙️</button>
+  </div>
+
+  <div class="inputRow">
+    <input
+      id="roomLink"
+      type="url"
+      placeholder="Chatroom link paste ಮಾಡಿ..."
+    >
+
+    <button class="join" onclick="joinRoom()">
+      JOIN
+    </button>
+  </div>
+
+  <div id="status" class="status">
+    Chatroom link paste ಮಾಡಿ JOIN ಒತ್ತಿ
+  </div>
+
+  <div class="room">
+
+    <div class="roomTop">
+
+      <div class="live">
+        🔴 LIVE
+      </div>
+
+      <div class="online">
+        🟢 Active / Online
+        <small id="onlineCount">
+          LIVE DATA UNAVAILABLE
+        </small>
+      </div>
+
+    </div>
+
+    <div class="roomName" id="roomName">
+      Room information unavailable
+    </div>
+
+    <div class="details">
+
+      <div>
+        <div class="label">HOST</div>
+
+        <div class="value" id="hostName">
+          LIVE DATA UNAVAILABLE
+        </div>
+      </div>
+
+      <div>
+        <div class="label">ROOM</div>
+
+        <div class="value" id="roomTitle">
+          LIVE DATA UNAVAILABLE
+        </div>
+      </div>
+
+    </div>
+
+    <div class="voice" id="voiceStatus">
+      🎙️ VOICE: WAITING
+    </div>
+
+  </div>
+
+  <div class="section">
+
+    <div class="sectionTitle">
+      🎙️ LIVE SPEAKERS
+    </div>
+
+    <div id="speakers" class="empty">
+      Live speaker data unavailable
+    </div>
+
+  </div>
+
+  <div class="section">
+
+    <div class="sectionTitle">
+      💬 REAL-TIME COMMENTS
+    </div>
+
+    <div id="comments" class="empty">
+      Live comment data unavailable
+    </div>
+
+  </div>
+
+  <div id="linkInfo" class="note">
+    ShareChat official integration ಬಂದಾಗ
+    live room information ಇಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.
+  </div>
+
+</div>
+
 <script>
-let micStream = null;
+
 let micOn = false;
+let micStream = null;
 
-async function toggleMic() {
-  const voice = document.getElementById("voiceStatus");
+function getRoomId(link){
 
-  if (micOn && micStream) {
-    micStream.getTracks().forEach(track => track.stop());
-    micStream = null;
-    micOn = false;
-    voice.textContent = "🎙️ VOICE: OFF";
+  try{
+
+    const url = new URL(link);
+
+    const parts =
+      url.pathname.split("/").filter(Boolean);
+
+    const index =
+      parts.indexOf("chatroom");
+
+    if(index !== -1 && parts[index + 1]){
+      return parts[index + 1];
+    }
+
+  }catch(error){
+
+    return null;
+
+  }
+
+  return null;
+}
+
+
+function joinRoom(){
+
+  const link =
+    document.getElementById("roomLink").value.trim();
+
+  const status =
+    document.getElementById("status");
+
+  if(!link){
+
+    status.textContent =
+      "⚠️ Chatroom link paste ಮಾಡಿ";
+
     return;
   }
 
-  try {
-    micStream = await navigator.mediaDevices.getUserMedia({
-      audio: true
-    });
+  if(!link.includes("sharechat.com/chatroom/")){
+
+    status.textContent =
+      "⚠️ Valid ShareChat Chatroom link ಹಾಕಿ";
+
+    return;
+  }
+
+  const roomId = getRoomId(link);
+
+  if(!roomId){
+
+    status.textContent =
+      "⚠️ Room ID ಸಿಗಲಿಲ್ಲ";
+
+    return;
+  }
+
+  status.textContent =
+    "🟡 Room link detected";
+
+  document.getElementById("roomName").textContent =
+    "Room ID: " + roomId;
+
+  document.getElementById("roomTitle").textContent =
+    "Official data unavailable";
+
+  document.getElementById("hostName").textContent =
+    "Official data unavailable";
+
+  document.getElementById("onlineCount").textContent =
+    "Official data unavailable";
+
+  document.getElementById("voiceStatus").textContent =
+    "🎙️ VOICE: MICROPHONE TEST READY";
+
+  document.getElementById("linkInfo").textContent =
+    "Room ID: " + roomId +
+    " • Waiting for official ShareChat integration";
+}
+
+
+async function toggleMic(){
+
+  const voice =
+    document.getElementById("voiceStatus");
+
+  if(micOn && micStream){
+
+    micStream.getTracks().forEach(
+      function(track){
+        track.stop();
+      }
+    );
+
+    micStream = null;
+    micOn = false;
+
+    voice.textContent =
+      "🎙️ VOICE: OFF";
+
+    return;
+  }
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
+
+    voice.textContent =
+      "🔴 MICROPHONE NOT SUPPORTED";
+
+    return;
+  }
+
+  try{
+
+    micStream =
+      await navigator.mediaDevices.getUserMedia({
+        audio:true
+      });
 
     micOn = true;
-    voice.textContent = "🎙️ MICROPHONE ON";
-  } catch (error) {
+
+    voice.textContent =
+      "🎙️ MICROPHONE ON";
+
+  }catch(error){
+
     micOn = false;
-    voice.textContent = "🔴 MICROPHONE PERMISSION DENIED";
-    console.log(error);
+
+    voice.textContent =
+      "🔴 MICROPHONE PERMISSION DENIED";
+
   }
 }
+
 </script>
+
+</body>
+</html>
