@@ -1,9 +1,116 @@
-button {
-  width: auto;
-  max-width: 90%;
-  padding: 12px 20px;
-  margin: 10px auto;
-  display: block;
-  border-radius: 10px;
-  font-size: 15px;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DD1 Ghost Hunter</title>
+
+<style>
+*{
+  box-sizing:border-box;
 }
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#070b14;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+.container{
+  width:100%;
+  max-width:500px;
+  margin:auto;
+  padding:25px 18px;
+  text-align:center;
+}
+
+h1{
+  font-size:25px;
+  margin:15px 0 25px;
+}
+
+input{
+  width:100%;
+  padding:14px;
+  border:1px solid #555;
+  border-radius:10px;
+  background:#111827;
+  color:white;
+  font-size:15px;
+  outline:none;
+}
+
+button{
+  display:block;
+  width:auto;
+  max-width:90%;
+  margin:18px auto;
+  padding:12px 20px;
+  border:0;
+  border-radius:10px;
+  background:#2563eb;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+}
+
+#status{
+  margin-top:15px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>👻 DD1 Ghost Hunter</h1>
+
+<input
+  id="roomLink"
+  type="url"
+  placeholder="Paste ShareChat Chatroom link"
+>
+
+<button onclick="openRoom()">
+🎙️ JOIN SHARECHAT ROOM
+</button>
+
+<div id="status"></div>
+
+</div>
+
+<script>
+function openRoom(){
+
+  const roomLink =
+    document.getElementById("roomLink").value.trim();
+
+  const status =
+    document.getElementById("status");
+
+  if(!roomLink){
+    status.textContent =
+      "ಮೊದಲು ShareChat room link ಹಾಕಿ";
+    return;
+  }
+
+  if(!/^https:\/\/sharechat\.com\/chatroom\/[^\/?#]+/.test(roomLink)){
+    status.textContent =
+      "ಸರಿಯಾದ ShareChat chatroom link ಹಾಕಿ";
+    return;
+  }
+
+  status.textContent =
+    "Opening ShareChat room...";
+
+  window.location.href = roomLink;
+}
+</script>
+
+</body>
+</html>
