@@ -372,3 +372,116 @@ function disconnectRoom(){
 
 </body>
 </html>
+<script>
+
+let microphoneStream = null;
+
+function prepareRoom(){
+
+  const link = document.getElementById("roomLink").value.trim();
+  const info = document.getElementById("roomInfo");
+  const panel = document.getElementById("roomPanel");
+  const roomId = document.getElementById("roomId");
+
+  if(!link){
+    info.textContent = "Please paste a ShareChat Chatroom link.";
+    panel.style.display = "none";
+    return;
+  }
+
+  if(!link.includes("sharechat.com/chatroom/")){
+    info.textContent = "Please enter a valid ShareChat Chatroom link.";
+    panel.style.display = "none";
+    return;
+  }
+
+  // Room link ಅನ್ನು phone browser memoryಯಲ್ಲಿ save ಮಾಡುತ್ತದೆ
+  localStorage.setItem("DD1_ROOM_LINK", link);
+
+  info.textContent =
+    "Room link accepted. DD1 internal room is ready.";
+
+  document.getElementById("statusText").textContent =
+    "Room Ready";
+
+  document.getElementById("dot").style.background =
+    "#00eaff";
+
+  roomId.textContent =
+    "Connected room: " + link;
+
+  panel.style.display = "block";
+}
+
+
+async function enableMicrophone(){
+
+  const statusText = document.getElementById("statusText");
+  const dot = document.getElementById("dot");
+  const info = document.getElementById("roomInfo");
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
+
+    statusText.textContent = "Microphone Not Available";
+    dot.style.background = "#ff4444";
+    info.textContent = "This page must be opened using HTTPS.";
+    return;
+  }
+
+  try{
+
+    microphoneStream =
+      await navigator.mediaDevices.getUserMedia({
+        audio:true
+      });
+
+    statusText.textContent = "Microphone Connected";
+    dot.style.background = "#00ff88";
+
+    info.textContent =
+      "Microphone permission granted. DD1 voice interface is ready.";
+
+  }catch(error){
+
+    statusText.textContent =
+      "Microphone Permission Denied";
+
+    dot.style.background = "#ff4444";
+
+    info.textContent =
+      "Allow microphone permission in Chrome and try again.";
+  }
+}
+
+
+function disconnectRoom(){
+
+  localStorage.removeItem("DD1_ROOM_LINK");
+
+  document.getElementById("roomPanel").style.display = "none";
+
+  document.getElementById("statusText").textContent =
+    "Microphone Waiting";
+
+  document.getElementById("dot").style.background = "#777";
+
+  document.getElementById("roomInfo").textContent =
+    "Room disconnected. Paste another Chatroom link.";
+}
+
+
+window.addEventListener("load", function(){
+
+  const savedLink = localStorage.getItem("DD1_ROOM_LINK");
+
+  if(savedLink){
+
+    document.getElementById("roomLink").value = savedLink;
+
+    prepareRoom();
+  }
+
+});
+
+</script>
