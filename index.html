@@ -127,6 +127,14 @@ button:active{
   line-height:1.5;
   margin-top:15px;
 }
+
+.error{
+  color:#ff7070;
+}
+
+.success{
+  color:#4cff9b;
+}
 </style>
 </head>
 
@@ -135,13 +143,18 @@ button:active{
 <div class="container">
 
   <div class="header">
+
     <div class="ghost">👻</div>
 
-    <h1>DD1 Ghost<br>Hunter</h1>
+    <h1>
+      DD1 Ghost<br>
+      Hunter
+    </h1>
 
     <div class="ready">
       🟢 DD1 Room Ready
     </div>
+
   </div>
 
   <div class="card">
@@ -154,6 +167,7 @@ button:active{
       id="roomLink"
       type="url"
       placeholder="Paste ShareChat Chatroom link"
+      autocomplete="off"
     >
 
     <button onclick="joinRoom()">
@@ -174,17 +188,21 @@ button:active{
 
     <div id="room" class="room">
 
-      <h2>🟢 DD1 Room Connected</h2>
+      <h2>
+        🟢 DD1 Room Ready
+      </h2>
 
-      <div id="roomAddress"></div>
+      <div id="roomAddress">
+        Room link accepted
+      </div>
 
       <div class="mic">
         🎤 Microphone Ready
       </div>
 
       <div class="small">
-        DD1 Ghost Hunter room interface is ready.
-        The original ShareChat page is not opened automatically.
+        DD1 Ghost Hunter interface is ready.
+        The ShareChat page is not opened automatically.
       </div>
 
     </div>
@@ -195,7 +213,18 @@ button:active{
 
 <script>
 
+let microphoneReady = false;
+
 async function checkMicrophone(){
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
+
+    document.getElementById("micStatus").innerHTML =
+      '<span class="error">Microphone is not available in this browser.</span>';
+
+    return;
+  }
 
   try{
 
@@ -204,17 +233,21 @@ async function checkMicrophone(){
         audio:true
       });
 
-    document.getElementById("micStatus").innerHTML =
-      "Microphone Permission Granted";
+    microphoneReady = true;
 
-    stream.getTracks().forEach(track=>{
+    document.getElementById("micStatus").innerHTML =
+      '<span class="success">Microphone Permission Granted</span>';
+
+    stream.getTracks().forEach(function(track){
       track.stop();
     });
 
   }catch(error){
 
+    microphoneReady = false;
+
     document.getElementById("micStatus").innerHTML =
-      "Microphone Permission Required";
+      '<span class="error">Microphone Permission Required</span>';
 
   }
 
@@ -222,22 +255,53 @@ async function checkMicrophone(){
 
 function joinRoom(){
 
+  const input =
+    document.getElementById("roomLink");
+
   const link =
-    document.getElementById("roomLink").value.trim();
+    input.value.trim();
 
   if(!link){
 
-    alert("Please paste Chatroom link");
+    alert("Please paste ShareChat Chatroom link");
+    input.focus();
     return;
   }
 
-  if(!link.includes("sharechat.com/chatroom")){
+  let url;
+
+  try{
+
+    url = new URL(link);
+
+  }catch(error){
+
+    alert("Please enter a valid Chatroom link");
+    return;
+
+  }
+
+  const host =
+    url.hostname.toLowerCase();
+
+  if(
+    host !== "sharechat.com" &&
+    host !== "www.sharechat.com"
+  ){
 
     alert("Please enter a valid ShareChat Chatroom link");
     return;
+
   }
 
-  document.getElementById("room").style.display="block";
+  if(!url.pathname.startsWith("/chatroom/")){
+
+    alert("Please enter a ShareChat Chatroom link");
+    return;
+
+  }
+
+  document.getElementById("room").style.display = "block";
 
   document.getElementById("roomAddress").textContent =
     "Room link accepted";
