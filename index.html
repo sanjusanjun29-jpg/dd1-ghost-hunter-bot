@@ -1,104 +1,138 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>DD1 Ghost Hunter</title>
 
 <style>
+*{box-sizing:border-box}
+
 body{
   margin:0;
-  padding:30px 15px;
+  min-height:100vh;
   background:#070b14;
   color:white;
   font-family:Arial,sans-serif;
-  text-align:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
 
-.container{
+.box{
+  width:92%;
   max-width:500px;
-  margin:auto;
+  background:#111827;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 0 25px #000;
 }
 
 h1{
-  font-size:24px;
-  margin-bottom:25px;
+  text-align:center;
+  margin-top:0;
 }
 
 input{
   width:100%;
-  padding:14px;
-  box-sizing:border-box;
-  border-radius:10px;
-  border:1px solid #555;
-  background:#111827;
-  color:white;
-  font-size:15px;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  margin:15px 0;
+  font-size:16px;
 }
 
 button{
-  padding:12px 20px;
-  margin-top:18px;
+  width:100%;
+  padding:15px;
   border:0;
-  border-radius:10px;
-  background:#2563eb;
+  border-radius:12px;
+  background:#25d366;
   color:white;
-  font-size:15px;
+  font-size:17px;
   font-weight:bold;
 }
 
 #status{
-  margin-top:15px;
+  margin-top:18px;
+  text-align:center;
+  color:#ccc;
+  line-height:1.5;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="box">
 
-<h1>👻 DD1 Ghost Hunter</h1>
+<h1>🎙️ DD1 Ghost Hunter</h1>
 
-<input id="roomLink"
-       type="url"
-       placeholder="Paste ShareChat Chatroom link">
+<input
+  id="roomLink"
+  type="url"
+  placeholder="Paste ShareChat room link here"
+>
 
 <button onclick="openRoom()">
-🎙️ JOIN SHARECHAT ROOM
+  🎙️ OPEN SHARECHAT ROOM
 </button>
 
-<div id="status"></div>
+<div id="status">
+  Paste a valid ShareChat chatroom link.
+</div>
 
 </div>
 
 <script>
+
 function openRoom(){
 
-  const link = document
-    .getElementById("roomLink")
-    .value
-    .trim();
+  const input = document.getElementById("roomLink");
+  const status = document.getElementById("status");
 
-  const status =
-    document.getElementById("status");
+  const link = input.value.trim();
 
   if(!link){
-    status.textContent =
-      "ಮೊದಲು ShareChat room link ಹಾಕಿ";
+    status.innerHTML = "❌ Please paste the ShareChat room link.";
     return;
   }
 
-  if(!link.startsWith("https://sharechat.com/chatroom/")){
-    status.textContent =
-      "ಸರಿಯಾದ ShareChat chatroom link ಹಾಕಿ";
-    return;
+  try{
+
+    const url = new URL(link);
+
+    if(!url.hostname.includes("sharechat.com")){
+      status.innerHTML = "❌ Please enter a ShareChat chatroom link.";
+      return;
+    }
+
+    if(!url.pathname.includes("/chatroom/")){
+      status.innerHTML = "❌ This is not a ShareChat chatroom link.";
+      return;
+    }
+
+    status.innerHTML =
+      "🔄 Opening ShareChat chatroom...";
+
+    /*
+      Important:
+      This button does NOT try to fake or recreate
+      ShareChat's private room system.
+      It opens the actual ShareChat room URL.
+    */
+
+    window.location.href = url.href;
+
+  }catch(e){
+
+    status.innerHTML =
+      "❌ Invalid link. Please paste the full ShareChat room link.";
+
   }
-
-  status.textContent =
-    "Opening ShareChat room...";
-
-  window.location.href = link;
 }
+
 </script>
 
 </body>
