@@ -505,5 +505,238 @@ window.addEventListener(
 
 </script>
 
+let microphoneStream = null;
+
+/* =========================
+   ROOM CONNECT
+========================= */
+
+function prepareRoom(){
+
+  const link = document
+    .getElementById("roomLink")
+    .value.trim();
+
+  const info = document.getElementById("roomInfo");
+  const panel = document.getElementById("roomPanel");
+  const roomId = document.getElementById("roomId");
+  const statusText = document.getElementById("statusText");
+  const dot = document.getElementById("dot");
+
+  if(!link){
+
+    info.textContent =
+      "Please paste a ShareChat Chatroom link.";
+
+    panel.style.display = "none";
+    statusText.textContent = "Waiting";
+    dot.style.background = "#777";
+
+    return;
+  }
+
+  let url;
+
+  try{
+    url = new URL(link);
+  }
+  catch(error){
+
+    info.textContent =
+      "Invalid URL. Please paste a valid ShareChat Chatroom link.";
+
+    panel.style.display = "none";
+    statusText.textContent = "Invalid Link";
+    dot.style.background = "#ff4444";
+
+    return;
+  }
+
+  const validHost =
+    url.hostname === "sharechat.com" ||
+    url.hostname === "www.sharechat.com";
+
+  const validPath =
+    url.pathname.startsWith("/chatroom/");
+
+  if(!validHost || !validPath){
+
+    info.textContent =
+      "Please enter a valid ShareChat Chatroom link.";
+
+    panel.style.display = "none";
+    statusText.textContent = "Invalid Link";
+    dot.style.background = "#ff4444";
+
+    return;
+  }
+
+  /* Save room link */
+
+  localStorage.setItem(
+    "DD1_ROOM_LINK",
+    link
+  );
+
+  /* Get room ID */
+
+  const parts =
+    url.pathname.split("/");
+
+  const roomID =
+    parts[2] || "Unknown";
+
+  /* DD1 status */
+
+  statusText.textContent =
+    "Room Link Ready";
+
+  dot.style.background =
+    "#00eaff";
+
+  info.textContent =
+    "ShareChat room link accepted. DD1 is ready.";
+
+  roomId.innerHTML =
+    "Room ID:<br>" +
+    roomID +
+    "<br><br>" +
+    "Link saved inside DD1.";
+
+  panel.style.display =
+    "block";
+}
+
+
+/* =========================
+   MICROPHONE
+========================= */
+
+async function enableMicrophone(){
+
+  const statusText =
+    document.getElementById("statusText");
+
+  const dot =
+    document.getElementById("dot");
+
+  const info =
+    document.getElementById("roomInfo");
+
+  if(
+    !navigator.mediaDevices ||
+    !navigator.mediaDevices.getUserMedia
+  ){
+
+    statusText.textContent =
+      "Microphone Not Available";
+
+    dot.style.background =
+      "#ff4444";
+
+    info.textContent =
+      "HTTPS is required for microphone access.";
+
+    return;
+  }
+
+  try{
+
+    microphoneStream =
+      await navigator.mediaDevices.getUserMedia({
+        audio:true
+      });
+
+    statusText.textContent =
+      "Microphone Connected";
+
+    dot.style.background =
+      "#00ff88";
+
+    info.textContent =
+      "Microphone permission granted.";
+
+  }
+  catch(error){
+
+    statusText.textContent =
+      "Microphone Permission Denied";
+
+    dot.style.background =
+      "#ff4444";
+
+    info.textContent =
+      "Allow microphone permission in Chrome.";
+  }
+}
+
+
+/* =========================
+   DISCONNECT
+========================= */
+
+function disconnectRoom(){
+
+  if(microphoneStream){
+
+    microphoneStream
+      .getTracks()
+      .forEach(function(track){
+        track.stop();
+      });
+
+    microphoneStream = null;
+  }
+
+  localStorage.removeItem(
+    "DD1_ROOM_LINK"
+  );
+
+  document.getElementById(
+    "roomPanel"
+  ).style.display = "none";
+
+  document.getElementById(
+    "statusText"
+  ).textContent = "Waiting";
+
+  document.getElementById(
+    "dot"
+  ).style.background = "#777";
+
+  document.getElementById(
+    "roomInfo"
+  ).textContent =
+    "Room disconnected.";
+}
+
+
+/* =========================
+   RESTORE ROOM
+========================= */
+
+window.addEventListener(
+  "load",
+  function(){
+
+    const savedLink =
+      localStorage.getItem(
+        "DD1_ROOM_LINK"
+      );
+
+    if(savedLink){
+
+      document.getElementById(
+        "roomLink"
+      ).value = savedLink;
+
+      prepareRoom();
+    }
+
+  }
+);
+
+</script>
+
 </body>
 </html>
