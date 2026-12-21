@@ -1,16 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DD1 Ghost Hunter</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#080a12;
+  color:white;
+  font-family:Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:92%;
+  max-width:480px;
+  background:#111522;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 0 25px rgba(0,0,0,.5);
+}
+
+h1{
+  text-align:center;
+  margin:0 0 8px;
+  font-size:28px;
+}
+
+.status{
+  text-align:center;
+  color:#61ff9b;
+  margin-bottom:25px;
+}
+
+label{
+  display:block;
+  margin-bottom:8px;
+  color:#bbb;
+}
+
+input{
+  width:100%;
+  padding:15px;
+  border:1px solid #333b50;
+  border-radius:12px;
+  background:#080b14;
+  color:white;
+  font-size:15px;
+  outline:none;
+}
+
+button{
+  width:100%;
+  margin-top:15px;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  background:#6c4cff;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
+
+button:active{
+  transform:scale(.98);
+}
+
+.message{
+  margin-top:18px;
+  text-align:center;
+  color:#aaa;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.room{
+  display:none;
+  margin-top:20px;
+  padding:15px;
+  border-radius:12px;
+  background:#080b14;
+  border:1px solid #333b50;
+  word-break:break-all;
+}
+
+.room button{
+  background:#20a86b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>👻 DD1 Ghost Hunter</h1>
+
+  <div class="status">
+    ● DD1 Room Ready
+  </div>
+
+  <label for="roomLink">
+    ShareChat Chatroom Link
+  </label>
+
+  <input
+    id="roomLink"
+    type="url"
+    placeholder="Paste Chatroom link here"
+    autocomplete="off"
+  >
+
+  <button onclick="joinRoom()">
+    Join Chatroom
+  </button>
+
+  <div id="message" class="message">
+    Paste your ShareChat chatroom link above.
+  </div>
+
+  <div id="room" class="room">
+    <div id="roomText"></div>
+
+    <button onclick="openRoom()">
+      Open Chatroom
+    </button>
+  </div>
+
+</div>
+
+<script>
+
+let currentRoomLink = "";
+
 function joinRoom(){
 
-  const link = document.getElementById("roomLink").value.trim();
+  const input = document.getElementById("roomLink");
+  const message = document.getElementById("message");
+  const room = document.getElementById("room");
+  const roomText = document.getElementById("roomText");
+
+  const link = input.value.trim();
 
   if(!link){
-    alert("Please paste Chatroom link");
+    message.innerText = "Please paste Chatroom link";
     return;
   }
 
   if(!link.includes("sharechat.com/chatroom")){
-    alert("Please enter a valid ShareChat Chatroom link");
+    message.innerText = "Please enter a valid ShareChat Chatroom link";
     return;
   }
 
-  window.open(link, "_blank");
+  currentRoomLink = link;
+
+  roomText.innerText = "Chatroom link ready";
+
+  room.style.display = "block";
+
+  message.innerText =
+    "DD1 Room Ready. Tap Open Chatroom to join.";
+
 }
+
+function openRoom(){
+
+  if(!currentRoomLink){
+    return;
+  }
+
+  window.open(
+    currentRoomLink,
+    "_blank"
+  );
+
+}
+
+</script>
+
+</body>
+</html>
