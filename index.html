@@ -493,6 +493,28 @@ function disconnectVoice(){
   document.getElementById("dot").style.background="#777";
 }
 
+</script><button id="openRoomBtn" class="connect-btn">
+  🎙️ OPEN SHARECHAT ROOM
+</button>
+
+<script>
+document.getElementById("openRoomBtn").addEventListener("click", function () {
+  const input = document.querySelector('input[type="url"], input[type="text"]');
+
+  if (!input || !input.value.trim()) {
+    alert("ಮೊದಲು ShareChat Chatroom link ಹಾಕಿ");
+    return;
+  }
+
+  const roomUrl = input.value.trim();
+
+  if (!roomUrl.startsWith("https://sharechat.com/chatroom/")) {
+    alert("Valid ShareChat Chatroom link ಹಾಕಿ");
+    return;
+  }
+
+  window.location.href = roomUrl;
+});
 </script>
 
 </body>
