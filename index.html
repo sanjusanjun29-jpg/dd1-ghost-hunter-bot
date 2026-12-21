@@ -267,35 +267,42 @@ async function microphoneTest(){
 
   try{
 
-    let micStream = null;
+    
+    <script>
+let micStream = null;
+let micOn = false;
 
-async function microphoneTest() {
+async function toggleMicrophone() {
+  const mic = document.getElementById("mic");
 
-  const mic = document.getElementById("micStatus");
-
-  try {
-
+  if (micOn) {
+    // MIC OFF
     if (micStream) {
       micStream.getTracks().forEach(track => track.stop());
       micStream = null;
-
-      mic.textContent = "🎙️ MICROPHONE OFF";
-      return;
     }
 
+    micOn = false;
+    mic.textContent = "🎙️ MICROPHONE OFF";
+    return;
+  }
+
+  try {
+    // MIC ON
     micStream = await navigator.mediaDevices.getUserMedia({
       audio: true
     });
 
+    micOn = true;
     mic.textContent = "🎙️ MICROPHONE ON";
 
   } catch (error) {
-
-    console.log(error);
+    micOn = false;
     mic.textContent = "🎙️ MICROPHONE ACCESS DENIED";
-
+    console.error(error);
   }
 }
+</script>
 
 </script>
 
