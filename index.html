@@ -1,15 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>DD1 Ghost Hunter</title>
-
-<style>
-*{
-  box-sizing:border-box;
-}
+<title>DD1 Ghost Hunter</title><style>
+*{box-sizing:border-box}
 
 body{
   margin:0;
@@ -22,110 +16,94 @@ body{
 .container{
   max-width:600px;
   margin:auto;
-  padding:45px 20px;
+  padding:30px 20px;
   text-align:center;
 }
 
 h1{
-  font-size:42px;
-  margin:10px 0;
+  font-size:52px;
+  margin:10px 0 30px;
 }
 
-.status{
+.connected{
   color:#00ff88;
-  font-size:22px;
-  margin:20px 0 35px;
+  font-size:30px;
+  margin-bottom:30px;
 }
 
 input{
   width:100%;
-  padding:20px;
-  border-radius:18px;
-  border:1px solid #394252;
-  background:#111827;
-  color:white;
-  font-size:16px;
+  padding:22px;
+  border-radius:30px;
+  border:1px solid #555;
+  background:#eef3ff;
+  color:#111;
+  font-size:18px;
   outline:none;
 }
 
 button{
   width:100%;
   margin-top:25px;
-  padding:20px;
+  padding:22px;
   border:0;
-  border-radius:18px;
-  background:#00d95f;
+  border-radius:30px;
+  background:#00dc62;
   color:white;
-  font-size:21px;
+  font-size:28px;
   font-weight:bold;
 }
 
-#room{
-  display:none;
-  margin-top:30px;
-  padding:25px;
-  border-radius:20px;
-  background:#111827;
-  border:1px solid #263244;
+.card{
+  margin-top:45px;
+  padding:30px 20px;
+  border:1px solid #26334a;
+  border-radius:35px;
+  background:#101827;
 }
 
-.roomStatus{
+.status{
   color:#00ff88;
-  font-size:21px;
-  margin-bottom:20px;
+  font-size:28px;
+  margin-bottom:30px;
 }
 
-.mic{
-  padding:18px;
-  border-radius:15px;
-  background:#182235;
-  margin-top:15px;
+.info{
+  background:#172236;
+  padding:20px;
+  margin-top:20px;
+  border-radius:25px;
+  font-size:20px;
+  word-break:break-word;
 }
-</style>
-</head>
+</style></head><body><div class="container">  <h1>👻 DD1 Ghost<br>Hunter</h1>  <div class="connected">
+    DD1 Room Connected
+  </div><input
+id="roomLink"
+type="text"
+placeholder="Paste ShareChat Chatroom link here"
 
-<body>
+«»
 
-<div class="container">
-
-<h1>👻 DD1 Ghost Hunter</h1>
-
-<div class="status">DD1 Room Ready</div>
-
-<input
-  id="roomLink"
-  type="text"
-  placeholder="Paste ShareChat Chatroom link"
->
-
-<button onclick="joinRoom()">
-  JOIN CHATROOM
-</button>
-
-<div id="room">
-
-  <div class="roomStatus">
-    🟢 DD1 ROOM CONNECTED
-  </div>
-
-  <div id="roomId">
-    Room ID: -
-  </div>
-
-  <div class="mic">
-    🎙️ Microphone Ready
-  </div>
-
-  <div class="mic">
-    👻 DD1 Ghost Hunter Active
-  </div>
-
+  <button onclick="joinRoom()">
+    JOIN CHATROOM
+  </button>  <div class="card"><div id="roomStatus" class="status">
+  🟢 DD1 ROOM CONNECTED
 </div>
 
+<div id="roomId" class="info">
+  Room ID: Waiting...
 </div>
 
-<script>
+<div id="micStatus" class="info">
+  🎙️ Microphone Ready
+</div>
 
+<div id="ghostStatus" class="info">
+  👻 DD1 Ghost Hunter Active
+</div>
+
+  </div></div><script>
 function joinRoom(){
 
   const link =
@@ -144,21 +122,27 @@ function joinRoom(){
   const match =
     link.match(/chatroom\/([^?]+)/);
 
-  const roomId =
-    match ? match[1] : "Unknown";
+  if(!match){
+    alert("Room ID not found");
+    return;
+  }
 
-  document.getElementById("roomId").innerText =
+  const roomId = match[1];
+
+  document.getElementById("roomStatus").textContent =
+    "🟢 DD1 ROOM CONNECTED";
+
+  document.getElementById("roomId").textContent =
     "Room ID: " + roomId;
 
-  document.getElementById("room").style.display =
-    "block";
+  document.getElementById("micStatus").textContent =
+    "🎙️ Microphone Ready";
 
-  document.querySelector(".status").innerText =
-    "DD1 Room Connected";
+  document.getElementById("ghostStatus").textContent =
+    "👻 DD1 Ghost Hunter Active";
 
+  // IMPORTANT:
+  // Do NOT redirect to the original ShareChat page.
 }
-
-</script>
-
-</body>
+</script></body>
 </html>
