@@ -1,48 +1,229 @@
-<script>
-function joinRoom() {
-  const link = document.getElementById("roomLink").value.trim();
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DD1 Ghost Hunter</title>
 
-  if (!link) {
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:#070b14;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+
+.container{
+  max-width:600px;
+  margin:auto;
+  padding:35px 20px;
+}
+
+.card{
+  background:#111827;
+  border:1px solid #263b5c;
+  border-radius:28px;
+  padding:30px 20px;
+  box-shadow:0 0 25px rgba(0,0,0,.4);
+}
+
+h1{
+  font-size:44px;
+  margin:0 0 30px;
+}
+
+.status{
+  background:#182944;
+  color:#80eaff;
+  padding:25px;
+  border-radius:25px;
+  text-align:center;
+  font-size:25px;
+  margin-bottom:35px;
+}
+
+label{
+  display:block;
+  font-size:22px;
+  margin-bottom:12px;
+}
+
+input{
+  width:100%;
+  padding:20px;
+  border-radius:25px;
+  border:3px solid #31527e;
+  background:#020617;
+  color:white;
+  font-size:17px;
+  outline:none;
+}
+
+button{
+  width:100%;
+  padding:20px;
+  margin-top:18px;
+  border:0;
+  border-radius:25px;
+  background:#3182ed;
+  color:white;
+  font-size:25px;
+  font-weight:bold;
+}
+
+.preview{
+  margin-top:35px;
+  background:#000;
+  border:3px solid #29486e;
+  border-radius:28px;
+  min-height:300px;
+  padding:35px 20px;
+  text-align:center;
+}
+
+.preview h2{
+  font-size:32px;
+}
+
+.preview p{
+  color:#80eaff;
+  font-size:18px;
+  word-break:break-word;
+}
+
+.mic{
+  margin-top:20px;
+  background:#182944;
+  color:#7fffd4;
+  padding:18px;
+  border-radius:18px;
+  font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="card">
+
+    <h1>👻 DD1<br>Ghost Hunter</h1>
+
+    <div class="status">
+      🟢 Microphone Permission Granted
+    </div>
+
+    <label>Chatroom Link</label>
+
+    <input
+      id="roomLink"
+      type="url"
+      placeholder="Paste ShareChat Chatroom link"
+    >
+
+    <button onclick="joinRoom()">
+      Join Chatroom
+    </button>
+
+    <button onclick="enableMic()">
+      🎙️ Enable Microphone
+    </button>
+
+    <div id="roomPreview" class="preview">
+
+      <div style="font-size:55px;">🎙️</div>
+
+      <h2>DD1 Room Ready</h2>
+
+      <p>
+        Paste a ShareChat Chatroom link
+        and press Join Chatroom.
+      </p>
+
+      <div class="mic">
+        🔵 DD1 Voice Room
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+function joinRoom(){
+
+  const link =
+    document.getElementById("roomLink").value.trim();
+
+  const preview =
+    document.getElementById("roomPreview");
+
+  if(!link){
     alert("Please paste ShareChat Chatroom link");
     return;
   }
 
-  if (!link.includes("sharechat.com/chatroom/")) {
+  if(!link.includes("sharechat.com/chatroom/")){
     alert("Please enter a valid ShareChat Chatroom link");
     return;
   }
 
-  // Do NOT open Original ShareChat
-  const preview = document.getElementById("roomPreview");
+  /*
+    IMPORTANT:
+    Do NOT redirect to ShareChat.
+    The link stays inside DD1.
+  */
 
-  if (preview) {
-    preview.innerHTML = `
-      <div style="
-        padding:40px 20px;
-        text-align:center;
-        color:#fff;
-        background:#000;
-        border-radius:25px;
-      ">
-        <div style="font-size:55px;">🎙️</div>
-        <h2>DD1 Room Ready</h2>
-        <p style="color:#80eaff;">
-          Chatroom link connected
-        </p>
-        <p style="color:#aaa;word-break:break-all;">
-          ${link}
-        </p>
-        <div style="
-          margin-top:20px;
-          padding:15px;
-          border-radius:15px;
-          background:#17233d;
-          color:#7fffd4;
-        ">
-          🟢 DD1 Voice Room Active
-        </div>
-      </div>
-    `;
-  }
+  preview.innerHTML = `
+    <div style="font-size:55px;">🎙️</div>
+
+    <h2>DD1 Room Ready</h2>
+
+    <p>🟢 Chatroom link connected</p>
+
+    <p>${link}</p>
+
+    <div class="mic">
+      🎤 DD1 Voice Room Active
+    </div>
+  `;
 }
+
+
+async function enableMic(){
+
+  try{
+
+    const stream =
+      await navigator.mediaDevices.getUserMedia({
+        audio:true
+      });
+
+    stream.getTracks().forEach(track => {
+      track.stop();
+    });
+
+    alert("Microphone permission granted");
+
+  }catch(error){
+
+    alert(
+      "Microphone permission unavailable"
+    );
+
+  }
+
+}
+
 </script>
+
+</body>
+</html>
