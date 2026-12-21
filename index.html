@@ -7,20 +7,17 @@
 <title>DD1 Ghost Hunter</title>
 
 <style>
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
   margin:0;
   min-height:100vh;
   background:#070b14;
-  color:#fff;
+  color:white;
   font-family:Arial,sans-serif;
 }
 
 .container{
-  width:100%;
   max-width:600px;
   margin:auto;
   padding:25px 16px;
@@ -39,9 +36,9 @@ body{
 }
 
 .title{
-  margin-top:8px;
   font-size:25px;
   font-weight:bold;
+  margin-top:8px;
 }
 
 .subtitle{
@@ -55,7 +52,6 @@ body{
   border-radius:18px;
   padding:20px;
   margin-top:20px;
-  box-shadow:0 0 20px rgba(0,234,255,.08);
 }
 
 label{
@@ -70,33 +66,33 @@ input{
   border-radius:12px;
   border:1px solid #33445f;
   background:#080d17;
-  color:#fff;
+  color:white;
   font-size:15px;
   outline:none;
-}
-
-input:focus{
-  border-color:#00eaff;
 }
 
 button{
   width:100%;
   margin-top:14px;
-  padding:14px;
+  padding:15px;
   border:0;
   border-radius:12px;
-  background:#00cfe8;
-  color:#001016;
   font-size:16px;
   font-weight:bold;
+  cursor:pointer;
 }
 
-.openButton{
+.check{
+  background:#00cfe8;
+  color:#001016;
+}
+
+.connect{
   background:#00ff88;
   color:#00150b;
 }
 
-.backButton{
+.disconnect{
   background:#26344b;
   color:white;
 }
@@ -119,55 +115,49 @@ button{
   margin-right:7px;
 }
 
-.info{
-  margin-top:15px;
-  color:#8f9caf;
-  font-size:13px;
-  line-height:1.5;
-  text-align:center;
-}
-
-.roomPanel{
+.room{
   display:none;
   margin-top:18px;
   padding:18px;
   border-radius:14px;
   background:#080d17;
   border:1px solid #00eaff;
-  text-align:center;
 }
 
 .roomTitle{
+  text-align:center;
+  color:#00eaff;
   font-size:20px;
   font-weight:bold;
-  color:#00eaff;
-  margin-bottom:10px;
 }
 
-.roomId{
+.roomLink{
+  margin-top:12px;
   color:#b7c3d6;
   font-size:13px;
   word-break:break-all;
 }
 
-.notConnected{
+.voiceOnly{
+  margin-top:15px;
+  padding:14px;
+  border-radius:10px;
+  background:#0c211a;
+  border:1px solid #00ff88;
+  color:#00ff88;
+  text-align:center;
+  line-height:1.5;
+}
+
+.warning{
   margin-top:14px;
   padding:12px;
   border-radius:10px;
   background:#211b08;
-  color:#ffd166;
   border:1px solid #66551f;
+  color:#ffd166;
   font-size:13px;
   line-height:1.5;
-}
-
-.micReady{
-  margin-top:14px;
-  padding:12px;
-  border-radius:10px;
-  background:#0c211a;
-  color:#00ff88;
-  border:1px solid #00ff88;
 }
 
 .footer{
@@ -186,7 +176,7 @@ button{
   <div class="header">
     <div class="logo">DD1</div>
     <div class="title">Ghost Hunter</div>
-    <div class="subtitle">DD1 Voice Room</div>
+    <div class="subtitle">Voice OUT Only</div>
   </div>
 
   <div class="card">
@@ -198,15 +188,10 @@ button{
     <input
       id="roomLink"
       type="url"
-      placeholder="Paste ShareChat Chatroom link here"
-      autocomplete="off">
+      placeholder="Paste ShareChat Chatroom link">
 
-    <button onclick="prepareRoom()">
-      CHECK ROOM LINK
-    </button>
-
-    <button onclick="enableMicrophone()">
-      🎙 ENABLE MICROPHONE
+    <button class="check" onclick="checkRoom()">
+      CHECK ROOM
     </button>
 
     <div class="status">
@@ -214,44 +199,30 @@ button{
       <span id="statusText">Waiting</span>
     </div>
 
-    <div class="info" id="roomInfo">
-      Paste a ShareChat chatroom link above.
-    </div>
-
-    <div class="roomPanel" id="roomPanel">
+    <div class="room" id="room">
 
       <div class="roomTitle">
-        DD1 LINK READY
+        🎙 DD1 VOICE OUT
       </div>
 
-      <div class="roomId" id="roomId">
-        Room link
-      </div>
+      <div class="roomLink" id="roomText"></div>
 
-      <div class="notConnected">
-        ⚠ ShareChat connection is not established by DD1.
-        <br><br>
-        DD1 has only verified the link format.
-        The actual room is handled by ShareChat.
-      </div>
-
-      <div
-        class="micReady"
-        id="micStatus"
-        style="display:none;">
-        ● Microphone Permission Granted
+      <div class="voiceOnly">
+        🎙 VOICE OUT ONLY<br>
+        Incoming Voice: OFF<br>
+        Messages: OFF
       </div>
 
       <button
-        class="openButton"
-        onclick="openShareChatRoom()">
-        OPEN SHARECHAT ROOM
+        class="connect"
+        onclick="connectVoice()">
+        🎙 DIRECT VOICE CONNECT
       </button>
 
       <button
-        class="backButton"
-        onclick="disconnectRoom()">
-        CLEAR ROOM
+        class="disconnect"
+        onclick="disconnectVoice()">
+        DISCONNECT
       </button>
 
     </div>
@@ -259,21 +230,20 @@ button{
   </div>
 
   <div class="footer">
-    DD1 Ghost Hunter • Voice Connection Interface
+    DD1 Ghost Hunter • Voice OUT Interface
   </div>
 
 </div>
 
-
 <script>
 
 let microphoneStream = null;
-let currentRoomLink = "";
+let roomLink = "";
 
 
-/* CHECK ROOM LINK */
+/* CHECK ROOM */
 
-function prepareRoom(){
+function checkRoom(){
 
   const input =
     document.getElementById("roomLink");
@@ -281,36 +251,31 @@ function prepareRoom(){
   const link =
     input.value.trim();
 
-  const info =
-    document.getElementById("roomInfo");
-
-  const panel =
-    document.getElementById("roomPanel");
-
-  const roomId =
-    document.getElementById("roomId");
-
   const statusText =
     document.getElementById("statusText");
 
   const dot =
     document.getElementById("dot");
 
+  const room =
+    document.getElementById("room");
+
+  const roomText =
+    document.getElementById("roomText");
 
   if(!link){
 
-    panel.style.display = "none";
+    statusText.textContent =
+      "Paste Room Link";
 
-    statusText.textContent = "Waiting";
+    dot.style.background =
+      "#ff4444";
 
-    dot.style.background = "#777";
-
-    info.textContent =
-      "Please paste a ShareChat Chatroom link.";
+    room.style.display =
+      "none";
 
     return;
   }
-
 
   let url;
 
@@ -318,9 +283,7 @@ function prepareRoom(){
 
     url = new URL(link);
 
-  }catch(error){
-
-    panel.style.display = "none";
+  }catch(e){
 
     statusText.textContent =
       "Invalid Link";
@@ -328,109 +291,58 @@ function prepareRoom(){
     dot.style.background =
       "#ff4444";
 
-    info.textContent =
-      "The URL is not valid.";
+    room.style.display =
+      "none";
 
     return;
   }
-
 
   const validHost =
     url.hostname === "sharechat.com" ||
     url.hostname === "www.sharechat.com";
 
-
   const validPath =
     url.pathname.startsWith("/chatroom/");
 
-
   if(!validHost || !validPath){
 
-    panel.style.display = "none";
-
     statusText.textContent =
-      "Invalid ShareChat Link";
+      "Invalid ShareChat Room";
 
     dot.style.background =
       "#ff4444";
 
-    info.textContent =
-      "Please paste a ShareChat Chatroom URL.";
+    room.style.display =
+      "none";
 
     return;
   }
 
+  roomLink = link;
 
-  currentRoomLink = link;
+  roomText.textContent =
+    link;
 
-  localStorage.setItem(
-    "DD1_ROOM_LINK",
-    link
-  );
-
+  room.style.display =
+    "block";
 
   statusText.textContent =
-    "Link Accepted";
+    "Room Link Ready";
 
   dot.style.background =
     "#00eaff";
-
-
-  info.textContent =
-    "DD1 verified the ShareChat Chatroom URL format.";
-
-
-  roomId.textContent =
-    "Room link: " + link;
-
-
-  panel.style.display =
-    "block";
 }
 
 
-/* OPEN ORIGINAL SHARECHAT ROOM */
+/* VOICE OUT */
 
-function openShareChatRoom(){
-
-  const link =
-    currentRoomLink ||
-    document.getElementById("roomLink").value.trim();
-
-
-  if(!link){
-
-    alert(
-      "Please check a ShareChat room link first."
-    );
-
-    return;
-  }
-
-
-  window.open(
-    link,
-    "_blank"
-  );
-}
-
-
-/* MICROPHONE */
-
-async function enableMicrophone(){
+async function connectVoice(){
 
   const statusText =
     document.getElementById("statusText");
 
   const dot =
     document.getElementById("dot");
-
-  const info =
-    document.getElementById("roomInfo");
-
-  const micStatus =
-    document.getElementById("micStatus");
-
 
   if(
     !navigator.mediaDevices ||
@@ -443,12 +355,12 @@ async function enableMicrophone(){
     dot.style.background =
       "#ff4444";
 
-    info.textContent =
-      "Open DD1 using HTTPS and try again.";
+    alert(
+      "Open DD1 using HTTPS and allow microphone access."
+    );
 
     return;
   }
-
 
   try{
 
@@ -457,21 +369,15 @@ async function enableMicrophone(){
         audio:true
       });
 
-
     statusText.textContent =
-      "Microphone Ready";
+      "🎙 Microphone ON — Voice OUT Ready";
 
     dot.style.background =
       "#00ff88";
 
-
-    info.textContent =
-      "Microphone permission granted to DD1.";
-
-
-    micStatus.style.display =
-      "block";
-
+    alert(
+      "Microphone connected. Voice OUT interface is ready."
+    );
 
   }catch(error){
 
@@ -481,17 +387,16 @@ async function enableMicrophone(){
     dot.style.background =
       "#ff4444";
 
-
-    info.textContent =
-      "Allow microphone permission in Chrome and try again.";
-
+    alert(
+      "Please allow microphone permission in Chrome."
+    );
   }
 }
 
 
-/* CLEAR */
+/* DISCONNECT */
 
-function disconnectRoom(){
+function disconnectVoice(){
 
   if(microphoneStream){
 
@@ -502,70 +407,14 @@ function disconnectRoom(){
     microphoneStream = null;
   }
 
-
-  localStorage.removeItem(
-    "DD1_ROOM_LINK"
-  );
-
-
-  currentRoomLink = "";
-
-
-  document.getElementById(
-    "roomPanel"
-  ).style.display = "none";
-
-
-  document.getElementById(
-    "roomLink"
-  ).value = "";
-
-
   document.getElementById(
     "statusText"
-  ).textContent = "Waiting";
-
+  ).textContent = "Disconnected";
 
   document.getElementById(
     "dot"
   ).style.background = "#777";
-
-
-  document.getElementById(
-    "roomInfo"
-  ).textContent =
-    "Paste a ShareChat chatroom link above.";
-
-
-  document.getElementById(
-    "micStatus"
-  ).style.display = "none";
 }
-
-
-/* LOAD SAVED LINK */
-
-window.addEventListener(
-  "load",
-  function(){
-
-    const savedLink =
-      localStorage.getItem(
-        "DD1_ROOM_LINK"
-      );
-
-
-    if(savedLink){
-
-      document.getElementById(
-        "roomLink"
-      ).value = savedLink;
-
-      prepareRoom();
-    }
-
-  }
-);
 
 </script>
 
