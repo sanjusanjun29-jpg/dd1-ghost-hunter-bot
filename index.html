@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
 
 <title>DD1 Ghost Hunter</title>
 
@@ -22,49 +23,47 @@ body{
 .container{
   max-width:600px;
   margin:auto;
-  padding:30px 20px;
+  padding:35px 18px;
 }
 
-.header{
+.logo{
   text-align:center;
-  margin-bottom:35px;
-}
-
-.ghost{
-  font-size:48px;
+  font-size:70px;
 }
 
 h1{
-  font-size:34px;
-  margin:8px 0 20px;
+  text-align:center;
+  font-size:42px;
+  margin:10px 0 30px;
 }
 
 .ready{
-  color:#4cff9b;
-  font-size:22px;
+  text-align:center;
+  color:#42ff91;
+  font-size:25px;
+  margin-bottom:30px;
 }
 
 .card{
-  background:#0d1422;
-  border:1px solid #293246;
+  background:#101927;
+  border:1px solid #344154;
   border-radius:28px;
-  padding:24px;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  padding:25px;
 }
 
 label{
   display:block;
-  color:#c7ccd6;
-  font-size:19px;
+  font-size:21px;
+  color:#dce3ee;
   margin-bottom:12px;
 }
 
 input{
   width:100%;
-  padding:18px;
-  border-radius:22px;
-  border:1px solid #343d51;
-  background:#050912;
+  padding:19px;
+  border-radius:28px;
+  border:1px solid #344154;
+  background:#050914;
   color:white;
   font-size:16px;
   outline:none;
@@ -73,12 +72,12 @@ input{
 button{
   width:100%;
   margin-top:20px;
-  padding:18px;
+  padding:19px;
   border:0;
-  border-radius:25px;
-  background:#6940ff;
+  border-radius:28px;
+  background:#663cff;
   color:white;
-  font-size:20px;
+  font-size:21px;
   font-weight:bold;
 }
 
@@ -88,52 +87,43 @@ button:active{
 
 .status{
   margin-top:25px;
-  padding:20px;
-  border-radius:22px;
-  background:#080d17;
-  border:1px solid #293246;
+  padding:22px;
+  border-radius:25px;
+  background:#080d18;
+  border:1px solid #344154;
 }
 
 .status-title{
-  color:#4cff9b;
-  font-size:20px;
+  color:#42ff91;
+  font-size:22px;
   margin-bottom:12px;
 }
 
-.room{
-  display:none;
-  margin-top:25px;
-  padding:22px;
-  border-radius:22px;
-  background:#101a2a;
-  border:1px solid #33415a;
-}
-
-.room h2{
-  margin-top:0;
+.status-text{
+  font-size:17px;
+  line-height:1.5;
+  color:#d8dee8;
 }
 
 .mic{
-  margin-top:15px;
-  padding:15px;
-  border-radius:18px;
-  background:#071b13;
-  color:#4cff9b;
-}
-
-.small{
-  color:#aeb6c5;
-  font-size:14px;
-  line-height:1.5;
-  margin-top:15px;
+  margin-top:20px;
+  padding:18px;
+  border-radius:22px;
+  background:#062719;
+  color:#42ff91;
+  font-size:19px;
 }
 
 .error{
-  color:#ff7070;
+  color:#ff6b6b;
 }
 
-.success{
-  color:#4cff9b;
+.small{
+  margin-top:20px;
+  text-align:center;
+  color:#9da8b8;
+  font-size:14px;
+  line-height:1.5;
 }
 </style>
 </head>
@@ -142,89 +132,121 @@ button:active{
 
 <div class="container">
 
-  <div class="header">
+  <div class="logo">👻</div>
 
-    <div class="ghost">👻</div>
+  <h1>DD1 Ghost<br>Hunter</h1>
 
-    <h1>
-      DD1 Ghost<br>
-      Hunter
-    </h1>
-
-    <div class="ready">
-      🟢 DD1 Room Ready
-    </div>
-
+  <div class="ready">
+    🟢 DD1 Room Ready
   </div>
 
   <div class="card">
 
-    <label>
-      ShareChat Chatroom Link
-    </label>
+    <label>ShareChat Chatroom Link</label>
 
     <input
       id="roomLink"
       type="url"
-      placeholder="Paste ShareChat Chatroom link"
-      autocomplete="off"
+      placeholder="https://sharechat.com/chatroom/..."
     >
 
-    <button onclick="joinRoom()">
-      Join Chatroom
+    <button onclick="checkRoom()">
+      Check Chatroom
     </button>
 
     <div class="status">
 
       <div class="status-title">
-        🎤 Microphone Permission
+        🎤 Microphone
       </div>
 
-      <div id="micStatus">
-        Checking microphone...
+      <div id="micStatus" class="status-text">
+        Microphone not tested
+      </div>
+
+      <div id="micBox" class="mic">
+        🎤 Tap "Check Chatroom" to test microphone
       </div>
 
     </div>
 
-    <div id="room" class="room">
+    <div class="status">
 
-      <h2>
-        🟢 DD1 Room Ready
-      </h2>
-
-      <div id="roomAddress">
-        Room link accepted
+      <div class="status-title">
+        🟢 DD1 Room Status
       </div>
 
-      <div class="mic">
-        🎤 Microphone Ready
+      <div id="roomStatus" class="status-text">
+        Waiting for a Chatroom link...
       </div>
 
-      <div class="small">
-        DD1 Ghost Hunter interface is ready.
-        The ShareChat page is not opened automatically.
-      </div>
+    </div>
 
+    <button
+      id="openBtn"
+      onclick="openShareChat()"
+      style="display:none;">
+      Open ShareChat Chatroom
+    </button>
+
+    <div class="small">
+      DD1 Ghost Hunter checks the room link and microphone.
+      <br><br>
+      The actual ShareChat live voice connection is handled
+      by ShareChat itself.
     </div>
 
   </div>
 
 </div>
 
+
 <script>
 
-let microphoneReady = false;
+let validRoomLink = "";
 
-async function checkMicrophone(){
+async function checkRoom(){
 
-  if(!navigator.mediaDevices ||
-     !navigator.mediaDevices.getUserMedia){
+  const input =
+    document.getElementById("roomLink");
 
-    document.getElementById("micStatus").innerHTML =
-      '<span class="error">Microphone is not available in this browser.</span>';
+  const roomStatus =
+    document.getElementById("roomStatus");
+
+  const micStatus =
+    document.getElementById("micStatus");
+
+  const micBox =
+    document.getElementById("micBox");
+
+  const openBtn =
+    document.getElementById("openBtn");
+
+  const link =
+    input.value.trim();
+
+  openBtn.style.display = "none";
+
+  if(!link){
+
+    roomStatus.innerHTML =
+      '<span class="error">Please paste a ShareChat Chatroom link.</span>';
 
     return;
   }
+
+  if(!link.startsWith("https://sharechat.com/chatroom/")){
+
+    roomStatus.innerHTML =
+      '<span class="error">Invalid ShareChat Chatroom link.</span>';
+
+    return;
+  }
+
+  validRoomLink = link;
+
+  roomStatus.innerHTML =
+    "✅ Chatroom link accepted.";
 
   try{
 
@@ -233,87 +255,43 @@ async function checkMicrophone(){
         audio:true
       });
 
-    microphoneReady = true;
+    micStatus.innerHTML =
+      "Microphone Permission Granted";
 
-    document.getElementById("micStatus").innerHTML =
-      '<span class="success">Microphone Permission Granted</span>';
+    micBox.innerHTML =
+      "🎤 Microphone Ready";
 
-    stream.getTracks().forEach(function(track){
+    micBox.style.background =
+      "#062719";
+
+    stream.getTracks().forEach(track=>{
       track.stop();
     });
 
-  }catch(error){
-
-    microphoneReady = false;
-
-    document.getElementById("micStatus").innerHTML =
-      '<span class="error">Microphone Permission Required</span>';
-
-  }
-
-}
-
-function joinRoom(){
-
-  const input =
-    document.getElementById("roomLink");
-
-  const link =
-    input.value.trim();
-
-  if(!link){
-
-    alert("Please paste ShareChat Chatroom link");
-    input.focus();
-    return;
-  }
-
-  let url;
-
-  try{
-
-    url = new URL(link);
+    openBtn.style.display = "block";
 
   }catch(error){
 
-    alert("Please enter a valid Chatroom link");
-    return;
+    micStatus.innerHTML =
+      '<span class="error">Microphone permission denied or unavailable.</span>';
 
+    micBox.innerHTML =
+      "🎤 Please allow microphone access in Chrome.";
+
+    micBox.style.background =
+      "#351010";
   }
-
-  const host =
-    url.hostname.toLowerCase();
-
-  if(
-    host !== "sharechat.com" &&
-    host !== "www.sharechat.com"
-  ){
-
-    alert("Please enter a valid ShareChat Chatroom link");
-    return;
-
-  }
-
-  if(!url.pathname.startsWith("/chatroom/")){
-
-    alert("Please enter a ShareChat Chatroom link");
-    return;
-
-  }
-
-  document.getElementById("room").style.display = "block";
-
-  document.getElementById("roomAddress").textContent =
-    "Room link accepted";
-
-  window.scrollTo({
-    top:document.body.scrollHeight,
-    behavior:"smooth"
-  });
-
 }
 
-checkMicrophone();
+
+function openShareChat(){
+
+  if(!validRoomLink){
+    return;
+  }
+
+  window.location.href = validRoomLink;
+}
 
 </script>
 
