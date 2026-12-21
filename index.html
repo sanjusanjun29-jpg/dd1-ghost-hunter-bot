@@ -1,21 +1,9 @@
-<button onclick="openRoom()">
-  🎙️ OPEN SHARECHAT ROOM
-</button>
-
-<script>
-function openRoom() {
-  const roomLink = document.getElementById("roomLink")?.value?.trim();
-
-  if (!roomLink) {
-    alert("ಮೊದಲು ShareChat room link ಹಾಕಿ");
-    return;
-  }
-
-  if (!roomLink.startsWith("https://sharechat.com/chatroom/")) {
-    alert("ಸರಿಯಾದ ShareChat chatroom link ಹಾಕಿ");
-    return;
-  }
-
-  window.location.href = roomLink;
+button {
+  width: auto;
+  max-width: 90%;
+  padding: 12px 20px;
+  margin: 10px auto;
+  display: block;
+  border-radius: 10px;
+  font-size: 15px;
 }
-</script>
