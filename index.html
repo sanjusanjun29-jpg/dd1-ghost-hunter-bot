@@ -33,10 +33,10 @@ h1{
 .status{
   background:#172a49;
   border-radius:35px;
-  padding:35px 20px;
+  padding:30px 20px;
   text-align:center;
   color:#70e7ff;
-  font-size:25px;
+  font-size:23px;
   margin:35px 0;
 }
 
@@ -58,14 +58,18 @@ input{
 
 button{
   width:100%;
-  padding:24px;
-  margin-top:25px;
+  padding:22px;
+  margin-top:20px;
   border:0;
   border-radius:35px;
   background:#3184ed;
   color:white;
-  font-size:25px;
+  font-size:22px;
   font-weight:bold;
+}
+
+button.stop{
+  background:#b52d3b;
 }
 
 .room{
@@ -78,13 +82,13 @@ button{
 }
 
 .room h2{
-  font-size:38px;
+  font-size:34px;
 }
 
 .connected{
   color:#75e85c;
-  font-size:21px;
-  margin:25px 0;
+  font-size:20px;
+  margin:20px 0;
   word-break:break-word;
 }
 
@@ -93,14 +97,22 @@ button{
   color:#72efc9;
   padding:22px;
   border-radius:25px;
-  font-size:23px;
+  font-size:21px;
+  margin-top:20px;
 }
 
 .note{
   color:#aaa;
-  font-size:16px;
+  font-size:15px;
   text-align:center;
   margin-top:25px;
+  line-height:1.5;
+}
+
+.small{
+  color:#70e7ff;
+  font-size:16px;
+  margin-top:15px;
 }
 </style>
 </head>
@@ -112,9 +124,9 @@ button{
   <h1>👻 DD1</h1>
   <h1>Ghost Hunter</h1>
 
-  <div class="status">
-    🟢 Microphone<br>
-    Permission Granted
+  <div id="micStatus" class="status">
+    ⚪ Microphone<br>
+    Not Connected
   </div>
 
   <label>Chatroom Link</label>
@@ -129,7 +141,7 @@ button{
     Join Chatroom
   </button>
 
-  <button onclick="enableMic()">
+  <button id="micButton" onclick="enableMic()">
     🎙️ Enable Microphone
   </button>
 
@@ -140,30 +152,68 @@ button{
     <h2>DD1 Room Ready</h2>
 
     <div class="connected">
-      🟢 Chatroom link connected
+      🟢 Chatroom link saved in DD1
     </div>
 
     <div id="roomUrl" class="connected"></div>
 
-    <div class="voice">
-      🎤 DD1 Voice Room Active
+    <div id="voiceStatus" class="voice">
+      🎤 Microphone ready to connect
+    </div>
+
+    <div class="small">
+      DD1 page stays open.
     </div>
 
   </div>
 
   <div class="note">
-    DD1 stays on this page. The ShareChat link is not opened
-    as a separate browser page.
+    DD1 does not open the ShareChat link as a separate page.
+    Actual ShareChat room voice connection requires an official
+    ShareChat-supported integration.
   </div>
 
 </div>
 
 <script>
 
+let micStream = null;
+
+const roomInput = document.getElementById("roomLink");
+const roomBox = document.getElementById("roomBox");
+const roomUrl = document.getElementById("roomUrl");
+const micStatus = document.getElementById("micStatus");
+const micButton = document.getElementById("micButton");
+const voiceStatus = document.getElementById("voiceStatus");
+
+
+/* Restore saved room after refresh */
+
+window.addEventListener("load", function(){
+
+  const savedRoom = localStorage.getItem("dd1_room_link");
+
+  if(savedRoom){
+
+    roomInput.value = savedRoom;
+
+    roomBox.style.display = "block";
+
+    roomUrl.textContent = savedRoom;
+
+    voiceStatus.textContent =
+      "🔄 Previous DD1 room found. Tap Enable Microphone to reconnect.";
+
+  }
+
+});
+
+
+/* Join room inside DD1 */
+
 function joinRoom(){
 
-  const link =
-    document.getElementById("roomLink").value.trim();
+  const link = roomInput.value.trim();
 
   if(!link){
 
@@ -172,46 +222,202 @@ function joinRoom(){
     return;
   }
 
-  if(!link.includes("sharechat.com/chatroom/")){
+  try{
 
-    alert("Please enter a valid ShareChat Chatroom link");
+    const url = new URL(link);
+
+    if(
+      !url.hostname.includes("sharechat.com") ||
+      !url.pathname.includes("/chatroom/")
+    ){
+
+      alert("Please enter a valid ShareChat Chatroom link");
+
+      return;
+    }
+
+  }catch(error){
+
+    alert("Please enter a valid link");
 
     return;
   }
 
-  document.getElementById("roomBox").style.display="block";
 
-  document.getElementById("roomUrl").textContent=link;
+  localStorage.setItem("dd1_room_link", link);
+
+  roomBox.style.display = "block";
+
+  roomUrl.textContent = link;
+
+  voiceStatus.textContent =
+    "🟢 Chatroom link saved. DD1 is staying on this page.";
 
   window.scrollTo({
     top:document.body.scrollHeight,
     behavior:"smooth"
   });
+
 }
 
 
+/* Enable microphone */
+
 async function enableMic(){
+
+  if(!navigator.mediaDevices ||
+     !navigator.mediaDevices.getUserMedia){
+
+    alert(
+      "Microphone is not available here. Open DD1 using HTTPS."
+    );
+
+    return;
+  }
+
 
   try{
 
-    const stream =
+    if(micStream){
+
+      micStream.getTracks().forEach(track=>{
+        track.stop();
+      });
+
+      micStream = null;
+    }
+
+
+    micStream =
       await navigator.mediaDevices.getUserMedia({
         audio:true
       });
 
-    stream.getTracks().forEach(track=>{
-      track.stop();
-    });
 
-    alert("Microphone permission granted");
+    micStatus.innerHTML =
+      "🟢 Microphone<br>Active";
+
+    micStatus.style.color = "#75e85c";
+
+    micButton.textContent =
+      "🔴 Disable Microphone";
+
+    micButton.classList.add("stop");
+
+    micButton.onclick = disableMic;
+
+
+    voiceStatus.textContent =
+      "🎙️ DD1 microphone is active.";
+
+    localStorage.setItem(
+      "dd1_mic_enabled",
+      "true"
+    );
+
 
   }catch(error){
 
-    alert("Microphone permission denied or unavailable");
+    micStatus.innerHTML =
+      "🔴 Microphone<br>Not Available";
+
+    micStatus.style.color = "#ff6262";
+
+    voiceStatus.textContent =
+      "⚠️ Microphone permission is required.";
+
+    alert(
+      "Microphone permission denied or unavailable."
+    );
 
   }
 
 }
+
+
+/* Disable microphone */
+
+function disableMic(){
+
+  if(micStream){
+
+    micStream.getTracks().forEach(track=>{
+      track.stop();
+    });
+
+    micStream = null;
+  }
+
+
+  micStatus.innerHTML =
+    "⚪ Microphone<br>Not Connected";
+
+  micStatus.style.color = "#70e7ff";
+
+  micButton.textContent =
+    "🎙️ Enable Microphone";
+
+  micButton.classList.remove("stop");
+
+  micButton.onclick = enableMic;
+
+
+  voiceStatus.textContent =
+    "🎤 Microphone disconnected.";
+
+  localStorage.removeItem("dd1_mic_enabled");
+
+}
+
+
+/* If browser stops the microphone track */
+
+setInterval(function(){
+
+  if(
+    micStream &&
+    micStream.getAudioTracks().length > 0
+  ){
+
+    const track =
+      micStream.getAudioTracks()[0];
+
+    if(track.readyState === "ended"){
+
+      micStream = null;
+
+      micStatus.innerHTML =
+        "⚪ Microphone<br>Disconnected";
+
+      micStatus.style.color = "#70e7ff";
+
+      micButton.textContent =
+        "🎙️ Enable Microphone";
+
+      micButton.classList.remove("stop");
+
+      micButton.onclick = enableMic;
+
+      voiceStatus.textContent =
+        "🔄 Microphone disconnected. Tap Enable Microphone.";
+    }
+
+  }
+
+},2000);
+
+
+/* Refresh / page closing */
+
+window.addEventListener("beforeunload", function(){
+
+  /*
+    Browser automatically stops microphone
+    when the page is refreshed/closed.
+    The saved room link remains in localStorage.
+  */
+
+});
 
 </script>
 
