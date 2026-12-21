@@ -2,217 +2,132 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>DD1 Ghost Hunter</title>
 
 <style>
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
   margin:0;
-  min-height:100vh;
-  background:#050816;
+  background:#050814;
   color:white;
   font-family:Arial,sans-serif;
 }
 
 .container{
-  width:100%;
   max-width:650px;
   margin:auto;
   padding:22px;
 }
 
-.header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:25px;
+h1{
+  font-size:38px;
+  margin:5px 0 25px;
 }
 
-.title{
-  font-size:36px;
-  font-weight:bold;
-}
-
-.title span{
+h1 span{
   color:#9b4dff;
 }
 
-.micIcon{
-  width:75px;
-  height:75px;
-  border:4px solid #ffb300;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:40px;
-}
-
-.joinBox{
-  display:flex;
-  gap:12px;
-  margin-bottom:18px;
-}
-
-#roomLink{
-  flex:1;
-  min-width:0;
+input{
+  width:100%;
   padding:20px;
+  border:2px solid #8b45ff;
   border-radius:25px;
-  border:4px solid #8b45ff;
-  background:#101425;
+  background:#111426;
   color:white;
   font-size:17px;
   outline:none;
 }
 
-#joinBtn{
-  width:115px;
+button{
+  width:100%;
+  padding:19px;
+  margin-top:14px;
   border:0;
-  border-radius:25px;
-  background:linear-gradient(135deg,#ffb300,#ff4081);
-  color:#111;
-  font-size:18px;
+  border-radius:30px;
+  font-size:20px;
   font-weight:bold;
+  background:linear-gradient(90deg,#ffad00,#ff3f88);
+}
+
+.status,
+.card,
+.box{
+  margin-top:20px;
+  padding:25px;
+  border:2px solid #26324d;
+  border-radius:28px;
+  background:#080e1b;
 }
 
 .status{
-  background:#111525;
-  border:1px solid #343a52;
-  border-radius:25px;
-  padding:20px;
   text-align:center;
-  margin-bottom:20px;
   font-size:20px;
-}
-
-.roomCard{
-  background:#080f1c;
-  border:2px solid #343b55;
-  border-radius:30px;
-  padding:28px;
-  margin-bottom:25px;
-}
-
-.liveRow{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:25px;
-  font-size:20px;
-  font-weight:bold;
 }
 
 .live{
-  color:#ff4040;
+  color:#ff4141;
+  font-size:22px;
+  font-weight:bold;
 }
 
 .online{
-  color:#21e68b;
-}
-
-.roomId{
-  font-size:27px;
+  color:#21ef91;
+  font-size:22px;
   font-weight:bold;
-  line-height:1.4;
-  word-break:break-word;
-  margin-bottom:25px;
 }
 
-.details{
+.roomid{
+  font-size:29px;
+  font-weight:bold;
+  line-height:1.35;
+  margin:25px 0;
+  word-break:break-word;
+}
+
+.grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:20px;
-  margin-bottom:25px;
 }
 
 .label{
-  color:#777f96;
-  font-size:14px;
-  margin-bottom:7px;
+  color:#777f92;
+  font-size:15px;
 }
 
 .value{
-  font-size:18px;
+  font-size:20px;
+  margin-top:8px;
 }
 
-.micBtn{
-  width:100%;
-  padding:18px;
-  border-radius:25px;
-  border:2px solid #00a878;
-  background:#03241e;
-  color:#21e6ad;
-  font-size:19px;
-  font-weight:bold;
+.mic{
+  margin-top:25px;
+  background:#00352d;
+  color:#20efb0;
+  border:2px solid #00a987;
 }
 
-.sectionTitle{
-  font-size:25px;
-  font-weight:bold;
-  margin:25px 0 15px;
+.section{
+  font-size:28px;
+  margin-top:35px;
 }
 
-.infoBox{
-  background:#111525;
-  border:1px solid #30364d;
-  border-radius:25px;
-  padding:28px;
+.empty{
   text-align:center;
-  color:#9da4b7;
+  color:#a1a7b8;
   font-size:18px;
   line-height:1.5;
 }
 
 .footer{
   margin-top:25px;
-  padding:18px;
-  border-radius:20px;
-  background:#0e1222;
-  color:#8991a8;
-  font-size:14px;
-  word-break:break-word;
-}
-
-@media(max-width:520px){
-
-  .container{
-    padding:18px;
-  }
-
-  .title{
-    font-size:30px;
-  }
-
-  .micIcon{
-    width:65px;
-    height:65px;
-    font-size:34px;
-  }
-
-  .joinBox{
-    flex-direction:column;
-  }
-
-  #joinBtn{
-    width:100%;
-    height:58px;
-  }
-
-  .liveRow{
-    flex-direction:column;
-    align-items:flex-start;
-  }
-
-  .roomId{
-    font-size:24px;
-  }
+  padding:20px;
+  border-radius:22px;
+  background:#0d1224;
+  color:#aeb5c8;
 }
 </style>
 </head>
@@ -221,148 +136,131 @@ body{
 
 <div class="container">
 
-  <div class="header">
-    <div class="title">
-      DD1 <span>Ghost Hunter</span>
-    </div>
+<h1>DD1 <span>Ghost Hunter</span> 🎙️</h1>
 
-    <div class="micIcon">🎙️</div>
-  </div>
+<input
+ id="roomLink"
+ type="url"
+ placeholder="Paste ShareChat room link">
 
-  <div class="joinBox">
+<button onclick="joinRoom()">JOIN</button>
 
-    <input
-      id="roomLink"
-      type="url"
-      placeholder="Paste ShareChat room link"
-    >
+<div class="status" id="roomInfo">
+🟡 Paste a ShareChat room link
+</div>
 
-    <button id="joinBtn" onclick="joinRoom()">
-      JOIN
-    </button>
+<div class="card">
 
-  </div>
+<div class="live">🔴 LIVE</div>
+<div class="online">🟢 Active / Online</div>
 
-  <div class="status" id="roomInfo">
-    🟡 Paste a ShareChat room link
-  </div>
+<div class="roomid">
+Room ID:
+<span id="roomId">---</span>
+</div>
 
-  <div class="roomCard">
+<div class="grid">
 
-    <div class="liveRow">
-      <div class="live">🔴 LIVE</div>
-      <div class="online" id="onlineStatus">
-        🟢 Waiting
-      </div>
-    </div>
+<div>
+<div class="label">HOST</div>
+<div class="value">DD1 Ghost Hunter</div>
+</div>
 
-    <div class="roomId">
-      Room ID:
-      <span id="roomId">---</span>
-    </div>
-
-    <div class="details">
-
-      <div>
-        <div class="label">HOST</div>
-        <div class="value">DD1 Ghost Hunter</div>
-      </div>
-
-      <div>
-        <div class="label">ROOM</div>
-        <div class="value">ShareChat Room</div>
-      </div>
-
-    </div>
-
-    <button class="micBtn"
-            id="micStatus"
-            onclick="microphoneTest()">
-      🎙️ MICROPHONE TEST
-    </button>
-
-  </div>
-
-  <div class="sectionTitle">
-    🎙️ LIVE SPEAKERS
-  </div>
-
-  <div class="infoBox">
-    Live speaker data unavailable.<br>
-    Official ShareChat integration is required.
-  </div>
-
-  <div class="sectionTitle">
-    💬 REAL-TIME COMMENTS
-  </div>
-
-  <div class="infoBox">
-    Live comment data unavailable.<br>
-    Official ShareChat integration is required.
-  </div>
-
-  <div class="footer" id="footer">
-    Waiting for ShareChat room...
-  </div>
+<div>
+<div class="label">ROOM</div>
+<div class="value">ShareChat Room</div>
+</div>
 
 </div>
 
+<button class="mic" id="micStatus"
+onclick="microphoneTest()">
+🎙️ MICROPHONE TEST
+</button>
+
+</div>
+
+<div class="section">
+🎙️ LIVE SPEAKERS
+</div>
+
+<div class="box empty">
+Live speaker data unavailable.<br>
+Official ShareChat integration is required.
+</div>
+
+<div class="section">
+💬 REAL-TIME COMMENTS
+</div>
+
+<div class="box empty">
+Live comment data unavailable.<br>
+Official ShareChat integration is required.
+</div>
+
+<div class="footer" id="footer">
+Waiting for room connection
+</div>
+
+</div>
 
 <script>
 
 function joinRoom(){
 
-  const input = document.getElementById("roomLink");
-  const link = input.value.trim();
+  const input =
+    document.getElementById("roomLink");
+
+  const link =
+    input.value.trim();
 
   if(!link){
-
     alert("Please paste ShareChat room link");
     return;
   }
 
   if(!link.includes("sharechat.com/chatroom/")){
-
-    alert("Please enter a valid ShareChat Chatroom link");
+    alert("Invalid ShareChat room link");
     return;
   }
 
-  const match = link.match(
-    /sharechat\.com\/chatroom\/([a-zA-Z0-9-]+)/
-  );
+  const match =
+    link.match(/chatroom\/([a-zA-Z0-9-]+)/);
 
   if(!match){
-
     alert("Room ID not found");
     return;
   }
 
   const roomId = match[1];
 
-  document.getElementById("roomId").textContent = roomId;
+  document.getElementById("roomId").textContent =
+    roomId;
 
   document.getElementById("roomInfo").innerHTML =
     "🟢 Room link detected";
-
-  document.getElementById("onlineStatus").innerHTML =
-    "🟢 Active / Online";
 
   document.getElementById("footer").textContent =
     "Room ID: " + roomId +
     " • DD1 Ghost Hunter is connected to the room link";
 
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 }
 
 
 async function microphoneTest(){
 
-  const button = document.getElementById("micStatus");
+  const mic =
+    document.getElementById("micStatus");
 
   if(!navigator.mediaDevices ||
      !navigator.mediaDevices.getUserMedia){
 
-    button.textContent =
-      "❌ MICROPHONE NOT AVAILABLE";
+    mic.textContent =
+      "🎙️ MICROPHONE NOT SUPPORTED";
 
     return;
   }
@@ -374,24 +272,19 @@ async function microphoneTest(){
         audio:true
       });
 
-    button.textContent =
+    mic.textContent =
       "🎙️ MICROPHONE ON";
 
-    stream.getTracks().forEach(function(track){
-      track.stop();
-    });
+    stream.getTracks().forEach(
+      track => track.stop()
+    );
 
   }catch(error){
 
-    button.textContent =
-      "❌ MICROPHONE ACCESS DENIED";
+    mic.textContent =
+      "🎙️ MICROPHONE ACCESS DENIED";
 
-    alert(
-      "Microphone permission was not allowed. " +
-      "Please allow microphone access in Chrome."
-    );
   }
-
 }
 
 </script>
