@@ -119,6 +119,7 @@ input::placeholder{color:#aaa}
 .value{
   margin-top:10px;
   font-size:23px;
+  word-break:break-word;
 }
 
 .mic{
@@ -157,6 +158,7 @@ input::placeholder{color:#aaa}
   background:#080e1e;
   color:#aeb4c3;
   font-size:17px;
+  line-height:1.5;
 }
 </style>
 </head>
@@ -188,11 +190,11 @@ input::placeholder{color:#aaa}
 <div class="card">
 
   <div class="live">
-    🔴 LIVE
+    🔴 ROOM STATUS
   </div>
 
   <div class="online" id="online">
-    🟢 Waiting
+    🟡 Waiting for integration data
   </div>
 
   <div class="roomid">
@@ -203,15 +205,15 @@ input::placeholder{color:#aaa}
 
     <div>
       <div class="label">HOST</div>
-      <div class="value">
-        DD1 Ghost<br>Hunter
+      <div class="value" id="host">
+        Data unavailable
       </div>
     </div>
 
     <div>
       <div class="label">ROOM</div>
-      <div class="value">
-        ShareChat<br>Room
+      <div class="value" id="roomName">
+        Data unavailable
       </div>
     </div>
 
@@ -231,7 +233,7 @@ input::placeholder{color:#aaa}
   🎙️ LIVE SPEAKERS
 </div>
 
-<div class="section-box">
+<div class="section-box" id="speakers">
   No live speaker data available
 </div>
 
@@ -239,7 +241,7 @@ input::placeholder{color:#aaa}
   💬 REAL-TIME COMMENTS
 </div>
 
-<div class="section-box">
+<div class="section-box" id="comments">
   No comment data available
 </div>
 
@@ -294,24 +296,42 @@ function joinRoom(){
 
   const roomId = match[1];
 
+  /* Show only the real room ID */
+
   document.getElementById("roomId").textContent =
     roomId;
+
+  /* Clear all old/fake data */
+
+  document.getElementById("host").textContent =
+    "Data unavailable";
+
+  document.getElementById("roomName").textContent =
+    "Data unavailable";
+
+  document.getElementById("speakers").textContent =
+    "No live speaker data available";
+
+  document.getElementById("comments").textContent =
+    "No comment data available";
 
   document.getElementById("status").textContent =
     "🟢 Room link detected";
 
   document.getElementById("online").textContent =
-    "🟢 Link Connected";
+    "🟡 Waiting for integration data";
 
   document.getElementById("footer").textContent =
-    "Sending room information to webhook...";
+    "Sending room information to integration...";
 
 
   /*
-    WEBHOOK TEST
+    Send room information to webhook.
 
-    This sends a GET request without needing
-    browser CORS permission.
+    IMPORTANT:
+    This only sends the room information.
+    It does NOT create a ShareChat connection
+    and does NOT invent room data.
   */
 
   const webhookRequest =
@@ -327,14 +347,14 @@ function joinRoom(){
   tracker.onload = function(){
 
     document.getElementById("footer").textContent =
-      "Webhook request sent • Room ID: " + roomId;
+      "Webhook request sent • Waiting for real ShareChat data";
 
   };
 
   tracker.onerror = function(){
 
     document.getElementById("footer").textContent =
-      "Webhook request attempted • Room ID: " + roomId;
+      "Webhook request attempted • Waiting for integration response";
 
   };
 
