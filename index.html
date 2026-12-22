@@ -7,9 +7,7 @@
 <title>DD1 Ghost Hunter</title>
 
 <style>
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
 body{
   margin:0;
@@ -32,9 +30,7 @@ h1{
   font-weight:500;
 }
 
-h1 span{
-  color:#a044ff;
-}
+h1 span{color:#a044ff}
 
 .logo{
   font-size:70px;
@@ -54,9 +50,7 @@ input{
   outline:none;
 }
 
-input::placeholder{
-  color:#aaa;
-}
+input::placeholder{color:#aaa}
 
 .join{
   width:100%;
@@ -115,9 +109,7 @@ input::placeholder{
   margin-top:35px;
 }
 
-.info div{
-  width:50%;
-}
+.info div{width:50%}
 
 .label{
   color:#858b9b;
@@ -173,94 +165,94 @@ input::placeholder{
 
 <div class="container">
 
-  <h1>
-    DD1 <span>Ghost Hunter</span>
-  </h1>
+<h1>
+  DD1 <span>Ghost Hunter</span>
+</h1>
 
-  <div class="logo">🎙️</div>
+<div class="logo">🎙️</div>
 
-  <input
-    id="roomLink"
-    type="url"
-    placeholder="Paste a ShareChat room link"
+<input
+  id="roomLink"
+  type="url"
+  placeholder="Paste a ShareChat room link"
+>
+
+<button class="join" onclick="joinRoom()">
+  JOIN
+</button>
+
+<div class="status" id="status">
+  🟡 Paste a ShareChat room link
+</div>
+
+<div class="card">
+
+  <div class="live">
+    🔴 LIVE
+  </div>
+
+  <div class="online" id="online">
+    🟢 Waiting
+  </div>
+
+  <div class="roomid">
+    Room ID: <span id="roomId">---</span>
+  </div>
+
+  <div class="info">
+
+    <div>
+      <div class="label">HOST</div>
+      <div class="value">
+        DD1 Ghost<br>Hunter
+      </div>
+    </div>
+
+    <div>
+      <div class="label">ROOM</div>
+      <div class="value">
+        ShareChat<br>Room
+      </div>
+    </div>
+
+  </div>
+
+  <button
+    class="mic"
+    id="mic"
+    onclick="toggleMicrophone()"
   >
-
-  <button class="join" onclick="joinRoom()">
-    JOIN
+    🎙️ MICROPHONE OFF
   </button>
-
-  <div class="status" id="status">
-    🟡 Paste a ShareChat room link
-  </div>
-
-  <div class="card">
-
-    <div class="live">
-      🔴 LIVE
-    </div>
-
-    <div class="online" id="online">
-      🟢 Waiting
-    </div>
-
-    <div class="roomid">
-      Room ID: <span id="roomId">---</span>
-    </div>
-
-    <div class="info">
-
-      <div>
-        <div class="label">HOST</div>
-        <div class="value">
-          DD1 Ghost<br>Hunter
-        </div>
-      </div>
-
-      <div>
-        <div class="label">ROOM</div>
-        <div class="value">
-          ShareChat<br>Room
-        </div>
-      </div>
-
-    </div>
-
-    <button
-      class="mic"
-      id="mic"
-      onclick="toggleMicrophone()"
-    >
-      🎙️ MICROPHONE OFF
-    </button>
-
-  </div>
-
-
-  <div class="section-title">
-    🎙️ LIVE SPEAKERS
-  </div>
-
-  <div class="section-box">
-    &nbsp;
-  </div>
-
-
-  <div class="section-title">
-    💬 REAL-TIME COMMENTS
-  </div>
-
-  <div class="section-box">
-  </div>
-
-
-  <div class="footer" id="footer">
-    Waiting for room connection
-  </div>
 
 </div>
 
+<div class="section-title">
+  🎙️ LIVE SPEAKERS
+</div>
+
+<div class="section-box">
+  No live speaker data available
+</div>
+
+<div class="section-title">
+  💬 REAL-TIME COMMENTS
+</div>
+
+<div class="section-box">
+  No comment data available
+</div>
+
+<div class="footer" id="footer">
+  Waiting for room connection
+</div>
+
+</div>
 
 <script>
+
+const WEBHOOK_URL =
+"https://webhook.site/2338d37f-1343-4fbf-95c1-00a825da25a9";
 
 let micStream = null;
 let micOn = false;
@@ -281,7 +273,6 @@ function joinRoom(){
     return;
   }
 
-
   if(!link.includes("sharechat.com/chatroom/")){
 
     document.getElementById("status").textContent =
@@ -290,35 +281,64 @@ function joinRoom(){
     return;
   }
 
-
   const match =
     link.match(/chatroom\/([a-zA-Z0-9-]+)/);
 
-
-  if(match){
-
-    const roomId = match[1];
-
-    document.getElementById("roomId").textContent =
-      roomId;
-
-    document.getElementById("status").textContent =
-      "🟢 Room link detected";
-
-    document.getElementById("online").textContent =
-      "🟢 Active / Online";
-
-    document.getElementById("footer").textContent =
-      "Room ID: " +
-      roomId +
-      " • DD1 Ghost Hunter is connected to the room link";
-
-  }else{
+  if(!match){
 
     document.getElementById("status").textContent =
       "🔴 Room ID not found";
 
+    return;
   }
+
+  const roomId = match[1];
+
+  document.getElementById("roomId").textContent =
+    roomId;
+
+  document.getElementById("status").textContent =
+    "🟢 Room link detected";
+
+  document.getElementById("online").textContent =
+    "🟢 Link Connected";
+
+  document.getElementById("footer").textContent =
+    "Sending room information to webhook...";
+
+
+  /*
+    WEBHOOK TEST
+
+    This sends a GET request without needing
+    browser CORS permission.
+  */
+
+  const webhookRequest =
+    WEBHOOK_URL +
+    "?event=room_join" +
+    "&room_id=" +
+    encodeURIComponent(roomId) +
+    "&room_link=" +
+    encodeURIComponent(link);
+
+  const tracker = new Image();
+
+  tracker.onload = function(){
+
+    document.getElementById("footer").textContent =
+      "Webhook request sent • Room ID: " + roomId;
+
+  };
+
+  tracker.onerror = function(){
+
+    document.getElementById("footer").textContent =
+      "Webhook request attempted • Room ID: " + roomId;
+
+  };
+
+  tracker.src = webhookRequest;
 
 }
 
@@ -329,9 +349,6 @@ async function toggleMicrophone(){
 
   const mic =
     document.getElementById("mic");
-
-
-  /* TURN OFF */
 
   if(micOn){
 
@@ -352,9 +369,6 @@ async function toggleMicrophone(){
     return;
   }
 
-
-  /* TURN ON */
-
   try{
 
     if(
@@ -368,18 +382,15 @@ async function toggleMicrophone(){
       return;
     }
 
-
     micStream =
       await navigator.mediaDevices.getUserMedia({
         audio:true
       });
 
-
     micOn = true;
 
     mic.textContent =
       "🎙️ MICROPHONE ON";
-
 
   }catch(error){
 
@@ -395,7 +406,7 @@ async function toggleMicrophone(){
 }
 
 
-/* RESET MIC WHEN PAGE IS CLOSED */
+/* CLEANUP */
 
 window.addEventListener(
   "pagehide",
