@@ -1,8 +1,11 @@
 <!DOCTYPE html>  <html lang="en">  
 <head>  
 <meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  <title>DD1 Ghost Hunter</title>  <style>  
-*{box-sizing:border-box}  
+<meta name="viewport"  
+      content="width=device-width, initial-scale=1.0">  <title>Banjara Huli</title>  <style>  
+*{  
+  box-sizing:border-box;  
+}  
   
 body{  
   margin:0;  
@@ -19,7 +22,7 @@ body{
   
 h1{  
   font-size:38px;  
-  font-weight:400;  
+  font-weight:500;  
   margin:10px 0 35px;  
 }  
   
@@ -27,7 +30,7 @@ h1 span{
   color:#a23cff;  
 }  
   
-.mic{  
+.mic-icon{  
   text-align:center;  
   font-size:90px;  
   margin-bottom:35px;  
@@ -44,318 +47,405 @@ input{
   outline:none;  
 }  
   
+input::placeholder{  
+  color:#8d94a8;  
+}  
+  
+.buttons{  
+  display:flex;  
+  gap:12px;  
+  margin-top:20px;  
+}  
+  
 button{  
-  width:100%;  
-  padding:20px;  
-  margin-top:25px;  
+  flex:1;  
+  padding:19px 10px;  
   border-radius:40px;  
   border:3px solid #a23cff;  
   background:#261044;  
   color:white;  
-  font-size:20px;  
+  font-size:18px;  
   font-weight:bold;  
+  cursor:pointer;  
 }  
   
-.join{  
+.connect{  
   border:0;  
   background:linear-gradient(90deg,#ffb000,#ff3868);  
   color:#111;  
-  font-size:25px;  
-}  
-  
-.card{  
-  margin-top:25px;  
-  padding:28px;  
-  border:2px solid #273553;  
-  border-radius:35px;  
-  background:#080d20;  
 }  
   
 .status{  
-  font-size:22px;  
-  color:#ffd52f;  
-  margin-bottom:25px;  
-}  
-  
-.label{  
-  color:#7e879c;  
-  font-size:16px;  
-  margin-top:22px;  
-}  
-  
-.value{  
-  font-size:22px;  
-  margin-top:7px;  
-  word-break:break-word;  
-}  
-  
-.section{  
-  margin-top:55px;  
-}  
-  
-.section h2{  
-  font-size:34px;  
-  font-weight:400;  
-}  
-  
-.empty{  
-  padding:55px 25px;  
+  margin-top:28px;  
+  padding:22px;  
   border:2px solid #273553;  
-  border-radius:35px;  
+  border-radius:28px;  
   background:#080d20;  
-  color:#aeb5c5;  
-  font-size:19px;  
   text-align:center;  
-}  
-  
-.message{  
-  margin-top:30px;  
-  padding:25px;  
-  border-radius:25px;  
-  background:#070c1c;  
-  text-align:center;  
+  font-size:20px;  
   color:#ffd52f;  
-  font-size:18px;  
 }  
   
-.micOn{  
+.mic-button{  
+  width:100%;  
+  margin-top:22px;  
+  border-color:#8e3cff;  
+}  
+  
+.mic-on{  
   border-color:#00e6a8;  
   color:#00e6a8;  
   background:#063b32;  
 }  
   
-.small{  
-  color:#9da6b8;  
-  font-size:15px;  
-  margin-top:12px;  
+.message{  
+  margin-top:22px;  
+  padding:20px;  
+  border-radius:24px;  
+  background:#070c1c;  
   text-align:center;  
+  color:#aeb5c5;  
+  font-size:16px;  
+  line-height:1.5;  
 }  
-</style>  </head>  <body>  <div class="container">  <h1>DD1 <span>Ghost Hunter</span></h1>  <div class="mic">🎙️</div>  <input  
-id="roomLink"  
-type="text"  
-placeholder="Paste ShareChat chatroom link here"  
-/>
+  
+.room-info{  
+  margin-top:18px;  
+  padding:18px;  
+  border-radius:22px;  
+  background:#080d20;  
+  border:1px solid #273553;  
+  display:none;  
+}  
+  
+.room-info div{  
+  padding:8px 0;  
+}  
+  
+.label{  
+  color:#8d94a8;  
+}  
+  
+.value{  
+  color:#fff;  
+  word-break:break-all;  
+}  
+</style>  </head>  <body>  <div class="container">  <h1>Banjara <span>Huli</span> 🐯</h1>  <div class="mic-icon">🎙️</div>  <input
+id="roomLink"
+type="text"
+placeholder="ROOM LINK / ID"
+autocomplete="off"
 
-<button class="join" onclick="joinRoom()">  
-JOIN  
-</button>  <div class="card">  <div id="roomDetected" class="status">  
-🟡 Waiting for room link  
-</div>  <div class="label">ROOM ID</div>  
-<div id="roomId" class="value">Data unavailable</div>  <div class="label">HOST</div>  
-<div id="host" class="value">Data unavailable</div>  <div class="label">ROOM</div>  
-<div id="roomName" class="value">Data unavailable</div>  <div class="label">ACTIVE ONLINE</div>  
-<div id="online" class="value">Data unavailable</div>  <div class="label">LIVE SPEAKERS</div>  
-<div id="speakerCount" class="value">Data unavailable</div>  <button id="micButton" onclick="toggleMic()">  
-🎙️ MICROPHONE OFF  
-</button>  <button onclick="checkIntegration()">  
-🔄 CHECK INTEGRATION DATA  
-</button>  </div>  <div class="section">  
-<h2>🎙️ LIVE SPEAKERS</h2>  <div id="speakers" class="empty">  
-No real live speaker data received.  
-</div>  
-</div>  <div class="section">  
-<h2>💬 REAL-TIME COMMENTS</h2>  <div id="comments" class="empty">  
-No real-time comment data received.  
-</div>  
-</div>  <div id="message" class="message">  
-🟡 No real integration response received yet.<br>  
-No fake data displayed.  
+> 
+
+<div class="buttons">    <button id="pasteButton" onclick="pasteLink()">  
+    PASTE  
+  </button>    <button class="connect" onclick="connectRoom()">  
+    CONNECT  
+  </button>  </div>  <div id="status" class="status">  
+  🟡 READY  
+</div>  <button
+id="micButton"
+class="mic-button"
+onclick="toggleMic()"
+
+> 
+
+🎙️ MICROPHONE OFF
+</button>
+
+<div id="message" class="message">  
+  Paste your ShareChat room link.  
+</div>  <div id="roomInfo" class="room-info">  
+  <div>  
+    <span class="label">Room:</span>  
+    <span id="roomValue" class="value"></span>  
+  </div>    <div>  
+    <span class="label">Integration:</span>  
+    <span id="integrationValue" class="value">  
+      Not connected  
+    </span>  
+  </div>  
 </div>  </div>  <script>  
   
-/* ==========================================  
-   WEBHOOK CONFIGURATION  
-   ========================================== */  
+let currentRoom =  
+  localStorage.getItem("banjara_huli_room") || "";  
   
-const WEBHOOK_URL =  
-  
-"https://dd1-banjara-boys.onrender.com/webhook";  
-  
-  
-let currentRoom = "";  
 let microphoneStream = null;  
 let micOn = false;  
   
   
-/* ==========================================  
-   GET ROOM ID  
-   ========================================== */  
+/* RESTORE SAVED ROOM */  
   
-function getRoomId(link){  
+window.addEventListener("DOMContentLoaded", () => {  
   
-  if(!link) return "";  
+  if(currentRoom){  
   
-  const match =  
-    link.match(/chatroom\/([a-zA-Z0-9-]+)/);  
+    document.getElementById("roomLink").value =  
+      currentRoom;  
   
-  return match ? match[1] : "";  
+    showRoomInfo(currentRoom);  
+  
+    setStatus(  
+      "🟡 ROOM SAVED",  
+      "#ffd52f"  
+    );  
+  
+    setMessage(  
+      "Saved room link restored. Integration has not been connected."  
+    );  
+  
+  }  
+  
+});  
+  
+  
+/* STATUS */  
+  
+function setStatus(text,color){  
+  
+  const status =  
+    document.getElementById("status");  
+  
+  status.textContent = text;  
+  status.style.color = color;  
 }  
   
   
-/* ==========================================  
-   JOIN ROOM  
-   ========================================== */  
+/* MESSAGE */  
   
-async function joinRoom(){  
+function setMessage(text){  
   
-  const link =  
-    document.getElementById("roomLink").value.trim();  
+  document.getElementById("message")  
+    .textContent = text;  
   
-  if(!link.includes("sharechat.com/chatroom/")){  
-  
-    alert("Please paste a valid ShareChat chatroom link.");  
-    return;  
-  }  
-  
-  currentRoom = link;  
-  
-  const roomId = getRoomId(link);  
-  
-  document.getElementById("roomDetected").innerHTML =  
-    "🟢 Room link detected";  
-  
-  document.getElementById("roomId").textContent =  
-    roomId || "Data unavailable";  
-  
-  document.getElementById("message").innerHTML =  
-    "🟡 Sending integration request...<br>" +  
-    "No fake data displayed.";  
-  
-  await sendWebhook(roomId,link);  
 }  
   
   
-/* ==========================================  
-   SEND REAL ROOM REQUEST TO WEBHOOK  
-   ========================================== */  
+/* ROOM LINK CHECK */  
   
-async function sendWebhook(roomId,link){  
-  
-  if(WEBHOOK_URL.includes("PASTE-YOUR")){  
-  
-    document.getElementById("message").innerHTML =  
-      "🟡 Webhook URL not configured.<br>" +  
-      "No fake data displayed.";  
-  
-    return;  
-  }  
-  
-  const payload = {  
-  
-    source:"DD1 Ghost Hunter",  
-  
-    type:"sharechat_room_integration",  
-  
-    event:"room_join",  
-  
-    roomId:roomId,  
-  
-    roomLink:link,  
-  
-    timestamp:new Date().toISOString(),  
-  
-    userAgent:navigator.userAgent  
-  
-  };  
-  
+function isShareChatRoomLink(link){  
   
   try{  
   
-    const response = await fetch(  
-      WEBHOOK_URL,  
-      {  
-        method:"POST",  
+    const url = new URL(link);  
   
-        headers:{  
-          "Content-Type":"application/json"  
-        },  
-  
-        body:JSON.stringify(payload)  
-      }  
-    );  
-  
-  
-    if(response.ok){  
-  
-      document.getElementById("message").innerHTML =  
-        "🟢 Webhook request received.<br>" +  
-        "Waiting for real ShareChat integration data.";  
-  
-    }else{  
-  
-      document.getElementById("message").innerHTML =  
-        "🔴 Webhook request failed.<br>" +  
-        "No fake data displayed.";  
-    }  
+    return (  
+      url.hostname === "sharechat.com" ||  
+      url.hostname === "www.sharechat.com"  
+    ) &&  
+    url.pathname.includes("/chatroom/");  
   
   }catch(error){  
   
-    document.getElementById("message").innerHTML =  
-      "🔴 Integration connection failed.<br>" +  
-      "No fake data displayed.";  
+    return false;  
   
   }  
   
 }  
   
   
-/* ==========================================  
-   CHECK INTEGRATION  
-   ========================================== */  
+/* PASTE */  
   
-function checkIntegration(){  
+async function pasteLink(){  
   
-  if(!currentRoom){  
+  try{  
   
-    document.getElementById("message").innerHTML =  
-      "🟡 Paste a ShareChat room link first.";  
+    if(!navigator.clipboard){  
+  
+      throw new Error("Clipboard unavailable");  
+  
+    }  
+  
+    const text =  
+      await navigator.clipboard.readText();  
+  
+    if(!text.trim()){  
+  
+      setMessage(  
+        "Clipboard is empty. Paste the room link manually."  
+      );  
+  
+      return;  
+    }  
+  
+    document.getElementById("roomLink").value =  
+      text.trim();  
+  
+    setMessage(  
+      "Room link pasted. Press CONNECT."  
+    );  
+  
+  }catch(error){  
+  
+    setMessage(  
+      "Paste manually into the ROOM LINK / ID box."  
+    );  
+  
+  }  
+  
+}  
+  
+  
+/* CONNECT */  
+  
+function connectRoom(){  
+  
+  const input =  
+    document.getElementById("roomLink");  
+  
+  const link =  
+    input.value.trim();  
+  
+  
+  if(!link){  
+  
+    setStatus(  
+      "🔴 ROOM LINK REQUIRED",  
+      "#ff4d6d"  
+    );  
+  
+    setMessage(  
+      "Paste a ShareChat room link first."  
+    );  
   
     return;  
   }  
   
-  document.getElementById("message").innerHTML =  
-    "🟡 Checking integration...<br>" +  
-    "Only real data will be displayed.";  
   
-  const roomId = getRoomId(currentRoom);  
+  if(!isShareChatRoomLink(link)){  
   
-  sendWebhook(roomId,currentRoom);  
+    setStatus(  
+      "🔴 INVALID ROOM LINK",  
+      "#ff4d6d"  
+    );  
+  
+    setMessage(  
+      "Enter a valid ShareChat chatroom link."  
+    );  
+  
+    return;  
+  }  
+  
+  
+  currentRoom = link;  
+  
+  localStorage.setItem(  
+    "banjara_huli_room",  
+    link  
+  );  
+  
+  
+  showRoomInfo(link);  
+  
+  
+  /*  
+    IMPORTANT:  
+    This does NOT claim that Banjara Huli  
+    is connected to ShareChat.  
+  
+    Real room/voice data requires an  
+    authorized ShareChat integration/API.  
+  */  
+  
+  setStatus(  
+    "🟡 LINK VERIFIED",  
+    "#ffd52f"  
+  );  
+  
+  setMessage(  
+    "Room link is saved. Real voice/room data requires authorized ShareChat integration."  
+  );  
+  
 }  
   
   
-/* ==========================================  
-   MICROPHONE  
-   ========================================== */  
+/* SHOW ROOM INFO */  
+  
+function showRoomInfo(link){  
+  
+  const box =  
+    document.getElementById("roomInfo");  
+  
+  const roomValue =  
+    document.getElementById("roomValue");  
+  
+  const integrationValue =  
+    document.getElementById("integrationValue");  
+  
+  box.style.display = "block";  
+  
+  roomValue.textContent = link;  
+  
+  integrationValue.textContent =  
+    "Not connected";  
+  
+}  
+  
+  
+/* MICROPHONE */  
   
 async function toggleMic(){  
   
   const button =  
     document.getElementById("micButton");  
   
+  
   if(!micOn){  
   
     try{  
+  
+      if(  
+        !navigator.mediaDevices ||  
+        !navigator.mediaDevices.getUserMedia  
+      ){  
+  
+        throw new Error(  
+          "Microphone unavailable"  
+        );  
+  
+      }  
+  
   
       microphoneStream =  
         await navigator.mediaDevices.getUserMedia({  
           audio:true  
         });  
   
+  
       micOn = true;  
+  
   
       button.textContent =  
         "🎙️ MICROPHONE ON";  
   
-      button.classList.add("micOn");  
+      button.classList.add("mic-on");  
   
-    }catch(error){  
   
-      alert(  
+      setMessage(  
+        "Microphone permission granted. This microphone is not connected to ShareChat voice."  
+      );  
+  
+    }  
+  
+    catch(error){  
+  
+      console.error(error);  
+  
+      setStatus(  
+        "🟡 READY",  
+        "#ffd52f"  
+      );  
+  
+      setMessage(  
         "Microphone permission was not granted."  
       );  
   
     }  
   
-  }else{  
+  }  
+  
+  else{  
   
     if(microphoneStream){  
   
@@ -365,97 +455,24 @@ async function toggleMic(){
   
     }  
   
+  
     microphoneStream = null;  
     micOn = false;  
+  
   
     button.textContent =  
       "🎙️ MICROPHONE OFF";  
   
-    button.classList.remove("micOn");  
+    button.classList.remove("mic-on");  
+  
+  
+    setMessage(  
+      "Microphone OFF."  
+    );  
   
   }  
-  
-}  
-  
-  
-/* ==========================================  
-   REAL DATA ONLY  
-   ========================================== */  
-  
-function displayIntegrationData(data){  
-  
-  if(!data) return;  
-  
-  
-  if(data.host){  
-  
-    document.getElementById("host").textContent =  
-      data.host;  
-  }  
-  
-  
-  if(data.roomName){  
-  
-    document.getElementById("roomName").textContent =  
-      data.roomName;  
-  }  
-  
-  
-  if(Number.isFinite(data.activeOnline)){  
-  
-    document.getElementById("online").textContent =  
-      data.activeOnline;  
-  }  
-  
-  
-  if(Number.isFinite(data.liveSpeakers)){  
-  
-    document.getElementById("speakerCount").textContent =  
-      data.liveSpeakers;  
-  }  
-  
-  
-  if(Array.isArray(data.speakers) &&  
-     data.speakers.length > 0){  
-  
-    document.getElementById("speakers").innerHTML =  
-      data.speakers  
-        .map(name => "<div>"+escapeHTML(name)+"</div>")  
-        .join("");  
-  
-  }  
-  
-  
-  if(Array.isArray(data.comments) &&  
-     data.comments.length > 0){  
-  
-    document.getElementById("comments").innerHTML =  
-      data.comments  
-        .map(comment => "<div>"+escapeHTML(comment)+"</div>")  
-        .join("");  
-  
-  }  
-  
-  
-  document.getElementById("message").innerHTML =  
-    "🟢 Real integration data received.";  
-}  
-  
-  
-/* ==========================================  
-   SECURITY  
-   ========================================== */  
-  
-function escapeHTML(value){  
-  
-  return String(value)  
-    .replace(/&/g,"&amp;")  
-    .replace(/</g,"&lt;")  
-    .replace(/>/g,"&gt;")  
-    .replace(/"/g,"&quot;")  
-    .replace(/'/g,"&#039;");  
   
 }  
   
 </script>  </body>  
-</html>  
+</html>
