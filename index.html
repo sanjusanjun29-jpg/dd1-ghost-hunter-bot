@@ -1,478 +1,531 @@
-<!DOCTYPE html>  <html lang="en">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport"  
-      content="width=device-width, initial-scale=1.0">  <title>Banjara Huli</title>  <style>  
-*{  
-  box-sizing:border-box;  
-}  
-  
-body{  
-  margin:0;  
-  background:#050817;  
-  color:#fff;  
-  font-family:Arial,sans-serif;  
-}  
-  
-.container{  
-  max-width:700px;  
-  margin:auto;  
-  padding:28px 22px 60px;  
-}  
-  
-h1{  
-  font-size:38px;  
-  font-weight:500;  
-  margin:10px 0 35px;  
-}  
-  
-h1 span{  
-  color:#a23cff;  
-}  
-  
-.mic-icon{  
-  text-align:center;  
-  font-size:90px;  
-  margin-bottom:35px;  
-}  
-  
-input{  
-  width:100%;  
-  padding:20px;  
-  border-radius:35px;  
-  border:3px solid #8e3cff;  
-  background:#080c1d;  
-  color:#fff;  
-  font-size:18px;  
-  outline:none;  
-}  
-  
-input::placeholder{  
-  color:#8d94a8;  
-}  
-  
-.buttons{  
-  display:flex;  
-  gap:12px;  
-  margin-top:20px;  
-}  
-  
-button{  
-  flex:1;  
-  padding:19px 10px;  
-  border-radius:40px;  
-  border:3px solid #a23cff;  
-  background:#261044;  
-  color:white;  
-  font-size:18px;  
-  font-weight:bold;  
-  cursor:pointer;  
-}  
-  
-.connect{  
-  border:0;  
-  background:linear-gradient(90deg,#ffb000,#ff3868);  
-  color:#111;  
-}  
-  
-.status{  
-  margin-top:28px;  
-  padding:22px;  
-  border:2px solid #273553;  
-  border-radius:28px;  
-  background:#080d20;  
-  text-align:center;  
-  font-size:20px;  
-  color:#ffd52f;  
-}  
-  
-.mic-button{  
-  width:100%;  
-  margin-top:22px;  
-  border-color:#8e3cff;  
-}  
-  
-.mic-on{  
-  border-color:#00e6a8;  
-  color:#00e6a8;  
-  background:#063b32;  
-}  
-  
-.message{  
-  margin-top:22px;  
-  padding:20px;  
-  border-radius:24px;  
-  background:#070c1c;  
-  text-align:center;  
-  color:#aeb5c5;  
-  font-size:16px;  
-  line-height:1.5;  
-}  
-  
-.room-info{  
-  margin-top:18px;  
-  padding:18px;  
-  border-radius:22px;  
-  background:#080d20;  
-  border:1px solid #273553;  
-  display:none;  
-}  
-  
-.room-info div{  
-  padding:8px 0;  
-}  
-  
-.label{  
-  color:#8d94a8;  
-}  
-  
-.value{  
-  color:#fff;  
-  word-break:break-all;  
-}  
-</style>  </head>  <body>  <div class="container">  <h1>Banjara <span>Huli</span> 🐯</h1>  <div class="mic-icon">🎙️</div>  <input
-id="roomLink"
-type="text"
-placeholder="ROOM LINK / ID"
-autocomplete="off"
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-> 
+<title>ಬಂಜಾರ ಹುಲಿ ಮುಟ್ಟಿದ್ರೆ ಬಲಿ</title>
 
-<div class="buttons">    <button id="pasteButton" onclick="pasteLink()">  
-    PASTE  
-  </button>    <button class="connect" onclick="connectRoom()">  
-    CONNECT  
-  </button>  </div>  <div id="status" class="status">  
-  🟡 READY  
-</div>  <button
-id="micButton"
-class="mic-button"
-onclick="toggleMic()"
+<script src="https://download.agora.io/sdk/release/AgoraRTC_N.js"></script>
 
-> 
+<style>
+*{
+  box-sizing:border-box;
+}
 
+body{
+  margin:0;
+  min-height:100vh;
+  background:#050817;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+
+.container{
+  width:100%;
+  max-width:700px;
+  margin:auto;
+  padding:28px 20px 50px;
+}
+
+h1{
+  text-align:center;
+  font-size:30px;
+  margin:10px 0 28px;
+}
+
+.mic-icon{
+  text-align:center;
+  font-size:85px;
+  margin-bottom:25px;
+}
+
+input{
+  width:100%;
+  padding:18px;
+  border-radius:30px;
+  border:2px solid #8e3cff;
+  background:#080c1d;
+  color:#fff;
+  font-size:17px;
+  outline:none;
+}
+
+input::placeholder{
+  color:#8d94a8;
+}
+
+.buttons{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+}
+
+button{
+  flex:1;
+  padding:17px 10px;
+  border-radius:32px;
+  border:2px solid #a23cff;
+  background:#261044;
+  color:#fff;
+  font-size:17px;
+  font-weight:bold;
+}
+
+.connect{
+  border:0;
+  background:linear-gradient(90deg,#ffb000,#ff3868);
+  color:#111;
+}
+
+.status{
+  margin-top:20px;
+  padding:18px;
+  border:2px solid #273553;
+  border-radius:22px;
+  background:#080d20;
+  text-align:center;
+  font-size:18px;
+  color:#ffd52f;
+}
+
+.mic-button{
+  width:100%;
+  margin-top:18px;
+  border-color:#8e3cff;
+}
+
+.mic-on{
+  border-color:#00e6a8;
+  background:#063b32;
+  color:#00e6a8;
+}
+
+.message{
+  margin-top:18px;
+  padding:18px;
+  border-radius:20px;
+  background:#070c1c;
+  text-align:center;
+  color:#aeb5c5;
+  line-height:1.5;
+}
+
+.room-info{
+  margin-top:18px;
+  padding:16px;
+  border-radius:20px;
+  background:#080d20;
+  border:1px solid #273553;
+  display:none;
+}
+
+.value{
+  word-break:break-all;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>ಬಂಜಾರ ಹುಲಿ ಮುಟ್ಟಿದ್ರೆ ಬಲಿ 🐯</h1>
+
+<div class="mic-icon">🎙️</div>
+
+<input
+  id="roomLink"
+  type="text"
+  placeholder="ShareChat ROOM LINK"
+  autocomplete="off"
+>
+
+<div class="buttons">
+
+<button onclick="pasteLink()">
+PASTE
+</button>
+
+<button class="connect" onclick="connectRoom()">
+CONNECT
+</button>
+
+</div>
+
+<div id="status" class="status">
+🟡 READY
+</div>
+
+<button
+  id="micButton"
+  class="mic-button"
+  onclick="toggleMic()"
+>
 🎙️ MICROPHONE OFF
 </button>
 
-<div id="message" class="message">  
-  Paste your ShareChat room link.  
-</div>  <div id="roomInfo" class="room-info">  
-  <div>  
-    <span class="label">Room:</span>  
-    <span id="roomValue" class="value"></span>  
-  </div>    <div>  
-    <span class="label">Integration:</span>  
-    <span id="integrationValue" class="value">  
-      Not connected  
-    </span>  
-  </div>  
-</div>  </div>  <script>  
-  
-let currentRoom =  
-  localStorage.getItem("banjara_huli_room") || "";  
-  
-let microphoneStream = null;  
-let micOn = false;  
-  
-  
-/* RESTORE SAVED ROOM */  
-  
-window.addEventListener("DOMContentLoaded", () => {  
-  
-  if(currentRoom){  
-  
-    document.getElementById("roomLink").value =  
-      currentRoom;  
-  
-    showRoomInfo(currentRoom);  
-  
-    setStatus(  
-      "🟡 ROOM SAVED",  
-      "#ffd52f"  
-    );  
-  
-    setMessage(  
-      "Saved room link restored. Integration has not been connected."  
-    );  
-  
-  }  
-  
-});  
-  
-  
-/* STATUS */  
-  
-function setStatus(text,color){  
-  
-  const status =  
-    document.getElementById("status");  
-  
-  status.textContent = text;  
-  status.style.color = color;  
-}  
-  
-  
-/* MESSAGE */  
-  
-function setMessage(text){  
-  
-  document.getElementById("message")  
-    .textContent = text;  
-  
-}  
-  
-  
-/* ROOM LINK CHECK */  
-  
-function isShareChatRoomLink(link){  
-  
-  try{  
-  
-    const url = new URL(link);  
-  
-    return (  
-      url.hostname === "sharechat.com" ||  
-      url.hostname === "www.sharechat.com"  
-    ) &&  
-    url.pathname.includes("/chatroom/");  
-  
-  }catch(error){  
-  
-    return false;  
-  
-  }  
-  
-}  
-  
-  
-/* PASTE */  
-  
-async function pasteLink(){  
-  
-  try{  
-  
-    if(!navigator.clipboard){  
-  
-      throw new Error("Clipboard unavailable");  
-  
-    }  
-  
-    const text =  
-      await navigator.clipboard.readText();  
-  
-    if(!text.trim()){  
-  
-      setMessage(  
-        "Clipboard is empty. Paste the room link manually."  
-      );  
-  
-      return;  
-    }  
-  
-    document.getElementById("roomLink").value =  
-      text.trim();  
-  
-    setMessage(  
-      "Room link pasted. Press CONNECT."  
-    );  
-  
-  }catch(error){  
-  
-    setMessage(  
-      "Paste manually into the ROOM LINK / ID box."  
-    );  
-  
-  }  
-  
-}  
-  
-  
-/* CONNECT */  
-  
-function connectRoom(){  
-  
-  const input =  
-    document.getElementById("roomLink");  
-  
-  const link =  
-    input.value.trim();  
-  
-  
-  if(!link){  
-  
-    setStatus(  
-      "🔴 ROOM LINK REQUIRED",  
-      "#ff4d6d"  
-    );  
-  
-    setMessage(  
-      "Paste a ShareChat room link first."  
-    );  
-  
-    return;  
-  }  
-  
-  
-  if(!isShareChatRoomLink(link)){  
-  
-    setStatus(  
-      "🔴 INVALID ROOM LINK",  
-      "#ff4d6d"  
-    );  
-  
-    setMessage(  
-      "Enter a valid ShareChat chatroom link."  
-    );  
-  
-    return;  
-  }  
-  
-  
-  currentRoom = link;  
-  
-  localStorage.setItem(  
-    "banjara_huli_room",  
-    link  
-  );  
-  
-  
-  showRoomInfo(link);  
-  
-  
-  /*  
-    IMPORTANT:  
-    This does NOT claim that Banjara Huli  
-    is connected to ShareChat.  
-  
-    Real room/voice data requires an  
-    authorized ShareChat integration/API.  
-  */  
-  
-  setStatus(  
-    "🟡 LINK VERIFIED",  
-    "#ffd52f"  
-  );  
-  
-  setMessage(  
-    "Room link is saved. Real voice/room data requires authorized ShareChat integration."  
-  );  
-  
-}  
-  
-  
-/* SHOW ROOM INFO */  
-  
-function showRoomInfo(link){  
-  
-  const box =  
-    document.getElementById("roomInfo");  
-  
-  const roomValue =  
-    document.getElementById("roomValue");  
-  
-  const integrationValue =  
-    document.getElementById("integrationValue");  
-  
-  box.style.display = "block";  
-  
-  roomValue.textContent = link;  
-  
-  integrationValue.textContent =  
-    "Not connected";  
-  
-}  
-  
-  
-/* MICROPHONE */  
-  
-async function toggleMic(){  
-  
-  const button =  
-    document.getElementById("micButton");  
-  
-  
-  if(!micOn){  
-  
-    try{  
-  
-      if(  
-        !navigator.mediaDevices ||  
-        !navigator.mediaDevices.getUserMedia  
-      ){  
-  
-        throw new Error(  
-          "Microphone unavailable"  
-        );  
-  
-      }  
-  
-  
-      microphoneStream =  
-        await navigator.mediaDevices.getUserMedia({  
-          audio:true  
-        });  
-  
-  
-      micOn = true;  
-  
-  
-      button.textContent =  
-        "🎙️ MICROPHONE ON";  
-  
-      button.classList.add("mic-on");  
-  
-  
-      setMessage(  
-        "Microphone permission granted. This microphone is not connected to ShareChat voice."  
-      );  
-  
-    }  
-  
-    catch(error){  
-  
-      console.error(error);  
-  
-      setStatus(  
-        "🟡 READY",  
-        "#ffd52f"  
-      );  
-  
-      setMessage(  
-        "Microphone permission was not granted."  
-      );  
-  
-    }  
-  
-  }  
-  
-  else{  
-  
-    if(microphoneStream){  
-  
-      microphoneStream  
-        .getTracks()  
-        .forEach(track => track.stop());  
-  
-    }  
-  
-  
-    microphoneStream = null;  
-    micOn = false;  
-  
-  
-    button.textContent =  
-      "🎙️ MICROPHONE OFF";  
-  
-    button.classList.remove("mic-on");  
-  
-  
-    setMessage(  
-      "Microphone OFF."  
-    );  
-  
-  }  
-  
-}  
-  
-</script>  </body>  
+<div id="message" class="message">
+ShareChat room link paste ಮಾಡಿ CONNECT ಒತ್ತಿ.
+</div>
+
+<div id="roomInfo" class="room-info">
+  <div>
+    Room:
+    <span id="roomValue" class="value"></span>
+  </div>
+
+  <div style="margin-top:10px">
+    Voice:
+    <span id="voiceValue">Not connected</span>
+  </div>
+</div>
+
+</div>
+
+<script>
+
+let agoraClient = null;
+let localAudioTrack = null;
+let connected = false;
+
+const roomInput = document.getElementById("roomLink");
+const statusBox = document.getElementById("status");
+const messageBox = document.getElementById("message");
+const micButton = document.getElementById("micButton");
+const roomInfo = document.getElementById("roomInfo");
+const roomValue = document.getElementById("roomValue");
+const voiceValue = document.getElementById("voiceValue");
+
+
+function setStatus(text,color){
+  statusBox.textContent = text;
+  statusBox.style.color = color;
+}
+
+
+function setMessage(text){
+  messageBox.textContent = text;
+}
+
+
+function getRoomId(link){
+
+  try{
+
+    const url = new URL(link);
+
+    const parts = url.pathname.split("/").filter(Boolean);
+
+    const index = parts.indexOf("chatroom");
+
+    if(index !== -1 && parts[index + 1]){
+      return parts[index + 1];
+    }
+
+    return null;
+
+  }catch(error){
+
+    return null;
+
+  }
+}
+
+
+function isShareChatLink(link){
+
+  try{
+
+    const url = new URL(link);
+
+    return (
+      url.hostname === "sharechat.com" ||
+      url.hostname === "www.sharechat.com"
+    ) &&
+    url.pathname.includes("/chatroom/");
+
+  }catch(error){
+
+    return false;
+
+  }
+
+}
+
+
+async function pasteLink(){
+
+  try{
+
+    const text = await navigator.clipboard.readText();
+
+    if(!text.trim()){
+
+      setMessage("Clipboard ಖಾಲಿಯಾಗಿದೆ. Link ಅನ್ನು manually paste ಮಾಡಿ.");
+
+      return;
+    }
+
+    roomInput.value = text.trim();
+
+    setMessage("Room link paste ಆಯಿತು. ಈಗ CONNECT ಒತ್ತಿ.");
+
+  }catch(error){
+
+    setMessage("ROOM LINK box ಅನ್ನು tap ಮಾಡಿ manually paste ಮಾಡಿ.");
+
+  }
+
+}
+
+
+async function connectRoom(){
+
+  const link = roomInput.value.trim();
+
+  if(!link){
+
+    setStatus(
+      "🔴 ROOM LINK REQUIRED",
+      "#ff4d6d"
+    );
+
+    setMessage("ಮೊದಲು ShareChat room link paste ಮಾಡಿ.");
+
+    return;
+  }
+
+
+  if(!isShareChatLink(link)){
+
+    setStatus(
+      "🔴 INVALID ROOM LINK",
+      "#ff4d6d"
+    );
+
+    setMessage(
+      "Full ShareChat chatroom link paste ಮಾಡಿ."
+    );
+
+    return;
+  }
+
+
+  const roomId = getRoomId(link);
+
+  if(!roomId){
+
+    setStatus(
+      "🔴 ROOM ID NOT FOUND",
+      "#ff4d6d"
+    );
+
+    return;
+  }
+
+
+  roomInfo.style.display = "block";
+
+  roomValue.textContent = roomId;
+
+  setStatus(
+    "🟡 CONNECTING...",
+    "#ffd52f"
+  );
+
+  setMessage(
+    "Voice connection ಆರಂಭವಾಗುತ್ತಿದೆ..."
+  );
+
+
+  try{
+
+    /*
+      Backend must provide:
+      {
+        appId: "...",
+        token: "..."
+      }
+
+      Never put Agora App Certificate
+      or permanent token in this HTML.
+    */
+
+    const response = await fetch(
+      "/api/agora/token?channel=" +
+      encodeURIComponent(roomId)
+    );
+
+
+    if(!response.ok){
+
+      throw new Error(
+        "Agora token endpoint unavailable"
+      );
+
+    }
+
+
+    const data = await response.json();
+
+
+    if(!data.appId || !data.token){
+
+      throw new Error(
+        "Agora App ID or token missing"
+      );
+
+    }
+
+
+    agoraClient =
+      AgoraRTC.createClient({
+        mode:"rtc",
+        codec:"vp8"
+      });
+
+
+    agoraClient.on(
+      "user-published",
+      async (user, mediaType) => {
+
+        await agoraClient.subscribe(
+          user,
+          mediaType
+        );
+
+        if(mediaType === "audio"){
+
+          user.audioTrack.play();
+
+        }
+
+      }
+    );
+
+
+    await agoraClient.join(
+      data.appId,
+      roomId,
+      data.token,
+      null
+    );
+
+
+    connected = true;
+
+
+    setStatus(
+      "🟢 CONNECTED",
+      "#00e6a8"
+    );
+
+    voiceValue.textContent =
+      "Connected";
+
+    setMessage(
+      "Agora voice room connected. ಈಗ MICROPHONE ON ಒತ್ತಿ."
+    );
+
+
+  }catch(error){
+
+    console.error(error);
+
+    connected = false;
+
+    setStatus(
+      "🔴 CONNECTION FAILED",
+      "#ff4d6d"
+    );
+
+    voiceValue.textContent =
+      "Not connected";
+
+    setMessage(
+      "Agora connection ಆಗಲಿಲ್ಲ. Backend token endpoint check ಮಾಡಬೇಕು."
+    );
+
+  }
+
+}
+
+
+async function toggleMic(){
+
+  if(!connected){
+
+    setMessage(
+      "ಮೊದಲು CONNECT ಒತ್ತಿ."
+    );
+
+    return;
+
+  }
+
+
+  if(!localAudioTrack){
+
+    try{
+
+      localAudioTrack =
+        await AgoraRTC.createMicrophoneAudioTrack();
+
+
+      await agoraClient.publish(
+        [localAudioTrack]
+      );
+
+
+      micButton.textContent =
+        "🎙️ MICROPHONE ON";
+
+      micButton.classList.add(
+        "mic-on"
+      );
+
+      setMessage(
+        "🎙️ Microphone ON — voice published."
+      );
+
+
+    }catch(error){
+
+      console.error(error);
+
+      setMessage(
+        "Microphone permission ಅಥವಾ Agora audio publish ಸಮಸ್ಯೆ."
+      );
+
+    }
+
+  }else{
+
+    await localAudioTrack.setEnabled(
+      false
+    );
+
+    localAudioTrack.close();
+
+    localAudioTrack = null;
+
+    micButton.textContent =
+      "🎙️ MICROPHONE OFF";
+
+    micButton.classList.remove(
+      "mic-on"
+    );
+
+    setMessage(
+      "Microphone OFF."
+    );
+
+  }
+
+}
+
+</script>
+
+</body>
 </html>
